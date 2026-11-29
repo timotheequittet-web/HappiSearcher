@@ -1,0 +1,190 @@
+{
+ "date": "2026-11-29",
+ "faits": {
+  "date": "2026-11-29",
+  "date_longue": "29 novembre 2026",
+  "sujets": [
+   "Santé métabolique"
+  ],
+  "questions": [
+   "Quels facteurs modifient le lien entre poids, glycémie et maladie (âge, sexe, tabac, mode de vie) ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "Diabetes130US",
+    "lignes": 101766,
+    "colonnes": 50,
+    "resultats_bruts": 10,
+    "confirmes_sur_moitie_independante": 6
+   },
+   {
+    "nom": "Test-Diabetes(scikit-learn)",
+    "lignes": 442,
+    "colonnes": 11,
+    "resultats_bruts": 22,
+    "confirmes_sur_moitie_independante": 12
+   },
+   {
+    "nom": "diabetes",
+    "lignes": 768,
+    "colonnes": 9,
+    "resultats_bruts": 9,
+    "confirmes_sur_moitie_independante": 5
+   },
+   {
+    "nom": "aai540-group3/diabetes-readmission",
+    "lignes": 81410,
+    "colonnes": 151,
+    "resultats_bruts": 21,
+    "confirmes_sur_moitie_independante": 15
+   },
+   {
+    "nom": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+    "lignes": 104272,
+    "colonnes": 33,
+    "resultats_bruts": 13,
+    "confirmes_sur_moitie_independante": 7
+   },
+   {
+    "nom": "naabiil/Obesity_Levels_Estimation",
+    "lignes": 1688,
+    "colonnes": 17,
+    "resultats_bruts": 9,
+    "confirmes_sur_moitie_independante": 7
+   }
+  ],
+  "datasets_ecartes": 3,
+  "hypotheses_testees": [],
+  "bilan_tests": {},
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [
+   {
+    "dataset": "naabiil/Obesity_Levels_Estimation",
+    "variables": "signal -> Gender",
+    "type": "attribut_cache",
+    "explication": "Le profil anthropométrique et comportemental permet de classifier le genre, révélant des différences morphologiques et d'activité ancrées.",
+    "detail": "confirmé — balanced_accuracy = 0.90 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   {
+    "dataset": "Diabetes130US",
+    "variables": "admission_type_id ~ admission_source_id",
+    "type": "relation_monotone_non_lineaire",
+    "explication": "Liaison non linéaire entre le type d'admission et sa source, traduisant les protocoles d'orientation des urgences hospitalières.",
+    "detail": "confirmé — ρ = -0.37 sur 20000 lignes (découverte : -0.40)"
+   },
+   {
+    "dataset": "naabiil/Obesity_Levels_Estimation",
+    "variables": "signal -> Age",
+    "type": "attribut_cache",
+    "explication": "L'âge est partiellement explicable par le mode de vie, l'activité physique et la corpulence, illustrant l'évolution métabolique avec le vieillissement.",
+    "detail": "confirmé — r2 = 0.49 sur d'autres personnes / lignes (hasard 0.00)"
+   },
+   {
+    "dataset": "Test-Diabetes(scikit-learn)",
+    "variables": "signal -> sex",
+    "type": "attribut_cache",
+    "explication": "Des marqueurs biologiques et cliniques standard (s3, s4, bp) reflètent des profils de risque légèrement différenciés selon le sexe.",
+    "detail": "confirmé — balanced_accuracy = 0.69 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   {
+    "dataset": "diabetes",
+    "variables": "signal -> age",
+    "type": "attribut_cache",
+    "explication": "La combinaison des indicateurs cliniques et anthropométriques (masse, pression) reflète l'âge biologique et l'usure métabolique.",
+    "detail": "confirmé — r2 = 0.33 sur d'autres personnes / lignes (hasard 0.00)"
+   }
+  ],
+  "nombre_nouvelles_hypotheses": 3,
+  "nouvelles_hypotheses": [
+   "Le lien entre bmi et s5 change-t-il selon le sexe sex ?",
+   "Le lien entre mass et plas change-t-il selon que l'âge age est au-dessus ou en dessous de 40 ans ?",
+   "Le lien entre Weight et FAF change-t-il selon le genre Gender ?"
+  ],
+  "runs": [
+   "2026-11-29_0330_diabet"
+  ]
+ },
+ "en_chiffres": [
+  "6 datasets analysés, 3 écartés (illisibles, hors sujet ou indisponibles)",
+  "0 résultat solide (niveau ≥ 3/6)",
+  "3 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Enquête métabolique : décryptage des facteurs de santé",
+ "chapo": "Cette nuit, la Raspberry Pi a enquêté sur les facteurs modifiant le lien entre poids, glycémie et maladie.",
+ "paragraphes": [
+  "Durant son exploration, la machine a scruté plusieurs jeux de données publics pour identifier des pistes et observer de nouveaux liens. L'investigation s'est notamment penchée sur la manière dont les profils morphologiques, comportementaux et cliniques interagissent avec des variables telles que l'âge ou le genre.",
+  "Parmi les pistes examinées, la machine a notamment relevé qu'un profil anthropométrique et comportemental permet de classifier le genre, révélant des différences morphologiques et d'activité ancrées. De plus, les observations ont montré qu'une liaison non linéaire existe entre le type d'admission et sa source, traduisant les protocoles d'orientation des urgences hospitalières. Enfin, 3 nouvelles hypothèses ont été formulées pour les prochaines analyses, s'intéressant notamment à la façon dont le lien entre l'indice de masse corporelle et certains marqueurs biologiques change selon le sexe, ou encore à la variation du lien entre le poids et l'activité physique selon le genre."
+ ],
+ "redaction": "rédigé par gemini-3.5-flash-lite, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "l'influence de l'âge et du mode de vie sur le métabolisme",
+    "requetes": [
+     "lifestyle factors biological aging metabolic health",
+     "aging and metabolic health review"
+    ]
+   },
+   {
+    "theme": "les différences liées au sexe dans les profils de risque métabolique",
+    "requetes": [
+     "sex differences in metabolic risk profiles",
+     "gender differences metabolic disease review"
+    ]
+   }
+  ],
+  "titre": "Âge, mode de vie et profils métaboliques",
+  "paragraphes": [
+   "Le métabolisme, c'est-à-dire l'ensemble des réactions chimiques du corps, subit l'influence de l'âge et de facteurs modifiables comme l'alimentation, le sommeil ou le tabac [1, 2]. Le microbiote intestinal, c'est-à-dire l'ensemble des micro-organismes présents dans le tube digestif, joue un rôle important dans la santé et module les processus métaboliques [1]. Si la recherche relie ces habitudes de vie à des mesures de l'âge biologique, c'est-à-dire l'âge évalué par des paramètres physiologiques plutôt que par la date de naissance, les effets précis sur les mécanismes moléculaires restent encore à clarifier [2].",
+   "Les hommes et les femmes présentent des fonctionnements biologiques différents pour réguler leur métabolisme, c'est-à-dire la manière dont le corps gère son énergie [3]. Par exemple, les hommes sont généralement diagnostiqués d'un diabète de type 2 à un âge plus jeune et avec moins de graisse corporelle que les femmes, tandis que ces dernières supportent souvent une charge de risque plus élevée au moment du diagnostic [4]. Ces différences s'étendent aussi à des variations dans le microbiote intestinal selon le sexe, bien que les interactions exactes avec les risques vasculaires nécessitent encore des études approfondies [5]. Ces observations amènent à s'interroger sur la façon dont l'âge, le sexe et le mode de vie modifient concrètement le lien entre le poids, la glycémie et l'apparition des maladies."
+  ],
+  "references": [
+   {
+    "titre": "The Links Between the Gut Microbiome, Aging, Modern Lifestyle and Alzheimer's Disease",
+    "annee": 2020,
+    "auteurs": "Askarova et al.",
+    "revue": "Frontiers in Cellular and Infection Microbiology",
+    "citations": 233,
+    "url": "https://doi.org/10.3389/fcimb.2020.00104",
+    "theme": "l'influence de l'âge et du mode de vie sur le métabolisme"
+   },
+   {
+    "titre": "Effect of Modifiable Lifestyle Factors on Biological Aging",
+    "annee": 2024,
+    "auteurs": "Lu",
+    "revue": "Journal of Aging Research and Lifestyle",
+    "citations": 32,
+    "url": "https://doi.org/10.14283/jarlife.2024.13",
+    "theme": "l'influence de l'âge et du mode de vie sur le métabolisme"
+   },
+   {
+    "titre": "Sex differences in metabolic homeostasis, diabetes, and obesity",
+    "annee": 2015,
+    "auteurs": "Mauvais‐Jarvis",
+    "revue": "Biology of Sex Differences",
+    "citations": 755,
+    "url": "https://doi.org/10.1186/s13293-015-0033-y",
+    "theme": "les différences liées au sexe dans les profils de risque métabolique"
+   },
+   {
+    "titre": "Sex differences in type 2 diabetes",
+    "annee": 2023,
+    "auteurs": "Kautzky‐Willer et al.",
+    "revue": "Diabetologia",
+    "citations": 883,
+    "url": "https://doi.org/10.1007/s00125-023-05891-x",
+    "theme": "les différences liées au sexe dans les profils de risque métabolique"
+   },
+   {
+    "titre": "Sex differences in the intestinal microbiome: interactions with risk factors for atherosclerosis and cardiovascular disease",
+    "annee": 2021,
+    "auteurs": "Ahmed & Spence",
+    "revue": "Biology of Sex Differences",
+    "citations": 54,
+    "url": "https://doi.org/10.1186/s13293-021-00378-z",
+    "theme": "les différences liées au sexe dans les profils de risque métabolique"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 5 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}

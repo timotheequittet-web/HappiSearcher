@@ -1,0 +1,2424 @@
+{
+ "id": "2026-11-29_0330_diabet",
+ "date": "2026-11-29T03:35",
+ "sujet": "Santé métabolique",
+ "question": "Quels facteurs modifient le lien entre poids, glycémie et maladie (âge, sexe, tabac, mode de vie) ?",
+ "keywords": [
+  "diabet",
+  "obesity",
+  "medical cost",
+  "heart disease",
+  "stroke",
+  "kidney",
+  "liver patient"
+ ],
+ "analyse": {
+  "synthese": "L'analyse des jeux de données de santé métabolique confirme principalement des corrélations mécaniques liées à l'encodage des variables catégorielles (notamment les traitements médicamenteux binaires ou les origines ethniques) ainsi que la forte cohérence interne des mesures cliniques de laboratoire. Aucun lien causal direct n'émerge spontanément, mais les relations entre masse corporelle, glycémie et profils démographiques se prêtent à une modélisation plus fine des facteurs confondants.",
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "Il s'agit d'une statistique descriptive de base sur un groupe spécifique sans apport analytique nouveau.",
+    "hypothese": ""
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Simple correspondance descriptive d'identifiant de question dans l'enquête.",
+    "hypothese": ""
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "artefact",
+    "explication": "Correspondance parfaite entre la classe et le sujet, suggérant une fuite de données ou un identifiant redondant.",
+    "hypothese": ""
+   },
+   "F4": {
+    "id": "F4",
+    "verdict": "pertinent",
+    "explication": "Le profil anthropométrique et comportemental permet de classifier le genre, révélant des différences morphologiques et d'activité ancrées.",
+    "hypothese": "Les variables Height et Weight permettent de prédire le genre avec une forte précision en raison du dimorphisme sexuel dans la distribution de la graisse."
+   },
+   "F5": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Résultat descriptif simple sur la fréquence d'un niveau élevé de glucose sérique dans une cohorte diabétique.",
+    "hypothese": ""
+   },
+   "F6": {
+    "id": "F6",
+    "verdict": "pertinent",
+    "explication": "Liaison non linéaire entre le type d'admission et sa source, traduisant les protocoles d'orientation des urgences hospitalières.",
+    "hypothese": "Le lien entre admission_type_id et admission_source_id varie selon l'urgence de la pathologie métabolique initiale."
+   },
+   "F7": {
+    "id": "F7",
+    "verdict": "artefact",
+    "explication": "Forte corrélation négative artificielle due à l'encodage one-hot des variables mutuellement exclusives (pas de traitement vs traitement stable).",
+    "hypothese": ""
+   },
+   "F8": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Corrélation mécanique évidente entre une valeur mesurée et sa limite de confiance basse statistique.",
+    "hypothese": ""
+   },
+   "F9": {
+    "id": "F9",
+    "verdict": "trivial",
+    "explication": "Lien mathématique direct entre la valeur alternative et sa propre limite de confiance.",
+    "hypothese": ""
+   },
+   "F10": {
+    "id": "F10",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour la metformine.",
+    "hypothese": ""
+   },
+   "F11": {
+    "id": "F11",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glipizide.",
+    "hypothese": ""
+   },
+   "F12": {
+    "id": "F12",
+    "verdict": "trivial",
+    "explication": "Corrélation mathématique prévisible entre la valeur mesurée et sa borne supérieure de confiance.",
+    "hypothese": ""
+   },
+   "F13": {
+    "id": "F13",
+    "verdict": "trivial",
+    "explication": "Lien mathématique direct similaire aux précédentes bornes statistiques.",
+    "hypothese": ""
+   },
+   "F14": {
+    "id": "F14",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glyburide.",
+    "hypothese": ""
+   },
+   "F15": {
+    "id": "F15",
+    "verdict": "pertinent",
+    "explication": "L'âge est partiellement explicable par le mode de vie, l'activité physique et la corpulence, illustrant l'évolution métabolique avec le vieillissement.",
+    "hypothese": "Le lien entre le poids Weight et l'âge Age change-t-il selon le niveau d'activité physique FAF ?"
+   },
+   "F16": {
+    "id": "F16",
+    "verdict": "trivial",
+    "explication": "Forte redondance entre deux mesures sériques (s1 et s2) issues du même test sanguin standard de diabète.",
+    "hypothese": ""
+   },
+   "F17": {
+    "id": "F17",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour les motifs de sortie d'hospitalisation.",
+    "hypothese": ""
+   },
+   "F18": {
+    "id": "F18",
+    "verdict": "trivial",
+    "explication": "Constat démographique descriptif sans modélisation sous-jacente.",
+    "hypothese": ""
+   },
+   "F19": {
+    "id": "F19",
+    "verdict": "trivial",
+    "explication": "Simple statistique de prévalence des antécédents familiaux d'obésité.",
+    "hypothese": ""
+   },
+   "F20": {
+    "id": "F20",
+    "verdict": "pertinent",
+    "explication": "La glycémie plasmatique est le prédicteur biologique central du diagnostic de diabète, validant la cohérence médicale du dataset.",
+    "hypothese": "Le lien entre plas et class est-il plus fort chez les sujets jeunes en raison d'une moindre tolérance au glucose acquise ?"
+   },
+   "F21": {
+    "id": "F21",
+    "verdict": "artefact",
+    "explication": "Corrélation négative mécanique découlant de l'encodage mutuellement exclusif des catégories ethniques.",
+    "hypothese": ""
+   },
+   "F22": {
+    "id": "F22",
+    "verdict": "pertinent",
+    "explication": "Des marqueurs biologiques et cliniques standard (s3, s4, bp) reflètent des profils de risque légèrement différenciés selon le sexe.",
+    "hypothese": "Le lien entre bp et s3 change-t-il selon le sexe sex ?"
+   },
+   "F23": {
+    "id": "F23",
+    "verdict": "trivial",
+    "explication": "Corrélation interne mécanique entre les limites de confiance d'une même estimation statistique.",
+    "hypothese": ""
+   },
+   "F24": {
+    "id": "F24",
+    "verdict": "trivial",
+    "explication": "Corrélation linéaire forte entre deux séums sanguins ou marqueurs lipidiques mesurés conjointement.",
+    "hypothese": ""
+   },
+   "F25": {
+    "id": "F25",
+    "verdict": "pertinent",
+    "explication": "L'Indice de Masse Corporelle (bmi) est un facteur de risque majeur et structurant pour le développement du diabète.",
+    "hypothese": "Le lien entre bmi et class change-t-il selon la tension artérielle bp ?"
+   },
+   "F26": {
+    "id": "F26",
+    "verdict": "pertinent",
+    "explication": "La combinaison des indicateurs cliniques et anthropométriques (masse, pression) reflète l'âge biologique et l'usure métabolique.",
+    "hypothese": "Le lien entre mass et age change-t-il selon le nombre de grossesses preg ?"
+   },
+   "F27": {
+    "id": "F27",
+    "verdict": "pertinent",
+    "explication": "La parité est un indicateur de risque métabolique connu influençant la tolérance au glucose à long terme.",
+    "hypothese": "Le lien entre preg et class est-il plus fort chez les femmes plus âgées ?"
+   },
+   "F28": {
+    "id": "F28",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire des modes d'admission aux urgences.",
+    "hypothese": ""
+   },
+   "F29": {
+    "id": "F29",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire des types d'admission hospitalière.",
+    "hypothese": ""
+   },
+   "F30": {
+    "id": "F30",
+    "verdict": "pertinent",
+    "explication": "Le marqueur immunologique ou sérique s4 joue un rôle discriminant significatif dans la progression de la maladie diabétique.",
+    "hypothese": "Le lien entre s4 et class change-t-il selon l'âge age ?"
+   }
+  },
+  "pistes": [
+   "Explorer l'interaction entre l'indice de masse corporelle et les marqueurs sanguins pour classifier le risque de diabète.",
+   "Analyser l'impact de l'activité physique sur la modération du lien entre l'âge et la prise de poids.",
+   "Étudier la spécificité des profils biologiques de risque selon le genre dans les cohortes cliniques."
+  ],
+  "nouveautes": {},
+  "hypotheses": [
+   {
+    "type": "sous_groupe",
+    "dataset_id": "44187",
+    "x": "bmi",
+    "y": "s5",
+    "groupe": "sex",
+    "seuil": null,
+    "plus_fort": "1",
+    "enonce": "Le lien entre bmi et s5 change-t-il selon le sexe sex ?",
+    "requete_biblio": [
+     "bmi s5 interaction sex diabetes",
+     "body mass index serum lipids gender differences"
+    ]
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "37",
+    "x": "mass",
+    "y": "plas",
+    "groupe": "age",
+    "seuil": 40.0,
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre mass et plas change-t-il selon que l'âge age est au-dessus ou en dessous de 40 ans ?",
+    "requete_biblio": [
+     "body mass index plasma glucose age threshold",
+     "obesity plasma glucose older adults"
+    ]
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:naabiil/Obesity_Levels_Estimation",
+    "x": "Weight",
+    "y": "FAF",
+    "groupe": "Gender",
+    "seuil": null,
+    "plus_fort": "Male",
+    "enonce": "Le lien entre Weight et FAF change-t-il selon le genre Gender ?",
+    "requete_biblio": [
+     "weight physical activity frequency gender obesity",
+     "physical activity levels overweight men women"
+    ]
+   }
+  ],
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> Question = Percent of adults who achieve at least 150 minutes a week of moderate-intensity aerobic physical activity or 75 minutes a week of vigorous-intensity aerobic activity (or an equivalent combination)",
+   "stat": 8.8,
+   "score": 0.9,
+   "detail": {
+    "taux_dans_ce_groupe": "17.7%",
+    "taux_global": "2.0%",
+    "p": 0.0,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "Il s'agit d'une statistique descriptive de base sur un groupe spécifique sans apport analytique nouveau.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> QuestionID = Q043",
+   "stat": 8.8,
+   "score": 0.9,
+   "detail": {
+    "taux_dans_ce_groupe": "17.7%",
+    "taux_global": "2.0%",
+    "p": 0.0,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Simple correspondance descriptive d'identifiant de question dans l'enquête.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "cible_expliquee_par_une_variable",
+   "vars": "TopicID -> Class",
+   "stat": 1.0,
+   "score": 0.9,
+   "detail": {
+    "score_1_variable": 1.0,
+    "score_toutes": 1.0,
+    "note": "relation forte ou fuite de données",
+    "confirmation": "confirmé — balanced_accuracy = 1.00 sur des données jamais vues (hasard 0.33, découverte 1.0)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "artefact",
+    "explication": "Correspondance parfaite entre la classe et le sujet, suggérant une fuite de données ou un identifiant redondant.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "attribut_cache",
+   "vars": "signal -> Gender",
+   "stat": 0.88,
+   "score": 0.8803470325313288,
+   "detail": {
+    "balanced_accuracy": 0.88,
+    "hasard": 0.5,
+    "validation": "aléatoire",
+    "n": 859,
+    "variables_les_plus_informatives": "Height, Weight, FCVC, FAF",
+    "confirmation": "confirmé — balanced_accuracy = 0.90 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   "confirme": true,
+   "dataset": "naabiil/Obesity_Levels_Estimation",
+   "id": "F4",
+   "avis": {
+    "id": "F4",
+    "verdict": "pertinent",
+    "explication": "Le profil anthropométrique et comportemental permet de classifier le genre, révélant des différences morphologiques et d'activité ancrées.",
+    "hypothese": "Les variables Height et Weight permettent de prédire le genre avec une forte précision en raison du dimorphisme sexuel dans la distribution de la graisse."
+   }
+  },
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> max_glu_serum = >300",
+   "stat": 6.7,
+   "score": 0.8365384615384615,
+   "detail": {
+    "taux_dans_ce_groupe": "13.5%",
+    "taux_global": "2.0%",
+    "p": 8.3e-89,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "Diabetes130US",
+   "id": "F5",
+   "avis": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Résultat descriptif simple sur la fréquence d'un niveau élevé de glucose sérique dans une cohorte diabétique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "admission_type_id ~ admission_source_id",
+   "stat": 0.316,
+   "score": 0.8159272546195634,
+   "detail": {
+    "spearman": -0.398,
+    "pearson": 0.082,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = -0.37 sur 20000 lignes (découverte : -0.40)"
+   },
+   "confirme": 1.0,
+   "dataset": "Diabetes130US",
+   "id": "F6",
+   "avis": {
+    "id": "F6",
+    "verdict": "pertinent",
+    "explication": "Liaison non linéaire entre le type d'admission et sa source, traduisant les protocoles d'orientation des urgences hospitalières.",
+    "hypothese": "Le lien entre admission_type_id et admission_source_id varie selon l'urgence de la pathologie métabolique initiale."
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pioglitazone:No ~ pioglitazone:Steady",
+   "stat": -0.978,
+   "score": 0.7824024905637006,
+   "detail": {
+    "spearman": -0.978,
+    "pearson": -0.978,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.97 sur 20000 lignes (découverte : -0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F7",
+   "avis": {
+    "id": "F7",
+    "verdict": "artefact",
+    "explication": "Forte corrélation négative artificielle due à l'encodage one-hot des variables mutuellement exclusives (pas de traitement vs traitement stable).",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Data_Value ~ Low_Confidence_Limit",
+   "stat": 0.948,
+   "score": 0.75864808779951,
+   "detail": {
+    "spearman": 0.948,
+    "pearson": 0.957,
+    "n": 17910,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.95 sur 17908 lignes (découverte : +0.95)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F8",
+   "avis": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Corrélation mécanique évidente entre une valeur mesurée et sa limite de confiance basse statistique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Data_Value_Alt ~ Low_Confidence_Limit",
+   "stat": 0.948,
+   "score": 0.75864808779951,
+   "detail": {
+    "spearman": 0.948,
+    "pearson": 0.957,
+    "n": 17910,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.95 sur 17908 lignes (découverte : +0.95)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F9",
+   "avis": {
+    "id": "F9",
+    "verdict": "trivial",
+    "explication": "Lien mathématique direct entre la valeur alternative et sa propre limite de confiance.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "metformin:No ~ metformin:Steady",
+   "stat": -0.943,
+   "score": 0.754059646828253,
+   "detail": {
+    "spearman": -0.943,
+    "pearson": -0.943,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.95 sur 20000 lignes (découverte : -0.94)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F10",
+   "avis": {
+    "id": "F10",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour la metformine.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "glipizide:No ~ glipizide:Steady",
+   "stat": -0.938,
+   "score": 0.7506831068337398,
+   "detail": {
+    "spearman": -0.938,
+    "pearson": -0.938,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.94 sur 20000 lignes (découverte : -0.94)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F11",
+   "avis": {
+    "id": "F11",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glipizide.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Data_Value ~ High_Confidence_Limit ",
+   "stat": 0.937,
+   "score": 0.749328539757782,
+   "detail": {
+    "spearman": 0.937,
+    "pearson": 0.944,
+    "n": 17910,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.94 sur 17908 lignes (découverte : +0.94)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F12",
+   "avis": {
+    "id": "F12",
+    "verdict": "trivial",
+    "explication": "Corrélation mathématique prévisible entre la valeur mesurée et sa borne supérieure de confiance.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Data_Value_Alt ~ High_Confidence_Limit ",
+   "stat": 0.937,
+   "score": 0.749328539757782,
+   "detail": {
+    "spearman": 0.937,
+    "pearson": 0.944,
+    "n": 17910,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.94 sur 17908 lignes (découverte : +0.94)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F13",
+   "avis": {
+    "id": "F13",
+    "verdict": "trivial",
+    "explication": "Lien mathématique direct similaire aux précédentes bornes statistiques.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "glyburide:No ~ glyburide:Steady",
+   "stat": -0.925,
+   "score": 0.740354739045436,
+   "detail": {
+    "spearman": -0.925,
+    "pearson": -0.925,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.92 sur 20000 lignes (découverte : -0.93)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F14",
+   "avis": {
+    "id": "F14",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glyburide.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "attribut_cache",
+   "vars": "signal -> Age",
+   "stat": 0.452,
+   "score": 0.7260392271785936,
+   "detail": {
+    "r2": 0.452,
+    "hasard": 0.0,
+    "validation": "aléatoire",
+    "n": 859,
+    "variables_les_plus_informatives": "Weight, Height, FAF, TUE",
+    "confirmation": "confirmé — r2 = 0.49 sur d'autres personnes / lignes (hasard 0.00)"
+   },
+   "confirme": true,
+   "dataset": "naabiil/Obesity_Levels_Estimation",
+   "id": "F15",
+   "avis": {
+    "id": "F15",
+    "verdict": "pertinent",
+    "explication": "L'âge est partiellement explicable par le mode de vie, l'activité physique et la corpulence, illustrant l'évolution métabolique avec le vieillissement.",
+    "hypothese": "Le lien entre le poids Weight et l'âge Age change-t-il selon le niveau d'activité physique FAF ?"
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "s1 ~ s2",
+   "stat": 0.89,
+   "score": 0.7117657383957224,
+   "detail": {
+    "spearman": 0.89,
+    "pearson": 0.909,
+    "n": 214,
+    "q": 2.2e-72,
+    "confirmation": "confirmé — ρ = +0.87 sur 228 lignes (découverte : +0.89)"
+   },
+   "confirme": 1.0,
+   "dataset": "Test-Diabetes(scikit-learn)",
+   "id": "F16",
+   "avis": {
+    "id": "F16",
+    "verdict": "trivial",
+    "explication": "Forte redondance entre deux mesures sériques (s1 et s2) issues du même test sanguin standard de diabète.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "discharge_disposition_id:Discharged to Home ~ discharge_disposition_id:Other",
+   "stat": -0.88,
+   "score": 0.7036291666448089,
+   "detail": {
+    "spearman": -0.88,
+    "pearson": -0.88,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.88 sur 20000 lignes (découverte : -0.88)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F17",
+   "avis": {
+    "id": "F17",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire mutuellement exclusif pour les motifs de sortie d'hospitalisation.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> age = [20-30)",
+   "stat": 4.0,
+   "score": 0.7006172839506173,
+   "detail": {
+    "taux_dans_ce_groupe": "8.0%",
+    "taux_global": "2.0%",
+    "p": 1.3e-14,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "Diabetes130US",
+   "id": "F18",
+   "avis": {
+    "id": "F18",
+    "verdict": "trivial",
+    "explication": "Constat démographique descriptif sans modélisation sous-jacente.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> family_history_with_overweight = no",
+   "stat": 3.9,
+   "score": 0.6950908455625436,
+   "detail": {
+    "taux_dans_ce_groupe": "8.2%",
+    "taux_global": "2.1%",
+    "p": 1.9e-08,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "naabiil/Obesity_Levels_Estimation",
+   "id": "F19",
+   "avis": {
+    "id": "F19",
+    "verdict": "trivial",
+    "explication": "Simple statistique de prévalence des antécédents familiaux d'obésité.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "variable_cle_pour_cible",
+   "vars": "plas -> class",
+   "stat": 0.113,
+   "score": 0.6858305505512066,
+   "detail": {
+    "mutual_info": 0.113,
+    "part_de_l_info": 0.29,
+    "confirmation": "non applicable — revalidation impossible ('b')"
+   },
+   "confirme": null,
+   "dataset": "diabetes",
+   "id": "F20",
+   "avis": {
+    "id": "F20",
+    "verdict": "pertinent",
+    "explication": "La glycémie plasmatique est le prédicteur biologique central du diagnostic de diabète, validant la cohérence médicale du dataset.",
+    "hypothese": "Le lien entre plas et class est-il plus fort chez les sujets jeunes en raison d'une moindre tolérance au glucose acquise ?"
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "race:Caucasian ~ race:AfricanAmerican",
+   "stat": -0.832,
+   "score": 0.665475110942388,
+   "detail": {
+    "spearman": -0.832,
+    "pearson": -0.832,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.83 sur 20000 lignes (découverte : -0.83)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F21",
+   "avis": {
+    "id": "F21",
+    "verdict": "artefact",
+    "explication": "Corrélation négative mécanique découlant de l'encodage mutuellement exclusif des catégories ethniques.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "attribut_cache",
+   "vars": "signal -> sex",
+   "stat": 0.64,
+   "score": 0.6404761904761905,
+   "detail": {
+    "balanced_accuracy": 0.64,
+    "hasard": 0.5,
+    "validation": "aléatoire",
+    "n": 214,
+    "variables_les_plus_informatives": "s3, s4, s6, bp",
+    "confirmation": "confirmé — balanced_accuracy = 0.69 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   "confirme": true,
+   "dataset": "Test-Diabetes(scikit-learn)",
+   "id": "F22",
+   "avis": {
+    "id": "F22",
+    "verdict": "pertinent",
+    "explication": "Des marqueurs biologiques et cliniques standard (s3, s4, bp) reflètent des profils de risque légèrement différenciés selon le sexe.",
+    "hypothese": "Le lien entre bp et s3 change-t-il selon le sexe sex ?"
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Low_Confidence_Limit ~ High_Confidence_Limit ",
+   "stat": 0.793,
+   "score": 0.634221407230874,
+   "detail": {
+    "spearman": 0.793,
+    "pearson": 0.81,
+    "n": 17910,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.79 sur 17908 lignes (découverte : +0.79)"
+   },
+   "confirme": 1.0,
+   "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+   "id": "F23",
+   "avis": {
+    "id": "F23",
+    "verdict": "trivial",
+    "explication": "Corrélation interne mécanique entre les limites de confiance d'une même estimation statistique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "s3 ~ s4",
+   "stat": -0.789,
+   "score": 0.6311415970373038,
+   "detail": {
+    "spearman": -0.789,
+    "pearson": -0.741,
+    "n": 214,
+    "q": 2.8e-45,
+    "confirmation": "confirmé — ρ = -0.79 sur 228 lignes (découverte : -0.79)"
+   },
+   "confirme": 1.0,
+   "dataset": "Test-Diabetes(scikit-learn)",
+   "id": "F24",
+   "avis": {
+    "id": "F24",
+    "verdict": "trivial",
+    "explication": "Corrélation linéaire forte entre deux séums sanguins ou marqueurs lipidiques mesurés conjointement.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "variable_cle_pour_cible",
+   "vars": "bmi -> class",
+   "stat": 0.224,
+   "score": 0.6188277655021805,
+   "detail": {
+    "mutual_info": 0.224,
+    "part_de_l_info": 0.22,
+    "confirmation": "non applicable — revalidation impossible ('b')"
+   },
+   "confirme": null,
+   "dataset": "Test-Diabetes(scikit-learn)",
+   "id": "F25",
+   "avis": {
+    "id": "F25",
+    "verdict": "pertinent",
+    "explication": "L'Indice de Masse Corporelle (bmi) est un facteur de risque majeur et structurant pour le développement du diabète.",
+    "hypothese": "Le lien entre bmi et class change-t-il selon la tension artérielle bp ?"
+   }
+  },
+  {
+   "kind": "attribut_cache",
+   "vars": "signal -> age",
+   "stat": 0.226,
+   "score": 0.6130980295186697,
+   "detail": {
+    "r2": 0.226,
+    "hasard": 0.0,
+    "validation": "aléatoire",
+    "n": 401,
+    "variables_les_plus_informatives": "preg, pres, mass, pedi",
+    "confirmation": "confirmé — r2 = 0.33 sur d'autres personnes / lignes (hasard 0.00)"
+   },
+   "confirme": true,
+   "dataset": "diabetes",
+   "id": "F26",
+   "avis": {
+    "id": "F26",
+    "verdict": "pertinent",
+    "explication": "La combinaison des indicateurs cliniques et anthropométriques (masse, pression) reflète l'âge biologique et l'usure métabolique.",
+    "hypothese": "Le lien entre mass et age change-t-il selon le nombre de grossesses preg ?"
+   }
+  },
+  {
+   "kind": "variable_cle_pour_cible",
+   "vars": "preg -> class",
+   "stat": 0.084,
+   "score": 0.6122925304021269,
+   "detail": {
+    "mutual_info": 0.084,
+    "part_de_l_info": 0.21,
+    "confirmation": "non applicable — revalidation impossible ('b')"
+   },
+   "confirme": null,
+   "dataset": "diabetes",
+   "id": "F27",
+   "avis": {
+    "id": "F27",
+    "verdict": "pertinent",
+    "explication": "La parité est un indicateur de risque métabolique connu influençant la tolérance au glucose à long terme.",
+    "hypothese": "Le lien entre preg et class est-il plus fort chez les femmes plus âgées ?"
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "admission_source_id:Emergency ~ admission_source_id:Referral",
+   "stat": -0.754,
+   "score": 0.6035326566644478,
+   "detail": {
+    "spearman": -0.754,
+    "pearson": -0.754,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.75 sur 20000 lignes (découverte : -0.75)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F28",
+   "avis": {
+    "id": "F28",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire des modes d'admission aux urgences.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "admission_type_id:Emergency ~ admission_type_id:Elective",
+   "stat": -0.748,
+   "score": 0.5982173165173571,
+   "detail": {
+    "spearman": -0.748,
+    "pearson": -0.748,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.75 sur 20000 lignes (découverte : -0.75)"
+   },
+   "confirme": 1.0,
+   "dataset": "aai540-group3/diabetes-readmission",
+   "id": "F29",
+   "avis": {
+    "id": "F29",
+    "verdict": "artefact",
+    "explication": "Artefact d'encodage binaire des types d'admission hospitalière.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "variable_cle_pour_cible",
+   "vars": "s4 -> class",
+   "stat": 0.197,
+   "score": 0.5925831472203013,
+   "detail": {
+    "mutual_info": 0.197,
+    "part_de_l_info": 0.19,
+    "confirmation": "non applicable — revalidation impossible ('b')"
+   },
+   "confirme": null,
+   "dataset": "Test-Diabetes(scikit-learn)",
+   "id": "F30",
+   "avis": {
+    "id": "F30",
+    "verdict": "pertinent",
+    "explication": "Le marqueur immunologique ou sérique s4 joue un rôle discriminant significatif dans la progression de la maladie diabétique.",
+    "hypothese": "Le lien entre s4 et class change-t-il selon l'âge age ?"
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "Diabetes130US",
+    "target": "readmitted",
+    "description": "**Author**: Attila Reiss, Department Augmented Vision, DFKI, Germany, \"attila.reiss '@' dfki.de **Date**: August 2012. **Source**: UCI **Please cite**: Beata Strack, Jonathan P. DeShazo, Chris Gennings, Juan L. Olmo, Sebastian Ventura, Krzysztof J. Cios, and John N. Clore, &ldquo; Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records,&rdquo",
+    "url": "https://www.openml.org/d/4541",
+    "meta_cols": {
+     "sexe": "gender",
+     "age": "age"
+    },
+    "moities": {
+     "decouverte": 50720,
+     "confirmation": 20000
+    },
+    "did": "4541",
+    "colonnes": {
+     "num": [
+      "encounter_id",
+      "patient_nbr",
+      "admission_type_id",
+      "discharge_disposition_id",
+      "admission_source_id",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "number_diagnoses"
+     ],
+     "groupes": [
+      "race",
+      "gender",
+      "weight",
+      "max_glu_serum",
+      "A1Cresult",
+      "metformin",
+      "repaglinide",
+      "nateglinide",
+      "chlorpropamide",
+      "glimepiride"
+     ]
+    }
+   },
+   "lignes": 101766,
+   "colonnes": 50,
+   "fig": "2026-11-29_Diabetes130US.png",
+   "n_findings": 10,
+   "findings": [
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> max_glu_serum = >300",
+     "stat": 6.7,
+     "score": 0.8365384615384615,
+     "detail": {
+      "taux_dans_ce_groupe": "13.5%",
+      "taux_global": "2.0%",
+      "p": 8.3e-89,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "Diabetes130US",
+     "id": "F5",
+     "avis": {
+      "id": "F5",
+      "verdict": "trivial",
+      "explication": "Résultat descriptif simple sur la fréquence d'un niveau élevé de glucose sérique dans une cohorte diabétique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "admission_type_id ~ admission_source_id",
+     "stat": 0.316,
+     "score": 0.8159272546195634,
+     "detail": {
+      "spearman": -0.398,
+      "pearson": 0.082,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = -0.37 sur 20000 lignes (découverte : -0.40)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US",
+     "id": "F6",
+     "avis": {
+      "id": "F6",
+      "verdict": "pertinent",
+      "explication": "Liaison non linéaire entre le type d'admission et sa source, traduisant les protocoles d'orientation des urgences hospitalières.",
+      "hypothese": "Le lien entre admission_type_id et admission_source_id varie selon l'urgence de la pathologie métabolique initiale."
+     }
+    },
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> age = [20-30)",
+     "stat": 4.0,
+     "score": 0.7006172839506173,
+     "detail": {
+      "taux_dans_ce_groupe": "8.0%",
+      "taux_global": "2.0%",
+      "p": 1.3e-14,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "Diabetes130US",
+     "id": "F18",
+     "avis": {
+      "id": "F18",
+      "verdict": "trivial",
+      "explication": "Constat démographique descriptif sans modélisation sous-jacente.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "insulin ~ change",
+     "stat": 0.647,
+     "score": 0.4528208905386151,
+     "detail": {
+      "cramers_v": 0.647,
+      "p": 0.0,
+      "confirmation": "confirmé — V = 0.64 (découverte : 0.65)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "correlation",
+     "vars": "encounter_id ~ patient_nbr",
+     "stat": 0.548,
+     "score": 0.438185755304048,
+     "detail": {
+      "spearman": 0.548,
+      "pearson": 0.52,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.54 sur 20000 lignes (découverte : +0.55)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "insulin ~ diabetesMed",
+     "stat": 0.591,
+     "score": 0.41385274423702023,
+     "detail": {
+      "cramers_v": 0.591,
+      "p": 0.0,
+      "confirmation": "confirmé — V = 0.59 (découverte : 0.59)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "correlation",
+     "vars": "time_in_hospital ~ num_medications",
+     "stat": 0.464,
+     "score": 0.37084298900124313,
+     "detail": {
+      "spearman": 0.464,
+      "pearson": 0.468,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.46 sur 20000 lignes (découverte : +0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "change ~ diabetesMed",
+     "stat": 0.51,
+     "score": 0.35677472270320026,
+     "detail": {
+      "cramers_v": 0.51,
+      "p": 0.0,
+      "confirmation": "confirmé — V = 0.50 (découverte : 0.51)"
+     },
+     "confirme": 1.0,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ number_emergency, number_inpatient, discharge_disposition_id",
+     "stat": 1.89,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 400,
+      "sur": 20000,
+      "variables_qui_les_distinguent": "number_emergency (1.9 σ), number_inpatient (1.6 σ), discharge_disposition_id (1.4 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "Diabetes130US"
+    },
+    {
+     "kind": "predictibilite_cible",
+     "vars": "* -> readmitted",
+     "stat": 0.43,
+     "score": 0.03080809400212628,
+     "detail": {
+      "balanced_accuracy": 0.43,
+      "baseline": 0.333,
+      "avec_seulement_patient_nbr": 0.354,
+      "confirmation": "NON confirmé — balanced_accuracy = 0.43 sur des données jamais vues (hasard 0.33, découverte 0.43)"
+     },
+     "confirme": false,
+     "dataset": "Diabetes130US"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "Test-Diabetes(scikit-learn)",
+    "target": "class",
+    "description": ".. _diabetes_dataset: Diabetes dataset ---------------- Ten baseline variables, age, sex, body mass index, average blood pressure, and six blood serum measurements were obtained for each of n = 442 diabetes patients, as well as the response of interest, a quantitative measure of disease progression one year after baseline. **Data Set Characteristics:** :Number of Instances: 442 :Number of Attribut",
+    "url": "https://www.openml.org/d/44187",
+    "meta_cols": {
+     "age": "age",
+     "sexe": "sex"
+    },
+    "moities": {
+     "decouverte": 214,
+     "confirmation": 228
+    },
+    "did": "44187",
+    "colonnes": {
+     "num": [
+      "age",
+      "sex",
+      "bmi",
+      "bp",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "class"
+     ],
+     "groupes": []
+    }
+   },
+   "lignes": 442,
+   "colonnes": 11,
+   "fig": "2026-11-29_Test_Diabetes_scikit_learn_.png",
+   "n_findings": 22,
+   "findings": [
+    {
+     "kind": "correlation",
+     "vars": "s1 ~ s2",
+     "stat": 0.89,
+     "score": 0.7117657383957224,
+     "detail": {
+      "spearman": 0.89,
+      "pearson": 0.909,
+      "n": 214,
+      "q": 2.2e-72,
+      "confirmation": "confirmé — ρ = +0.87 sur 228 lignes (découverte : +0.89)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)",
+     "id": "F16",
+     "avis": {
+      "id": "F16",
+      "verdict": "trivial",
+      "explication": "Forte redondance entre deux mesures sériques (s1 et s2) issues du même test sanguin standard de diabète.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "attribut_cache",
+     "vars": "signal -> sex",
+     "stat": 0.64,
+     "score": 0.6404761904761905,
+     "detail": {
+      "balanced_accuracy": 0.64,
+      "hasard": 0.5,
+      "validation": "aléatoire",
+      "n": 214,
+      "variables_les_plus_informatives": "s3, s4, s6, bp",
+      "confirmation": "confirmé — balanced_accuracy = 0.69 sur d'autres personnes / lignes (hasard 0.50)"
+     },
+     "confirme": true,
+     "dataset": "Test-Diabetes(scikit-learn)",
+     "id": "F22",
+     "avis": {
+      "id": "F22",
+      "verdict": "pertinent",
+      "explication": "Des marqueurs biologiques et cliniques standard (s3, s4, bp) reflètent des profils de risque légèrement différenciés selon le sexe.",
+      "hypothese": "Le lien entre bp et s3 change-t-il selon le sexe sex ?"
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "s3 ~ s4",
+     "stat": -0.789,
+     "score": 0.6311415970373038,
+     "detail": {
+      "spearman": -0.789,
+      "pearson": -0.741,
+      "n": 214,
+      "q": 2.8e-45,
+      "confirmation": "confirmé — ρ = -0.79 sur 228 lignes (découverte : -0.79)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)",
+     "id": "F24",
+     "avis": {
+      "id": "F24",
+      "verdict": "trivial",
+      "explication": "Corrélation linéaire forte entre deux séums sanguins ou marqueurs lipidiques mesurés conjointement.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "bmi -> class",
+     "stat": 0.224,
+     "score": 0.6188277655021805,
+     "detail": {
+      "mutual_info": 0.224,
+      "part_de_l_info": 0.22,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "Test-Diabetes(scikit-learn)",
+     "id": "F25",
+     "avis": {
+      "id": "F25",
+      "verdict": "pertinent",
+      "explication": "L'Indice de Masse Corporelle (bmi) est un facteur de risque majeur et structurant pour le développement du diabète.",
+      "hypothese": "Le lien entre bmi et class change-t-il selon la tension artérielle bp ?"
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "s4 -> class",
+     "stat": 0.197,
+     "score": 0.5925831472203013,
+     "detail": {
+      "mutual_info": 0.197,
+      "part_de_l_info": 0.19,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "Test-Diabetes(scikit-learn)",
+     "id": "F30",
+     "avis": {
+      "id": "F30",
+      "verdict": "pertinent",
+      "explication": "Le marqueur immunologique ou sérique s4 joue un rôle discriminant significatif dans la progression de la maladie diabétique.",
+      "hypothese": "Le lien entre s4 et class change-t-il selon l'âge age ?"
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "s5 -> class",
+     "stat": 0.196,
+     "score": 0.5916945465701862,
+     "detail": {
+      "mutual_info": 0.196,
+      "part_de_l_info": 0.19,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s2 ~ s4",
+     "stat": 0.671,
+     "score": 0.5370232381549749,
+     "detail": {
+      "spearman": 0.671,
+      "pearson": 0.688,
+      "n": 214,
+      "q": 4e-28,
+      "confirmation": "confirmé — ρ = +0.63 sur 228 lignes (découverte : +0.67)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s4 ~ s5",
+     "stat": 0.642,
+     "score": 0.5139378165138444,
+     "detail": {
+      "spearman": 0.642,
+      "pearson": 0.626,
+      "n": 214,
+      "q": 3.7e-25,
+      "confirmation": "confirmé — ρ = +0.63 sur 228 lignes (découverte : +0.64)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s5 ~ class",
+     "stat": 0.616,
+     "score": 0.4927503098847078,
+     "detail": {
+      "spearman": 0.616,
+      "pearson": 0.609,
+      "n": 214,
+      "q": 1.1e-22,
+      "confirmation": "confirmé — ρ = +0.57 sur 228 lignes (découverte : +0.62)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "bmi ~ class",
+     "stat": 0.574,
+     "score": 0.45881532494631394,
+     "detail": {
+      "spearman": 0.574,
+      "pearson": 0.612,
+      "n": 214,
+      "q": 3.8e-19,
+      "confirmation": "confirmé — ρ = +0.54 sur 228 lignes (découverte : +0.57)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "bmi ~ s5",
+     "stat": 0.555,
+     "score": 0.44408378199332593,
+     "detail": {
+      "spearman": 0.555,
+      "pearson": 0.54,
+      "n": 214,
+      "q": 8.4e-18,
+      "confirmation": "confirmé — ρ = +0.43 sur 228 lignes (découverte : +0.56)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s1 ~ s4",
+     "stat": 0.546,
+     "score": 0.437170854613566,
+     "detail": {
+      "spearman": 0.546,
+      "pearson": 0.583,
+      "n": 214,
+      "q": 3.2e-17,
+      "confirmation": "confirmé — ρ = +0.49 sur 228 lignes (découverte : +0.55)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s1 ~ s5",
+     "stat": 0.522,
+     "score": 0.41770441294989313,
+     "detail": {
+      "spearman": 0.522,
+      "pearson": 0.522,
+      "n": 214,
+      "q": 1.4e-15,
+      "confirmation": "confirmé — ρ = +0.50 sur 228 lignes (découverte : +0.52)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "bmi ~ s4",
+     "stat": 0.475,
+     "score": 0.38013494183338536,
+     "detail": {
+      "spearman": 0.475,
+      "pearson": 0.445,
+      "n": 214,
+      "q": 1e-12,
+      "confirmation": "confirmé — ρ = +0.44 sur 228 lignes (découverte : +0.47)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    },
+    {
+     "kind": "correlation",
+     "vars": "s5 ~ s6",
+     "stat": 0.468,
+     "score": 0.3741813510536063,
+     "detail": {
+      "spearman": 0.468,
+      "pearson": 0.487,
+      "n": 214,
+      "q": 2.5e-12,
+      "confirmation": "confirmé — ρ = +0.44 sur 228 lignes (découverte : +0.47)"
+     },
+     "confirme": 1.0,
+     "dataset": "Test-Diabetes(scikit-learn)"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "diabetes",
+    "target": "class",
+    "description": "**Author**: [Vincent Sigillito](vgs@aplcen.apl.jhu.edu) **Source**: [Obtained from UCI](https://archive.ics.uci.edu/ml/datasets/pima+indians+diabetes) **Please cite**: [UCI citation policy](https://archive.ics.uci.edu/ml/citation_policy.html) 1. Title: Pima Indians Diabetes Database 2. Sources: (a) Original owners: National Institute of Diabetes and Digestive and Kidney Diseases (b) Donor of datab",
+    "url": "https://www.openml.org/d/37",
+    "meta_cols": {
+     "age": "age"
+    },
+    "moities": {
+     "decouverte": 401,
+     "confirmation": 367
+    },
+    "did": "37",
+    "colonnes": {
+     "num": [
+      "preg",
+      "plas",
+      "pres",
+      "skin",
+      "insu",
+      "mass",
+      "pedi",
+      "age"
+     ],
+     "groupes": [
+      "class"
+     ]
+    }
+   },
+   "lignes": 768,
+   "colonnes": 9,
+   "fig": "2026-11-29_diabetes.png",
+   "n_findings": 9,
+   "findings": [
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "plas -> class",
+     "stat": 0.113,
+     "score": 0.6858305505512066,
+     "detail": {
+      "mutual_info": 0.113,
+      "part_de_l_info": 0.29,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "diabetes",
+     "id": "F20",
+     "avis": {
+      "id": "F20",
+      "verdict": "pertinent",
+      "explication": "La glycémie plasmatique est le prédicteur biologique central du diagnostic de diabète, validant la cohérence médicale du dataset.",
+      "hypothese": "Le lien entre plas et class est-il plus fort chez les sujets jeunes en raison d'une moindre tolérance au glucose acquise ?"
+     }
+    },
+    {
+     "kind": "attribut_cache",
+     "vars": "signal -> age",
+     "stat": 0.226,
+     "score": 0.6130980295186697,
+     "detail": {
+      "r2": 0.226,
+      "hasard": 0.0,
+      "validation": "aléatoire",
+      "n": 401,
+      "variables_les_plus_informatives": "preg, pres, mass, pedi",
+      "confirmation": "confirmé — r2 = 0.33 sur d'autres personnes / lignes (hasard 0.00)"
+     },
+     "confirme": true,
+     "dataset": "diabetes",
+     "id": "F26",
+     "avis": {
+      "id": "F26",
+      "verdict": "pertinent",
+      "explication": "La combinaison des indicateurs cliniques et anthropométriques (masse, pression) reflète l'âge biologique et l'usure métabolique.",
+      "hypothese": "Le lien entre mass et age change-t-il selon le nombre de grossesses preg ?"
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "preg -> class",
+     "stat": 0.084,
+     "score": 0.6122925304021269,
+     "detail": {
+      "mutual_info": 0.084,
+      "part_de_l_info": 0.21,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "diabetes",
+     "id": "F27",
+     "avis": {
+      "id": "F27",
+      "verdict": "pertinent",
+      "explication": "La parité est un indicateur de risque métabolique connu influençant la tolérance au glucose à long terme.",
+      "hypothese": "Le lien entre preg et class est-il plus fort chez les femmes plus âgées ?"
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "skin -> class",
+     "stat": 0.071,
+     "score": 0.5799305141456006,
+     "detail": {
+      "mutual_info": 0.071,
+      "part_de_l_info": 0.18,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "diabetes"
+    },
+    {
+     "kind": "correlation",
+     "vars": "preg ~ age",
+     "stat": 0.645,
+     "score": 0.5156298359257716,
+     "detail": {
+      "spearman": 0.645,
+      "pearson": 0.555,
+      "n": 401,
+      "q": 5.3e-47,
+      "confirmation": "confirmé — ρ = +0.56 sur 367 lignes (découverte : +0.65)"
+     },
+     "confirme": 1.0,
+     "dataset": "diabetes"
+    },
+    {
+     "kind": "correlation",
+     "vars": "skin ~ insu",
+     "stat": 0.504,
+     "score": 0.40298042701383524,
+     "detail": {
+      "spearman": 0.504,
+      "pearson": 0.41,
+      "n": 401,
+      "q": 4.8e-26,
+      "confirmation": "confirmé — ρ = +0.59 sur 367 lignes (découverte : +0.50)"
+     },
+     "confirme": 1.0,
+     "dataset": "diabetes"
+    },
+    {
+     "kind": "correlation",
+     "vars": "skin ~ mass",
+     "stat": 0.451,
+     "score": 0.36093631805652954,
+     "detail": {
+      "spearman": 0.451,
+      "pearson": 0.382,
+      "n": 401,
+      "q": 1.6e-20,
+      "confirmation": "confirmé — ρ = +0.44 sur 367 lignes (découverte : +0.45)"
+     },
+     "confirme": 1.0,
+     "dataset": "diabetes"
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ insu, pedi, pres",
+     "stat": 1.91,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 8,
+      "sur": 401,
+      "variables_qui_les_distinguent": "insu (1.9 σ), pedi (1.2 σ), pres (1.1 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "diabetes"
+    },
+    {
+     "kind": "predictibilite_cible",
+     "vars": "* -> class",
+     "stat": 0.682,
+     "score": 0.14562860413764753,
+     "detail": {
+      "balanced_accuracy": 0.682,
+      "baseline": 0.5,
+      "avec_seulement_plas": 0.643,
+      "confirmation": "confirmé — balanced_accuracy = 0.69 sur des données jamais vues (hasard 0.50, découverte 0.682)"
+     },
+     "confirme": 1.0,
+     "dataset": "diabetes"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "aai540-group3/diabetes-readmission",
+    "target": null,
+    "description": "Port of the diabetes-readmission dataset from UCI (link here (https://archive.ics.uci.edu/ml/datasets/diabetes+130-us+hospitals+for+years+1999-2008)). See details there and use carefully. Basic preprocessing done by the imodels team (https://github.com/csinva/imodels) in this notebook (https://github.com/csinva/imodels-data/blob/master/notebooks_fetch_data/00_get_datasets_custom.ipynb). The target",
+    "fichier": "train.csv",
+    "url": "https://huggingface.co/datasets/aai540-group3/diabetes-readmission",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 40981,
+     "confirmation": 20000
+    },
+    "did": "hf:aai540-group3/diabetes-readmission",
+    "colonnes": {
+     "num": [
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "number_diagnoses",
+      "change",
+      "diabetesMed",
+      "race:AfricanAmerican",
+      "race:Asian",
+      "race:Caucasian",
+      "race:Hispanic",
+      "race:Other",
+      "gender:Female",
+      "gender:Male",
+      "age:70+",
+      "age:[0-10)",
+      "age:[10-20)",
+      "age:[20-50)",
+      "age:[50-70)",
+      "admission_type_id:Elective",
+      "admission_type_id:Emergency",
+      "admission_type_id:New Born"
+     ],
+     "groupes": []
+    }
+   },
+   "lignes": 81410,
+   "colonnes": 151,
+   "fig": "2026-11-29_aai540_group3_diabetes_readmission.png",
+   "n_findings": 21,
+   "findings": [
+    {
+     "kind": "correlation",
+     "vars": "pioglitazone:No ~ pioglitazone:Steady",
+     "stat": -0.978,
+     "score": 0.7824024905637006,
+     "detail": {
+      "spearman": -0.978,
+      "pearson": -0.978,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.97 sur 20000 lignes (découverte : -0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F7",
+     "avis": {
+      "id": "F7",
+      "verdict": "artefact",
+      "explication": "Forte corrélation négative artificielle due à l'encodage one-hot des variables mutuellement exclusives (pas de traitement vs traitement stable).",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "metformin:No ~ metformin:Steady",
+     "stat": -0.943,
+     "score": 0.754059646828253,
+     "detail": {
+      "spearman": -0.943,
+      "pearson": -0.943,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.95 sur 20000 lignes (découverte : -0.94)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F10",
+     "avis": {
+      "id": "F10",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire mutuellement exclusif pour la metformine.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "glipizide:No ~ glipizide:Steady",
+     "stat": -0.938,
+     "score": 0.7506831068337398,
+     "detail": {
+      "spearman": -0.938,
+      "pearson": -0.938,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.94 sur 20000 lignes (découverte : -0.94)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F11",
+     "avis": {
+      "id": "F11",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glipizide.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "glyburide:No ~ glyburide:Steady",
+     "stat": -0.925,
+     "score": 0.740354739045436,
+     "detail": {
+      "spearman": -0.925,
+      "pearson": -0.925,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.92 sur 20000 lignes (découverte : -0.93)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F14",
+     "avis": {
+      "id": "F14",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire mutuellement exclusif pour le glyburide.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "discharge_disposition_id:Discharged to Home ~ discharge_disposition_id:Other",
+     "stat": -0.88,
+     "score": 0.7036291666448089,
+     "detail": {
+      "spearman": -0.88,
+      "pearson": -0.88,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.88 sur 20000 lignes (découverte : -0.88)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F17",
+     "avis": {
+      "id": "F17",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire mutuellement exclusif pour les motifs de sortie d'hospitalisation.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "race:Caucasian ~ race:AfricanAmerican",
+     "stat": -0.832,
+     "score": 0.665475110942388,
+     "detail": {
+      "spearman": -0.832,
+      "pearson": -0.832,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.83 sur 20000 lignes (découverte : -0.83)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F21",
+     "avis": {
+      "id": "F21",
+      "verdict": "artefact",
+      "explication": "Corrélation négative mécanique découlant de l'encodage mutuellement exclusif des catégories ethniques.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "admission_source_id:Emergency ~ admission_source_id:Referral",
+     "stat": -0.754,
+     "score": 0.6035326566644478,
+     "detail": {
+      "spearman": -0.754,
+      "pearson": -0.754,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.75 sur 20000 lignes (découverte : -0.75)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F28",
+     "avis": {
+      "id": "F28",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire des modes d'admission aux urgences.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "admission_type_id:Emergency ~ admission_type_id:Elective",
+     "stat": -0.748,
+     "score": 0.5982173165173571,
+     "detail": {
+      "spearman": -0.748,
+      "pearson": -0.748,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.75 sur 20000 lignes (découverte : -0.75)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission",
+     "id": "F29",
+     "avis": {
+      "id": "F29",
+      "verdict": "artefact",
+      "explication": "Artefact d'encodage binaire des types d'admission hospitalière.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "age:70+ ~ age:[50-70)",
+     "stat": -0.724,
+     "score": 0.5792792065096356,
+     "detail": {
+      "spearman": -0.724,
+      "pearson": -0.724,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.72 sur 20000 lignes (découverte : -0.72)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "A1Cresult:None ~ A1Cresult:>8",
+     "stat": -0.663,
+     "score": 0.5301606013418391,
+     "detail": {
+      "spearman": -0.663,
+      "pearson": -0.663,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.66 sur 20000 lignes (découverte : -0.66)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "insulin:No ~ insulin:Steady",
+     "stat": -0.614,
+     "score": 0.4910922098208939,
+     "detail": {
+      "spearman": -0.614,
+      "pearson": -0.614,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.62 sur 20000 lignes (découverte : -0.61)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "admission_source_id:Referral ~ admission_type_id:Elective",
+     "stat": 0.606,
+     "score": 0.4849543529438582,
+     "detail": {
+      "spearman": 0.606,
+      "pearson": 0.606,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.61 sur 20000 lignes (découverte : +0.61)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "admission_source_id:Emergency ~ admission_type_id:Emergency",
+     "stat": 0.598,
+     "score": 0.4784953030010772,
+     "detail": {
+      "spearman": 0.598,
+      "pearson": 0.598,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.60 sur 20000 lignes (découverte : +0.60)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "insulin:No ~ diabetesMed",
+     "stat": -0.592,
+     "score": 0.47391919131676724,
+     "detail": {
+      "spearman": -0.592,
+      "pearson": -0.592,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.59 sur 20000 lignes (découverte : -0.59)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    },
+    {
+     "kind": "correlation",
+     "vars": "insulin:No ~ change",
+     "stat": -0.514,
+     "score": 0.41138604344370666,
+     "detail": {
+      "spearman": -0.514,
+      "pearson": -0.514,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.51 sur 20000 lignes (découverte : -0.51)"
+     },
+     "confirme": 1.0,
+     "dataset": "aai540-group3/diabetes-readmission"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+    "target": "Class",
+    "description": "Nutrition, Physical Activity, and Obesity - Behavioral Risk Factor Surveillance System Description This dataset includes data on adult's diet, physical activity, and weight status from Behavioral Risk Factor Surveillance System. This data is used for DNPAO's Data, Trends, and Maps database, which provides national and state specific data on obesity, nutrition, physical activity, and breastfeeding.",
+    "fichier": "data/dataset.csv",
+    "url": "https://huggingface.co/datasets/HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 51965,
+     "confirmation": 20000
+    },
+    "did": "hf:HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+    "colonnes": {
+     "num": [
+      "YearStart",
+      "YearEnd",
+      "Data_Value_Unit",
+      "Data_Value",
+      "Data_Value_Alt",
+      "Low_Confidence_Limit",
+      "High_Confidence_Limit ",
+      "Sample_Size",
+      "LocationID"
+     ],
+     "groupes": [
+      "Class",
+      "Topic",
+      "ClassID",
+      "TopicID",
+      "StratificationCategory1",
+      "StratificationCategoryId1"
+     ]
+    }
+   },
+   "lignes": 104272,
+   "colonnes": 33,
+   "fig": "2026-11-29_HHS_Official_nutrition_physical_activity.png",
+   "n_findings": 13,
+   "findings": [
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> Question = Percent of adults who achieve at least 150 minutes a week of moderate-intensity aerobic physical activity or 75 minutes a week of vigorous-intensity aerobic activity (or an equivalent combination)",
+     "stat": 8.8,
+     "score": 0.9,
+     "detail": {
+      "taux_dans_ce_groupe": "17.7%",
+      "taux_global": "2.0%",
+      "p": 0.0,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "trivial",
+      "explication": "Il s'agit d'une statistique descriptive de base sur un groupe spécifique sans apport analytique nouveau.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> QuestionID = Q043",
+     "stat": 8.8,
+     "score": 0.9,
+     "detail": {
+      "taux_dans_ce_groupe": "17.7%",
+      "taux_global": "2.0%",
+      "p": 0.0,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "trivial",
+      "explication": "Simple correspondance descriptive d'identifiant de question dans l'enquête.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "cible_expliquee_par_une_variable",
+     "vars": "TopicID -> Class",
+     "stat": 1.0,
+     "score": 0.9,
+     "detail": {
+      "score_1_variable": 1.0,
+      "score_toutes": 1.0,
+      "note": "relation forte ou fuite de données",
+      "confirmation": "confirmé — balanced_accuracy = 1.00 sur des données jamais vues (hasard 0.33, découverte 1.0)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "artefact",
+      "explication": "Correspondance parfaite entre la classe et le sujet, suggérant une fuite de données ou un identifiant redondant.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Data_Value ~ Low_Confidence_Limit",
+     "stat": 0.948,
+     "score": 0.75864808779951,
+     "detail": {
+      "spearman": 0.948,
+      "pearson": 0.957,
+      "n": 17910,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.95 sur 17908 lignes (découverte : +0.95)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F8",
+     "avis": {
+      "id": "F8",
+      "verdict": "trivial",
+      "explication": "Corrélation mécanique évidente entre une valeur mesurée et sa limite de confiance basse statistique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Data_Value_Alt ~ Low_Confidence_Limit",
+     "stat": 0.948,
+     "score": 0.75864808779951,
+     "detail": {
+      "spearman": 0.948,
+      "pearson": 0.957,
+      "n": 17910,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.95 sur 17908 lignes (découverte : +0.95)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F9",
+     "avis": {
+      "id": "F9",
+      "verdict": "trivial",
+      "explication": "Lien mathématique direct entre la valeur alternative et sa propre limite de confiance.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Data_Value ~ High_Confidence_Limit ",
+     "stat": 0.937,
+     "score": 0.749328539757782,
+     "detail": {
+      "spearman": 0.937,
+      "pearson": 0.944,
+      "n": 17910,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.94 sur 17908 lignes (découverte : +0.94)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F12",
+     "avis": {
+      "id": "F12",
+      "verdict": "trivial",
+      "explication": "Corrélation mathématique prévisible entre la valeur mesurée et sa borne supérieure de confiance.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Data_Value_Alt ~ High_Confidence_Limit ",
+     "stat": 0.937,
+     "score": 0.749328539757782,
+     "detail": {
+      "spearman": 0.937,
+      "pearson": 0.944,
+      "n": 17910,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.94 sur 17908 lignes (découverte : +0.94)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F13",
+     "avis": {
+      "id": "F13",
+      "verdict": "trivial",
+      "explication": "Lien mathématique direct similaire aux précédentes bornes statistiques.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Low_Confidence_Limit ~ High_Confidence_Limit ",
+     "stat": 0.793,
+     "score": 0.634221407230874,
+     "detail": {
+      "spearman": 0.793,
+      "pearson": 0.81,
+      "n": 17910,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.79 sur 17908 lignes (découverte : +0.79)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral",
+     "id": "F23",
+     "avis": {
+      "id": "F23",
+      "verdict": "trivial",
+      "explication": "Corrélation interne mécanique entre les limites de confiance d'une même estimation statistique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "TopicID -> Class",
+     "stat": 0.92,
+     "score": 0.567356114373366,
+     "detail": {
+      "mutual_info": 0.92,
+      "part_de_l_info": 0.17,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral"
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "Topic -> Class",
+     "stat": 0.92,
+     "score": 0.5672697393868394,
+     "detail": {
+      "mutual_info": 0.92,
+      "part_de_l_info": 0.17,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral"
+    },
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "ClassID -> Class",
+     "stat": 0.92,
+     "score": 0.5672197328156925,
+     "detail": {
+      "mutual_info": 0.92,
+      "part_de_l_info": 0.17,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral"
+    },
+    {
+     "kind": "predictibilite_cible",
+     "vars": "* -> Class",
+     "stat": 1.0,
+     "score": 0.5333333333333334,
+     "detail": {
+      "balanced_accuracy": 1.0,
+      "baseline": 0.333,
+      "avec_seulement_TopicID": 1.0,
+      "confirmation": "confirmé — balanced_accuracy = 1.00 sur des données jamais vues (hasard 0.33, découverte 1.0)"
+     },
+     "confirme": 1.0,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral"
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ Low_Confidence_Limit, Data_Value, Data_Value_Alt",
+     "stat": 2.1,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 400,
+      "sur": 20000,
+      "variables_qui_les_distinguent": "Low_Confidence_Limit (2.1 σ), Data_Value (2.0 σ), Data_Value_Alt (2.0 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "HHS-Official/nutrition-physical-activity-and-obesity-behavioral"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "naabiil/Obesity_Levels_Estimation",
+    "target": null,
+    "description": "Estimation of Obesity Levels Based on Eating Habits and Physical Condition Overview This dataset is designed to estimate obesity levels based on several parameters including eating habits, physical condition, and lifestyle. It includes data from diverse individuals across different demographics, offering insights for research in healthcare, nutrition, and public health. Dataset Characteristics - T",
+    "fichier": "train.csv",
+    "url": "https://huggingface.co/datasets/naabiil/Obesity_Levels_Estimation",
+    "meta_cols": {
+     "sexe": "Gender",
+     "age": "Age"
+    },
+    "moities": {
+     "decouverte": 859,
+     "confirmation": 829
+    },
+    "did": "hf:naabiil/Obesity_Levels_Estimation",
+    "colonnes": {
+     "num": [
+      "Age",
+      "Height",
+      "Weight",
+      "FCVC",
+      "NCP",
+      "CH2O",
+      "FAF",
+      "TUE"
+     ],
+     "groupes": [
+      "Gender",
+      "family_history_with_overweight",
+      "FAVC",
+      "CAEC",
+      "SMOKE",
+      "SCC",
+      "CALC",
+      "MTRANS",
+      "NObeyesdad"
+     ]
+    }
+   },
+   "lignes": 1688,
+   "colonnes": 17,
+   "fig": "2026-11-29_naabiil_Obesity_Levels_Estimation.png",
+   "n_findings": 9,
+   "findings": [
+    {
+     "kind": "attribut_cache",
+     "vars": "signal -> Gender",
+     "stat": 0.88,
+     "score": 0.8803470325313288,
+     "detail": {
+      "balanced_accuracy": 0.88,
+      "hasard": 0.5,
+      "validation": "aléatoire",
+      "n": 859,
+      "variables_les_plus_informatives": "Height, Weight, FCVC, FAF",
+      "confirmation": "confirmé — balanced_accuracy = 0.90 sur d'autres personnes / lignes (hasard 0.50)"
+     },
+     "confirme": true,
+     "dataset": "naabiil/Obesity_Levels_Estimation",
+     "id": "F4",
+     "avis": {
+      "id": "F4",
+      "verdict": "pertinent",
+      "explication": "Le profil anthropométrique et comportemental permet de classifier le genre, révélant des différences morphologiques et d'activité ancrées.",
+      "hypothese": "Les variables Height et Weight permettent de prédire le genre avec une forte précision en raison du dimorphisme sexuel dans la distribution de la graisse."
+     }
+    },
+    {
+     "kind": "attribut_cache",
+     "vars": "signal -> Age",
+     "stat": 0.452,
+     "score": 0.7260392271785936,
+     "detail": {
+      "r2": 0.452,
+      "hasard": 0.0,
+      "validation": "aléatoire",
+      "n": 859,
+      "variables_les_plus_informatives": "Weight, Height, FAF, TUE",
+      "confirmation": "confirmé — r2 = 0.49 sur d'autres personnes / lignes (hasard 0.00)"
+     },
+     "confirme": true,
+     "dataset": "naabiil/Obesity_Levels_Estimation",
+     "id": "F15",
+     "avis": {
+      "id": "F15",
+      "verdict": "pertinent",
+      "explication": "L'âge est partiellement explicable par le mode de vie, l'activité physique et la corpulence, illustrant l'évolution métabolique avec le vieillissement.",
+      "hypothese": "Le lien entre le poids Weight et l'âge Age change-t-il selon le niveau d'activité physique FAF ?"
+     }
+    },
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> family_history_with_overweight = no",
+     "stat": 3.9,
+     "score": 0.6950908455625436,
+     "detail": {
+      "taux_dans_ce_groupe": "8.2%",
+      "taux_global": "2.1%",
+      "p": 1.9e-08,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "naabiil/Obesity_Levels_Estimation",
+     "id": "F19",
+     "avis": {
+      "id": "F19",
+      "verdict": "trivial",
+      "explication": "Simple statistique de prévalence des antécédents familiaux d'obésité.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Height ~ Weight",
+     "stat": 0.495,
+     "score": 0.3962299284185236,
+     "detail": {
+      "spearman": 0.495,
+      "pearson": 0.485,
+      "n": 859,
+      "q": 6.5e-53,
+      "confirmation": "confirmé — ρ = +0.43 sur 829 lignes (découverte : +0.49)"
+     },
+     "confirme": 1.0,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "Gender ~ NObeyesdad",
+     "stat": 0.54,
+     "score": 0.378104041646761,
+     "detail": {
+      "cramers_v": 0.54,
+      "p": 3e-51,
+      "confirmation": "confirmé — V = 0.58 (découverte : 0.54)"
+     },
+     "confirme": 1.0,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "family_history_with_overweight ~ NObeyesdad",
+     "stat": 0.521,
+     "score": 0.3645040920858914,
+     "detail": {
+      "cramers_v": 0.521,
+      "p": 1.8e-47,
+      "confirmation": "confirmé — V = 0.57 (découverte : 0.52)"
+     },
+     "confirme": 1.0,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "family_history_with_overweight ~ CAEC",
+     "stat": 0.456,
+     "score": 0.31892684150675504,
+     "detail": {
+      "cramers_v": 0.456,
+      "p": 2e-38,
+      "confirmation": "confirmé — V = 0.32 (découverte : 0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ TUE, Weight, FCVC",
+     "stat": 1.58,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 18,
+      "sur": 859,
+      "variables_qui_les_distinguent": "TUE (1.6 σ), Weight (1.1 σ), FCVC (1.0 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "CAEC ~ NObeyesdad",
+     "stat": 0.402,
+     "score": 0.2813468030745427,
+     "detail": {
+      "cramers_v": 0.402,
+      "p": 3.6e-77,
+      "confirmation": "confirmé — V = 0.34 (découverte : 0.40)"
+     },
+     "confirme": 1.0,
+     "dataset": "naabiil/Obesity_Levels_Estimation"
+    }
+   ]
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_tabular",
+   "ref": "healthcare-biomedical-ai/Obesity-Research-Citation-Support-Verification-Dataset",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Xiaofan101/DiabetesResearchPaper",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Gopher-Lab/huberman_lab_Dr._Zachary_Knight_The_Science_of_Hunger__Medications_to_Combat_Obesity",
+   "erreur": "trop petit ((191, 2))"
+  }
+ ],
+ "hypotheses_testees": []
+}
