@@ -1,0 +1,145 @@
+{
+ "date": "2026-11-30",
+ "faits": {
+  "date": "2026-11-30",
+  "date_longue": "30 novembre 2026",
+  "sujets": [
+   "Signatures dans la démarche (IMU)"
+  ],
+  "questions": [
+   "Les signaux d'accéléromètre et de gyroscope (téléphone, montre) trahissent-ils le genre, l'âge ou l'identité de la personne, et quels axes portent cette information ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "josefheidler/har_gait_adults_2023-lendt",
+    "lignes": 78201,
+    "colonnes": 12,
+    "resultats_bruts": 3,
+    "confirmes_sur_moitie_independante": 2
+   }
+  ],
+  "datasets_ecartes": 5,
+  "hypotheses_testees": [
+   {
+    "id": "H81",
+    "enonce": "Le lien entre bmi et s5 change-t-il selon le sexe sex ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans Test-Diabetes(scikit-learn), la corrélation bmi~s5 vaut +0.46 pour « sex = 0.05068011873981862 » contre +0.39 pour « sex = -0.044641636506989144 » (écart 0.07, p = 0.53).",
+    "bloque_a": null,
+    "litterature": "Le lien entre la corpulence et divers marqueurs physiologiques selon le sexe est amplement documenté en épidémiologie."
+   },
+   {
+    "id": "H82",
+    "enonce": "Le lien entre mass et plas change-t-il selon que l'âge age est au-dessus ou en dessous de 40 ans ?",
+    "statut": "non concluante",
+    "niveau": 0,
+    "qualification": "non concluante",
+    "resultat": "Dans diabetes, la corrélation mass~plas vaut +0.09 pour « age > 40 » contre +0.27 pour « age ≤ 40 » (p = 0.15).",
+    "bloque_a": null,
+    "litterature": "L'interaction entre l'âge, la composition corporelle et la glycémie à jeun est un classique de la littérature métabolique."
+   },
+   {
+    "id": "H83",
+    "enonce": "Le lien entre Weight et FAF change-t-il selon le genre Gender ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans naabiil/Obesity_Levels_Estimation, la corrélation Weight~FAF vaut -0.15 pour « Gender = Male » contre -0.07 pour « Gender = Female » (p = 0.26).",
+    "bloque_a": null,
+    "litterature": "Les différences genrées dans l'activité physique et son impact sur l'arthrose ou l'obésité ont déjà fait l'objet de nombreuses études."
+   }
+  ],
+  "bilan_tests": {
+   "réfutée": 2,
+   "non concluante": 1
+  },
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [
+   {
+    "dataset": "josefheidler/har_gait_adults_2023-lendt",
+    "variables": "acc_y ~ ground_reaction_force_n",
+    "type": "relation_monotone_non_lineaire",
+    "explication": "Forte corrélation de Spearman entre l'accélération latérale ou verticale acc_y et la force de réaction au sol, confirmée sur l'échantillon indépendant.",
+    "detail": "confirmé — ρ = -0.41 sur 20000 lignes (découverte : -0.41)"
+   }
+  ],
+  "nombre_nouvelles_hypotheses": 3,
+  "nouvelles_hypotheses": [
+   "Le lien entre acc_y et ground_reaction_force_n change-t-il selon la condition de marche condition ?",
+   "Le lien entre acc_z et speed_kph change-t-il selon le variant variant ?",
+   "Le lien entre speed_kph et ground_reaction_force_n est-il plus fort lorsque speed_kph est au-dessus du seuil de 5.0 ?"
+  ],
+  "runs": [
+   "2026-11-30_0330_imu"
+  ]
+ },
+ "en_chiffres": [
+  "1 dataset analysé, 5 écartés (illisibles, hors sujet ou indisponibles)",
+  "3 hypothèses testées : 2 réfutée, 1 non concluante",
+  "0 résultat solide (niveau ≥ 3/6)",
+  "3 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Signatures dans la démarche (IMU) : 3 hypothèses testées, aucune retenue",
+ "chapo": "Nuit du 30 novembre 2026. Question du jour : Les signaux d'accéléromètre et de gyroscope (téléphone, montre) trahissent-ils le genre, l'âge ou l'identité de la personne, et quels axes portent cette information ? Datasets étudiés : josefheidler/har_gait_adults_2023-lendt.",
+ "paragraphes": [
+  "La Raspberry a d'abord testé 3 hypothèses proposées lors d'une nuit précédente, chaque fois sur une moitié des données qui n'avait jamais servi à les formuler. Aucune n'a résisté à ce test.",
+  "Côté exploration, la piste la plus intéressante concerne josefheidler/har_gait_adults_2023-lendt (acc_y ~ ground_reaction_force_n) : Forte corrélation de Spearman entre l'accélération latérale ou verticale acc_y et la force de réaction au sol, confirmée sur l'échantillon indépendant. Elle sera testée formellement plus tard.",
+  "3 nouvelles hypothèses attendent la nuit prochaine."
+ ],
+ "redaction": "rédigé automatiquement à partir des données (sans LLM)",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "reconnaissance d'identité par la démarche IMU",
+    "requetes": [
+     "gait recognition smartphone accelerometer gyroscope",
+     "human gait biometrics wearable sensors"
+    ]
+   },
+   {
+    "theme": "analyse des signaux de marche et démographie",
+    "requetes": [
+     "accelerometer gait analysis age gender",
+     "human activity recognition sensor signals"
+    ]
+   }
+  ],
+  "titre": "La marche et les mouvements passés au crible par les capteurs",
+  "paragraphes": [
+   "La reconnaissance de la démarche consiste à identifier les individus en se basant sur leur manière de marcher, considérée comme un trait biométrique unique [1, 2]. Pour analyser ces mouvements, la recherche utilise des dispositifs portables dotés de capteurs inertiels, c'est-à-dire une combinaison d'accéléromètres mesurant l'accélération, de gyroscopes et parfois de magnétomètres dans une même unité [1, 3]. Ces technologies permettent une surveillance continue dans divers environnements [3].",
+   "Les méthodes actuelles s'appuient sur l'apprentissage profond, une technique d'intelligence artificielle permettant aux ordinateurs d'apprendre automatiquement à partir de données [2]. Si les approches récentes parviennent à reconnaître les utilisateurs à l'aide d'un seul appareil intelligent dans des conditions contrôlées ou réalistes, des défis subsistent quant aux performances et aux limites de ces systèmes [1, 2]. Il reste ainsi à déterminer précisément comment les signaux de mouvement capturés par les appareils du quotidien traduisent les caractéristiques personnelles."
+  ],
+  "references": [
+   {
+    "titre": "Inertial Sensor-Based Gait Recognition: A Review",
+    "annee": 2015,
+    "auteurs": "Šprager & Jurič",
+    "revue": "Sensors",
+    "citations": 420,
+    "url": "https://doi.org/10.3390/s150922089",
+    "theme": "reconnaissance d'identité par la démarche IMU"
+   },
+   {
+    "titre": "Deep Gait Recognition: A Survey",
+    "annee": 2022,
+    "auteurs": "Sepas‐Moghaddam & Etemad",
+    "revue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "citations": 408,
+    "url": "https://doi.org/10.1109/tpami.2022.3151865",
+    "theme": "reconnaissance d'identité par la démarche IMU"
+   },
+   {
+    "titre": "Wearables for Running Gait Analysis: A Systematic Review",
+    "annee": 2022,
+    "auteurs": "Mason et al.",
+    "revue": "Sports Medicine",
+    "citations": 197,
+    "url": "https://doi.org/10.1007/s40279-022-01760-6",
+    "theme": "analyse des signaux de marche et démographie"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 3 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}

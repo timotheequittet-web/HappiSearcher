@@ -1,0 +1,659 @@
+{
+ "id": "2026-11-30_0330_imu",
+ "date": "2026-11-30T03:39",
+ "sujet": "Signatures dans la démarche (IMU)",
+ "question": "Les signaux d'accéléromètre et de gyroscope (téléphone, montre) trahissent-ils le genre, l'âge ou l'identité de la personne, et quels axes portent cette information ?",
+ "keywords": [
+  "imu",
+  "gait",
+  "accelerometer",
+  "gyroscope",
+  "human activity recognition",
+  "har",
+  "wisdm",
+  "smartphone sensor",
+  "fall detection",
+  "walking"
+ ],
+ "analyse": {
+  "synthese": "Cette session explore les signatures biomécaniques de la marche via l'accélérométrie et les forces de réaction au sol. L'analyse des données de la cuisse montre un lien net entre l'accélération verticale (acc_y) et la force de réaction au sol (ground_reaction_force_n). Les tests précédents sur d'autres thématiques n'ont pas confirmé de modulations par le genre ou l'âge, orientant nos efforts vers des dynamiques cinématiques pures.",
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation de Spearman entre l'accélération latérale ou verticale acc_y et la force de réaction au sol, confirmée sur l'échantillon indépendant.",
+    "hypothese": "Le lien entre acc_y et ground_reaction_force_n est modulé par la vitesse de marche speed_kph."
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Il s'agit de la même relation que F1 exprimée via le coefficient de Pearson, constituant un doublon statistique.",
+    "hypothese": ""
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "artefact",
+    "explication": "Détection d'anomalies purement descriptive basée sur les événements de contact initial et final, sans enseignement nouveau sur la structure des signaux.",
+    "hypothese": ""
+   }
+  },
+  "pistes": [
+   "Examiner la contribution des différents axes acc_x, acc_y, acc_z pour estimer la force de réaction au sol selon la condition de marche",
+   "Étudier l'impact de la vitesse (speed_kph) sur la non-linéarité observée entre l'accélérométrie et la force",
+   "Rechercher des signatures d'identité ou de variant dans les phases d'initial_contact et final_contact"
+  ],
+  "nouveautes": {
+   "81": {
+    "id": "H81",
+    "nouveaute": "deja_connu",
+    "explication": "Le lien entre la corpulence et divers marqueurs physiologiques selon le sexe est amplement documenté en épidémiologie."
+   },
+   "82": {
+    "id": "H82",
+    "nouveaute": "deja_connu",
+    "explication": "L'interaction entre l'âge, la composition corporelle et la glycémie à jeun est un classique de la littérature métabolique."
+   },
+   "83": {
+    "id": "H83",
+    "nouveaute": "deja_connu",
+    "explication": "Les différences genrées dans l'activité physique et son impact sur l'arthrose ou l'obésité ont déjà fait l'objet de nombreuses études."
+   }
+  },
+  "hypotheses": [
+   {
+    "type": "sous_groupe",
+    "dataset_id": "josefheidler/har_gait_adults_2023-lendt",
+    "x": "acc_y",
+    "y": "ground_reaction_force_n",
+    "groupe": "condition",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre acc_y et ground_reaction_force_n change-t-il selon la condition de marche condition ?",
+    "requete_biblio": [
+     "accelerometer thigh gait ground reaction force condition"
+    ]
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "josefheidler/har_gait_adults_2023-lendt",
+    "x": "acc_z",
+    "y": "speed_kph",
+    "groupe": "variant",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre acc_z et speed_kph change-t-il selon le variant variant ?",
+    "requete_biblio": [
+     "thigh acceleration speed gait variant"
+    ]
+   },
+   {
+    "type": "seuil",
+    "dataset_id": "josefheidler/har_gait_adults_2023-lendt",
+    "x": "speed_kph",
+    "y": "ground_reaction_force_n",
+    "seuil": 5.0,
+    "forme": "pente",
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre speed_kph et ground_reaction_force_n est-il plus fort lorsque speed_kph est au-dessus du seuil de 5.0 ?",
+    "requete_biblio": [
+     "walking speed ground reaction force threshold"
+    ]
+   }
+  ],
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "acc_y ~ ground_reaction_force_n",
+   "stat": 0.251,
+   "score": 0.7509143576639015,
+   "detail": {
+    "spearman": -0.413,
+    "pearson": -0.162,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = -0.41 sur 20000 lignes (découverte : -0.41)"
+   },
+   "confirme": 1.0,
+   "dataset": "josefheidler/har_gait_adults_2023-lendt",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation de Spearman entre l'accélération latérale ou verticale acc_y et la force de réaction au sol, confirmée sur l'échantillon indépendant.",
+    "hypothese": "Le lien entre acc_y et ground_reaction_force_n est modulé par la vitesse de marche speed_kph."
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "acc_y ~ ground_reaction_force_n",
+   "stat": -0.413,
+   "score": 0.3300840913650552,
+   "detail": {
+    "spearman": -0.413,
+    "pearson": -0.162,
+    "n": 20000,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.41 sur 20000 lignes (découverte : -0.41)"
+   },
+   "confirme": 1.0,
+   "dataset": "josefheidler/har_gait_adults_2023-lendt",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Il s'agit de la même relation que F1 exprimée via le coefficient de Pearson, constituant un doublon statistique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "profil_anomalies",
+   "vars": "anomalies ~ initial_contact, final_contact, acc_z",
+   "stat": 3.75,
+   "score": 0.3,
+   "detail": {
+    "n_anomalies": 400,
+    "sur": 20000,
+    "variables_qui_les_distinguent": "initial_contact (3.7 σ), final_contact (1.7 σ), acc_z (1.6 σ)",
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "josefheidler/har_gait_adults_2023-lendt",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "artefact",
+    "explication": "Détection d'anomalies purement descriptive basée sur les événements de contact initial et final, sans enseignement nouveau sur la structure des signaux.",
+    "hypothese": ""
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "josefheidler/har_gait_adults_2023-lendt",
+    "target": "label",
+    "description": "Lendt 2023 — thigh accelerometry + insole gait events, healthy adults A thigh-worn Axivity AX6 accelerometer (100 Hz, lateral dominant mid-thigh) recorded simultaneously with a loadsol pro force-sensing insole on the same leg, during four 2-minute treadmill walking trials at 2, 3, 4 and 5 km/h and one 5-minute outdoor walk at preferred speed, by 21 healthy adults in Cologne, Germany. Every sample ",
+    "fichier": "harmonized/intent-ibis.parquet",
+    "url": "https://huggingface.co/datasets/josefheidler/har_gait_adults_2023-lendt",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 39311,
+     "confirmation": 20000
+    },
+    "did": "hf:josefheidler/har_gait_adults_2023-lendt",
+    "colonnes": {
+     "num": [
+      "acc_x",
+      "acc_y",
+      "acc_z",
+      "speed_kph",
+      "ground_reaction_force_n",
+      "initial_contact",
+      "final_contact"
+     ],
+     "groupes": [
+      "condition",
+      "variant"
+     ]
+    }
+   },
+   "lignes": 78201,
+   "colonnes": 12,
+   "fig": "2026-11-30_josefheidler_har_gait_adults_2023_lendt.png",
+   "n_findings": 3,
+   "findings": [
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "acc_y ~ ground_reaction_force_n",
+     "stat": 0.251,
+     "score": 0.7509143576639015,
+     "detail": {
+      "spearman": -0.413,
+      "pearson": -0.162,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = -0.41 sur 20000 lignes (découverte : -0.41)"
+     },
+     "confirme": 1.0,
+     "dataset": "josefheidler/har_gait_adults_2023-lendt",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "pertinent",
+      "explication": "Forte corrélation de Spearman entre l'accélération latérale ou verticale acc_y et la force de réaction au sol, confirmée sur l'échantillon indépendant.",
+      "hypothese": "Le lien entre acc_y et ground_reaction_force_n est modulé par la vitesse de marche speed_kph."
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "acc_y ~ ground_reaction_force_n",
+     "stat": -0.413,
+     "score": 0.3300840913650552,
+     "detail": {
+      "spearman": -0.413,
+      "pearson": -0.162,
+      "n": 20000,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.41 sur 20000 lignes (découverte : -0.41)"
+     },
+     "confirme": 1.0,
+     "dataset": "josefheidler/har_gait_adults_2023-lendt",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "trivial",
+      "explication": "Il s'agit de la même relation que F1 exprimée via le coefficient de Pearson, constituant un doublon statistique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ initial_contact, final_contact, acc_z",
+     "stat": 3.75,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 400,
+      "sur": 20000,
+      "variables_qui_les_distinguent": "initial_contact (3.7 σ), final_contact (1.7 σ), acc_z (1.6 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "josefheidler/har_gait_adults_2023-lendt",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "artefact",
+      "explication": "Détection d'anomalies purement descriptive basée sur les événements de contact initial et final, sans enseignement nouveau sur la structure des signaux.",
+      "hypothese": ""
+     }
+    }
+   ]
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_tabular",
+   "ref": "ccccEsion/IMUG-Bench",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Neruips/multimodal-gait-vibration-dataset",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "monster-monash/WISDM2",
+   "erreur": "Expected 2 fields in line 49, saw 3"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Housto4/labeled-gaits-500k",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "stark0908/WISDM",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": [
+  {
+   "id": 81,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "44187",
+    "x": "bmi",
+    "y": "s5",
+    "groupe": "sex",
+    "seuil": null,
+    "plus_fort": "1",
+    "enonce": "Le lien entre bmi et s5 change-t-il selon le sexe sex ?",
+    "requete_biblio": [
+     "bmi s5 interaction sex diabetes",
+     "body mass index serum lipids gender differences"
+    ]
+   },
+   "statut": "réfutée",
+   "resume": "Dans Test-Diabetes(scikit-learn), la corrélation bmi~s5 vaut +0.46 pour « sex = 0.05068011873981862 » contre +0.39 pour « sex = -0.044641636506989144 » (écart 0.07, p = 0.53). [Testé sur : moitié de confirmation (228 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "sex = -0.044641636506989144": {
+      "rho": 0.394,
+      "pearson": 0.318,
+      "n": 128
+     },
+     "sex = 0.05068011873981862": {
+      "rho": 0.464,
+      "pearson": 0.39,
+      "n": 100
+     }
+    },
+    "p_difference": 0.526,
+    "donnees_test": "moitié de confirmation (228 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.53, seuil corrigé 0.05 (3 tests cette nuit)"
+   },
+   "sujet": "Santé métabolique",
+   "biblio": [
+    {
+     "titre": "Fat distribution and gender differences in serum lipids in men and women from four European communities",
+     "annee": 1991,
+     "citations": 100,
+     "url": "https://doi.org/10.1016/0021-9150(91)90022-u"
+    },
+    {
+     "titre": "Differences in Serum Lipids in Australian Children: Is Diet Responsible?",
+     "annee": 1993,
+     "citations": 51,
+     "url": "https://doi.org/10.1093/ije/22.2.247"
+    },
+    {
+     "titre": "Body mass index and serum lipid profile: Association with atopic dermatitis in a paediatric population",
+     "annee": 2019,
+     "citations": 40,
+     "url": "https://doi.org/10.1111/ajd.13154"
+    },
+    {
+     "titre": "Intestinal Microbiota Is Influenced by Gender and Body Mass Index",
+     "annee": 2016,
+     "citations": 754,
+     "url": "https://doi.org/10.1371/journal.pone.0154090"
+    },
+    {
+     "titre": "Body Mass Index Differences in the Gut Microbiota Are Gender Specific",
+     "annee": 2018,
+     "citations": 214,
+     "url": "https://doi.org/10.3389/fmicb.2018.01250"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "Acceptable, mais l'énoncé omettait la direction unilatérale testée (plus fort chez un sexe).",
+    "reformulation": "Le sexe modère-t-il le lien entre l'IMC (bmi) et le taux de triglycérides (s5) ?",
+    "diagnostic_statistique": "L'écart entre les corrélations est minime (0.07) et non significatif (p = 0.53). Les écarts Spearman-Pearson restent sous 0.15, suggérant une monotonie globale sans non-linéarité majeure.",
+    "modele_recommande": "Régression linéaire avec terme d'interaction : s5 ~ bmi * sex (avec ajustement sur l'âge).",
+    "robustesse": "Taille d'échantillon modeste (N=228 au total) offrant une faible puissance pour détecter de petites interactions. Variables centrées-réduites sans étiquettes explicites (0.05 vs -0.04 pour le sexe).",
+    "interpretation_domaine": "La variable s5 correspond au log des triglycérides sériques. Le lien entre obésité (IMC) et dyslipidémie est universel en diabétologie, et bien que la répartition des graisses varie selon le sexe, l'association reste positive et d'amplitude similaire chez l'homme et la femme.",
+    "action_pipeline": "Décoder les variables binaires normalisées de scikit-learn en catégories explicites (ex: Homme/Femme) et privilégier un test d'interaction par régression plutôt qu'une comparaison de corrélations de sous-groupes.",
+    "modele": "gemini-3.8-flash"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "Le lien entre la corpulence et divers marqueurs physiologiques selon le sexe est amplement documenté en épidémiologie.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 82,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "37",
+    "x": "mass",
+    "y": "plas",
+    "groupe": "age",
+    "seuil": 40.0,
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre mass et plas change-t-il selon que l'âge age est au-dessus ou en dessous de 40 ans ?",
+    "requete_biblio": [
+     "body mass index plasma glucose age threshold",
+     "obesity plasma glucose older adults"
+    ]
+   },
+   "statut": "non concluante",
+   "resume": "Dans diabetes, la corrélation mass~plas vaut +0.09 pour « age > 40 » contre +0.27 pour « age ≤ 40 » (p = 0.15). [Testé sur : moitié de confirmation (367 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "age ≤ 40": {
+      "rho": 0.266,
+      "pearson": 0.287,
+      "n": 278
+     },
+     "age > 40": {
+      "rho": 0.094,
+      "pearson": 0.119,
+      "n": 89
+     }
+    },
+    "groupe_predit_plus_fort": "age > 40",
+    "p_difference": 0.149,
+    "donnees_test": "moitié de confirmation (367 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.15, seuil corrigé 0.017 (3 tests cette nuit)"
+   },
+   "sujet": "Santé métabolique",
+   "biblio": [
+    {
+     "titre": "Global and regional drivers of chronic kidney disease burden in older adults: The dominant role of high fasting plasma glucose and the rise of obesity in China",
+     "annee": 2025,
+     "citations": 11,
+     "url": "https://doi.org/10.1016/j.archger.2025.106006"
+    },
+    {
+     "titre": "Effect of lifestyle intervention on metabolic coronary heart disease risk factors in obese older adults",
+     "annee": 2006,
+     "citations": 269,
+     "url": "https://doi.org/10.1093/ajcn/84.6.1317"
+    },
+    {
+     "titre": "Plasma Adiponectin and Leptin Levels, Body Composition, and Glucose Utilization in Adult Women With Wide Ranges of Age and Obesity",
+     "annee": 2003,
+     "citations": 300,
+     "url": "https://doi.org/10.2337/diacare.26.8.2383"
+    },
+    {
+     "titre": "Are the associations of plasma leptin and adiponectin with type 2 diabetes independent of obesity in older Chinese adults?",
+     "annee": 2010,
+     "citations": 15,
+     "url": "https://doi.org/10.1002/dmrr.1060"
+    },
+    {
+     "titre": "A Low-Glycemic Index Diet and Exercise Intervention Reduces TNFα in Isolated Mononuclear Cells of Older, Obese Adults",
+     "annee": 2011,
+     "citations": 96,
+     "url": "https://doi.org/10.3945/jn.111.139964"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "La formulation de la modération est correcte, mais la direction testée (plus fort au-dessus de 40 ans) est contredite par les données.",
+    "reformulation": "Le lien entre l'indice de masse corporelle (mass) et la glycémie plasmatique (plas) diffère-t-il selon que l'âge est supérieur ou inférieur à 40 ans ?",
+    "diagnostic_statistique": "La différence entre les groupes n'est pas statistiquement significative (p = 0.15). De plus, le sens observé est inverse à l'hypothèse initiale : la corrélation est plus forte chez les moins de 40 ans (r = 0.29) que chez les plus de 40 ans (r = 0.12). Linéarité correcte (|Spearman - Pearson| < 0.15).",
+    "modele_recommande": "régression avec interaction y ~ x * z (où z est l'âge binaire ou continu)",
+    "robustesse": "La taille de l'échantillon pour les plus de 40 ans est faible (n = 89), ce qui limite la puissance statistique. Données observationnelles sujettes à des facteurs de confusion (traitements, diète).",
+    "interpretation_domaine": "La littérature montre que l'obésité et la glycémie sont liées chez les adultes, mais la dynamique change avec l'âge (vieillissement métabolique, comorbidités). Ici, le lien semble paradoxalement plus ténu ou masqué chez les plus de 40 ans dans cet échantillon.",
+    "action_pipeline": "Éviter de prédire une direction (plus fort/plus faible) sans support exploratoire robuste préalable, et mieux équilibrer les tailles de sous-groupes.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "L'interaction entre l'âge, la composition corporelle et la glycémie à jeun est un classique de la littérature métabolique.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "non concluante"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 83,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "hf:naabiil/Obesity_Levels_Estimation",
+    "x": "Weight",
+    "y": "FAF",
+    "groupe": "Gender",
+    "seuil": null,
+    "plus_fort": "Male",
+    "enonce": "Le lien entre Weight et FAF change-t-il selon le genre Gender ?",
+    "requete_biblio": [
+     "weight physical activity frequency gender obesity",
+     "physical activity levels overweight men women"
+    ]
+   },
+   "statut": "réfutée",
+   "resume": "Dans naabiil/Obesity_Levels_Estimation, la corrélation Weight~FAF vaut -0.15 pour « Gender = Male » contre -0.07 pour « Gender = Female » (p = 0.26). [Testé sur : moitié de confirmation (829 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "Gender = Female": {
+      "rho": -0.073,
+      "pearson": -0.034,
+      "n": 420
+     },
+     "Gender = Male": {
+      "rho": -0.15,
+      "pearson": -0.143,
+      "n": 409
+     }
+    },
+    "groupe_predit_plus_fort": "Gender = Male",
+    "p_difference": 0.263,
+    "donnees_test": "moitié de confirmation (829 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.26, seuil corrigé 0.025 (3 tests cette nuit)"
+   },
+   "sujet": "Santé métabolique",
+   "biblio": [
+    {
+     "titre": "The differential influence of high levels of physical activity on knee OA in overweight and obese men and women",
+     "annee": 2018,
+     "citations": 1,
+     "url": "https://doi.org/10.1016/j.joca.2018.02.040"
+    },
+    {
+     "titre": "The different influence of high levels of physical activity on the incidence of knee OA in overweight and obese men and women-a gender specific analysis",
+     "annee": 2019,
+     "citations": 17,
+     "url": "https://doi.org/10.1016/j.joca.2019.05.025"
+    },
+    {
+     "titre": "Psychosocial Variables Influencing Long-term Physical Activity Levels In Overweight Men And Women",
+     "annee": 2009,
+     "citations": 0,
+     "url": "https://doi.org/10.1249/01.mss.0000354939.47687.71"
+    },
+    {
+     "titre": "Physical Activity and Obesity in Canadian Women",
+     "annee": 2004,
+     "citations": 58,
+     "url": "https://doi.org/10.1186/1472-6874-4-s1-s6"
+    },
+    {
+     "titre": "Associations of physical activity with body weight and fat in men and women",
+     "annee": 2001,
+     "citations": 177,
+     "url": "https://doi.org/10.1038/sj.ijo.0801622"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "L'énoncé cherche correctement à évaluer une modération, mais le test a introduit une condition non validée sur la supériorité de la force du lien pour le groupe 'Male' sans support significatif.",
+    "reformulation": "Le lien entre le poids (Weight) et la fréquence d'activité physique (FAF) varie-t-il selon le genre (Gender) ?",
+    "diagnostic_statistique": "Les corrélations observées sont faibles (-0.15 pour les hommes et -0.07 pour les femmes) et la différence entre les groupes n'est pas statistiquement significative (p = 0.26). De plus, l'écart entre Spearman et Pearson reste inférieur à 0.15 dans les deux groupes, indiquant une absence de non-linéarité majeure.",
+    "modele_recommande": "régression linéaire avec interaction y ~ x * z (FAF ~ Weight * Gender)",
+    "robustesse": "La taille des échantillons est correcte (environ 400 observations par groupe). Cependant, il s'agit de données observationnelles auto-déclarées sur l'obésité, sujettes à des biais de déclaration et à des facteurs de confusion sociodémographiques non contrôlés ici.",
+    "interpretation_domaine": "La littérature montre que les déterminants et les niveaux d'activité physique diffèrent selon le genre chez les personnes en surpoids. Néanmoins, sur ce jeu de données, la différence de corrélation observée entre hommes et femmes ne permet pas de valider statistiquement cette modulation.",
+    "action_pipeline": "Éviter d'inclure des hypothèses directionnelles ('plus fort pour X') dans le test de sous-groupe si la différence globale de modulation n'est pas préalablement confirmée par un test d'interaction significatif.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "Les différences genrées dans l'activité physique et son impact sur l'arthrose ou l'obésité ont déjà fait l'objet de nombreuses études.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  }
+ ]
+}
