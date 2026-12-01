@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-01",
+ "faits": {
+  "date": "2026-12-01",
+  "date_longue": "1 décembre 2026",
+  "sujets": [
+   "Ce que révèle l'œil"
+  ],
+  "questions": [
+   "Les images de l'œil (fond d'œil, rétine, iris) contiennent-elles des informations au-delà du diagnostic, comme le sexe, l'âge ou une maladie générale ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "Nj-1111/Glaucoma_Dataset",
+    "lignes": 360,
+    "colonnes": 17,
+    "resultats_bruts": 0,
+    "confirmes_sur_moitie_independante": 0
+   },
+   {
+    "nom": "Zsy04/Eye-Agent-Synthetic-Retinal-B2",
+    "lignes": 30098,
+    "colonnes": 7,
+    "resultats_bruts": 0,
+    "confirmes_sur_moitie_independante": 0
+   }
+  ],
+  "datasets_ecartes": 14,
+  "hypotheses_testees": [],
+  "bilan_tests": {},
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [],
+  "nombre_nouvelles_hypotheses": 0,
+  "nouvelles_hypotheses": [],
+  "runs": [
+   "2026-12-01_0330_fundus"
+  ]
+ },
+ "en_chiffres": [
+  "2 datasets analysés, 14 écartés (illisibles, hors sujet ou indisponibles)",
+  "0 résultat solide (niveau ≥ 3/6)"
+ ],
+ "titre": "Ce que révèle l'œil : une enquête nocturne sans indice",
+ "chapo": "Cette nuit, la Raspberry Pi a enquêté sur les images de l'œil pour y chercher des indices au-delà du simple diagnostic.",
+ "paragraphes": [
+  "L'enquête s'est appuyée sur l'analyse de plusieurs ensembles de données, après avoir écarté 14 autres pistes au cours de la nuit. La machine a minutieusement exploré les données disponibles pour tenter de relier ces observations à des informations cachées.",
+  "Cependant, aucun test n'a pu être validé au terme de cette session. Aucun résultat solide ni aucune piste n'ont résisté aux vérifications. Ce constat n'est toutefois pas un échec, mais une information utile pour orienter les prochaines nuits d'analyse."
+ ],
+ "redaction": "rédigé par gemini-3.5-flash-lite, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "l'analyse du fond d'œil par deep learning pour la santé systémique",
+    "requetes": [
+     "retinal fundus deep learning systemic biomarkers",
+     "fundus image analysis machine learning health"
+    ]
+   },
+   {
+    "theme": "la prédiction d'attributs biologiques à partir de l'imagerie oculaire",
+    "requetes": [
+     "biometric prediction from retinal images review",
+     "ocular imaging systemic disease detection"
+    ]
+   }
+  ],
+  "titre": "Ce que cachent les images de l'œil",
+  "paragraphes": [
+   "L'étude de l'oculomique, c'est-à-dire l'analyse des liens entre les marqueurs oculaires et la santé globale, permet d'observer directement les vaisseaux sanguins [1, 2]. Grâce à l'intelligence artificielle, l'analyse d'images de la rétine, c'est-à-dire la membrane située au fond de l'œil, montre des capacités pour détecter de nombreuses maladies [1, 2].",
+   "La recherche sait déjà que certaines variables comme l'âge, le sexe et des événements cardiovasculaires peuvent être prédits à partir de ces examens [2]. D'autres variables, telles que la fonction thyroïdienne, ne peuvent pas l'être [2]. Il reste toutefois à comprendre comment ces outils seront intégrés dans les soins cliniques [2]. Ces travaux récents posent la question de savoir si les images oculaires permettent d'extraire des informations allant au-delà du diagnostic médical."
+  ],
+  "references": [
+   {
+    "titre": "Artificial intelligence-enhanced retinal imaging as a biomarker for systemic diseases",
+    "annee": 2025,
+    "auteurs": "Wang et al.",
+    "revue": "Theranostics",
+    "citations": 92,
+    "url": "https://doi.org/10.7150/thno.100786",
+    "theme": "l'analyse du fond d'œil par deep learning pour la santé systémique"
+   },
+   {
+    "titre": "Application of Deep Learning to Retinal-Image-Based Oculomics for Evaluation of Systemic Health: A Review",
+    "annee": 2022,
+    "auteurs": "Wu & Liu",
+    "revue": "Journal of Clinical Medicine",
+    "citations": 59,
+    "url": "https://doi.org/10.3390/jcm12010152",
+    "theme": "l'analyse du fond d'œil par deep learning pour la santé systémique"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 2 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}

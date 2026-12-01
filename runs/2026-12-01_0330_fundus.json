@@ -1,0 +1,143 @@
+{
+ "id": "2026-12-01_0330_fundus",
+ "date": "2026-12-01T03:31",
+ "sujet": "Ce que révèle l'œil",
+ "question": "Les images de l'œil (fond d'œil, rétine, iris) contiennent-elles des informations au-delà du diagnostic, comme le sexe, l'âge ou une maladie générale ?",
+ "keywords": [
+  "fundus",
+  "retina",
+  "retinal",
+  "iris",
+  "eye",
+  "ophthalm",
+  "diabetic retinopathy",
+  "glaucoma"
+ ],
+ "analyse": null,
+ "note_llm": "LLM désactivé ou aucune découverte",
+ "top": [],
+ "datasets": [
+  {
+   "meta": {
+    "name": "Nj-1111/Glaucoma_Dataset",
+    "labels": [
+     "nrg",
+     "rg"
+    ],
+    "total_rows": 13316,
+    "url": "https://huggingface.co/datasets/Nj-1111/Glaucoma_Dataset",
+    "niveaux_de_gris": false,
+    "moities": {
+     "decouverte": 180,
+     "confirmation": 180
+    }
+   },
+   "lignes": 360,
+   "colonnes": 17,
+   "fig": null,
+   "n_findings": 0,
+   "findings": []
+  },
+  {
+   "meta": {
+    "name": "Zsy04/Eye-Agent-Synthetic-Retinal-B2",
+    "target": null,
+    "description": "",
+    "fichier": "observations.csv",
+    "url": "https://huggingface.co/datasets/Zsy04/Eye-Agent-Synthetic-Retinal-B2",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 15213,
+     "confirmation": 14885
+    },
+    "did": "hf:Zsy04/Eye-Agent-Synthetic-Retinal-B2",
+    "colonnes": {
+     "num": [
+      "noise_std"
+     ],
+     "groupes": [
+      "modality"
+     ]
+    }
+   },
+   "lignes": 30098,
+   "colonnes": 7,
+   "fig": null,
+   "n_findings": 0,
+   "findings": []
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_images",
+   "ref": "devendrareddyvennapusa/EYEPACS",
+   "erreur": "500 Server Error: Internal Server Error for url: https://datasets-server.huggingface.co/rows?dataset=devendrareddyvennapusa%2FEYEPACS&config=default&s"
+  },
+  {
+   "source": "hf_images",
+   "ref": "macular/diabetic-retinopathy-screening-benchmark-africa",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "ekacare/OCT_And_Fundus_Glaucoma_Dataset",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "MaybeRichard/zju-eye-pretrain",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "ramankamran/retina-age-analysis",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "ASKabalan/IRIS-CloudDeep",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "jonathanjthomas/diabetic-retinopathy-dataset",
+   "erreur": "trop petit ((35126, 2))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "moondream/glaucoma-detection",
+   "erreur": "trop petit ((474, 2))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "tqhuyen/harvard-oct-glaucoma-128",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "tqhuyen/harvard-oct-glaucoma-200",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "rasulkhanbayov/IRIS",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "satwikapaul/retinaldisease",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "JoshuaKelleyDs/Retina2",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "MorVentura/NL-Eye",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": []
+}
