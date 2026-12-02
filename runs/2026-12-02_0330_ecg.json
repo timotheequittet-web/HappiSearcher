@@ -1,0 +1,682 @@
+{
+ "id": "2026-12-02_0330_ecg",
+ "date": "2026-12-02T03:38",
+ "sujet": "Signaux du cœur et du cerveau",
+ "question": "Quels motifs des signaux ECG/EEG distinguent les individus, leur état (éveil, émotion) ou annoncent une anomalie ?",
+ "keywords": [
+  "ecg",
+  "eeg",
+  "emg",
+  "ppg",
+  "heartbeat",
+  "arrhythmia",
+  "eye-state",
+  "sleep stage",
+  "emotion recognition"
+ ],
+ "analyse": {
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "pertinent",
+    "explication": "Concentration remarquable d'un type particulier d'arythmie ou d'anomalie au sein de la variable type, marquant un déséquilibre de classe important.",
+    "hypothese": "Les anomalies de type F présentent des profils morphologiques spécifiques de l'intervalle ST et des pics R qui permettent de les distinguer nettement des autres battements."
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "pertinent",
+    "explication": "Forte relation monotone non linéaire entre l'amplitude du pic S (0_sPeak) et la durée de l'intervalle ST (0_st_interval) sur le premier battement analysé.",
+    "hypothese": "La repolarisation ventriculaire (intervalle ST) est fortement modulée par la profondeur de la déflexion négative du pic S, traduisant une modification électrophysiologique sous-jacente."
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "pertinent",
+    "explication": "Liaison non linéaire confirmée entre l'amplitude du pic R et l'intervalle ST sur le second battement (1_rPeak et 1_st_interval).",
+    "hypothese": "L'amplitude de l'onde R influence la cinétique de repolarisation mesurée par l'intervalle ST dans les battements consécutifs."
+   },
+   "F4": {
+    "id": "F4",
+    "verdict": "artefact",
+    "explication": "Corrélation quasi parfaite (r = 0.97) entre deux dimensions morphologiques consécutives (1_qrs_morph2 et 1_qrs_morph3), traduisant probablement une redondance de calcul ou une fuite de représentation.",
+    "hypothese": ""
+   },
+   "F5": {
+    "id": "F5",
+    "verdict": "artefact",
+    "explication": "Corrélation extrêmement élevée entre le pic R et une caractéristique morphologique QRS (1_rPeak ~ 1_qrs_morph3), indiquant que la variable morphologique encode directement l'amplitude du pic.",
+    "hypothese": ""
+   },
+   "F6": {
+    "id": "F6",
+    "verdict": "pertinent",
+    "explication": "Lien significatif entre l'intervalle ST et la morphologie QRS (1_st_interval ~ 1_qrs_morph2), reliant la phase de repolarisation aux caractéristiques du complexe QRS.",
+    "hypothese": "La configuration du complexe QRS prédit en partie la durée et la pente de l'intervalle ST lors de la repolarisation ventriculaire."
+   },
+   "F7": {
+    "id": "F7",
+    "verdict": "artefact",
+    "explication": "Forte colinéarité linéaire entre deux coefficients de morphologie QRS adjacents (1_qrs_morph1 et 1_qrs_morph2), révélant un codage redondant ou une projection multi-dimensionnelle corrélée.",
+    "hypothese": ""
+   },
+   "F8": {
+    "id": "F8",
+    "verdict": "pertinent",
+    "explication": "Lien non linéaire confirmé entre l'intervalle ST et les descripteurs morphologiques QRS (1_st_interval et 1_qrs_morph3).",
+    "hypothese": "Les altérations de la morphologie QRS s'accompagnent de variations systématiques de l'intervalle ST, révélant un couplage électrophysiologique global."
+   }
+  },
+  "hypotheses": [
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:IdaFLab/ECG-Arrhythmia",
+    "x": "0_sPeak",
+    "y": "0_st_interval",
+    "groupe": "type",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre 0_sPeak et 0_st_interval change-t-il selon le type d'arythmie dans la variable type ?",
+    "requete_biblio": "ECG s peak st interval arrhythmia morphology"
+   },
+   {
+    "type": "prediction",
+    "dataset_id": "hf:IdaFLab/ECG-Arrhythmia",
+    "cible": "type",
+    "variables": [
+     "0_pre-RR",
+     "0_post-RR",
+     "0_pPeak",
+     "0_tPeak",
+     "0_rPeak",
+     "0_sPeak",
+     "0_qPeak",
+     "0_qrs_interval",
+     "0_pq_interval",
+     "0_qt_interval",
+     "0_st_interval"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire le type de battement cardiaque avec seulement les intervalles et pics du premier battement ?",
+    "requete_biblio": "ECG intervals peak classification arrhythmia"
+   }
+  ],
+  "nouveautes": {},
+  "pistes": [
+   "Étudier l'impact de la colinéarité des variables de morphologie QRS sur les performances des classifieurs d'arythmie.",
+   "Analyser la non-linéarité entre les pics d'amplitude (0_sPeak, 1_rPeak) et l'intervalle ST pour affiner la détection des anomalies cardiaques.",
+   "Examiner la distribution de la variable type pour identifier les marqueurs spécifiques de chaque sous-groupe d'arythmie."
+  ],
+  "synthese": "L'analyse des signaux ECG de la base IdaFLab/ECG-Arrhythmia montre de fortes corrélations entre certaines composantes morphologiques du signal (comme 1_qrs_morph1, 1_qrs_morph2, 1_qrs_morph3) et l'amplitude des pics (1_rPeak), ainsi que des relations non linéaires notables impliquant l'intervalle ST (0_st_interval, 1_st_interval). Ces structures géométriques répétitives dans l'espace des caractéristiques ECG confirment des redondances de représentation ou de puissants marqueurs morphologiques de l'activité cardiaque. En revanche, plusieurs liaisons très fortes entre formes d'ondes indiquent des colinéarités qu'il convient de contrôler pour la classification des arythmies.",
+  "recupere": true,
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> type = F",
+   "stat": 12.5,
+   "score": 0.9,
+   "detail": {
+    "taux_dans_ce_groupe": "25.0%",
+    "taux_global": "2.0%",
+    "p": 4.6e-224,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "pertinent",
+    "explication": "Concentration remarquable d'un type particulier d'arythmie ou d'anomalie au sein de la variable type, marquant un déséquilibre de classe important.",
+    "hypothese": "Les anomalies de type F présentent des profils morphologiques spécifiques de l'intervalle ST et des pics R qui permettent de les distinguer nettement des autres battements."
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "0_sPeak ~ 0_st_interval",
+   "stat": 0.317,
+   "score": 0.8173581035180076,
+   "detail": {
+    "spearman": -0.744,
+    "pearson": -0.427,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = -0.74 sur 20000 lignes (découverte : -0.74)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "pertinent",
+    "explication": "Forte relation monotone non linéaire entre l'amplitude du pic S (0_sPeak) et la durée de l'intervalle ST (0_st_interval) sur le premier battement analysé.",
+    "hypothese": "La repolarisation ventriculaire (intervalle ST) est fortement modulée par la profondeur de la déflexion négative du pic S, traduisant une modification électrophysiologique sous-jacente."
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "1_rPeak ~ 1_st_interval",
+   "stat": 0.284,
+   "score": 0.7838161066523885,
+   "detail": {
+    "spearman": -0.445,
+    "pearson": -0.161,
+    "n": 18810,
+    "confirmation": "confirmé — ρ = -0.44 sur 18809 lignes (découverte : -0.45)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "pertinent",
+    "explication": "Liaison non linéaire confirmée entre l'amplitude du pic R et l'intervalle ST sur le second battement (1_rPeak et 1_st_interval).",
+    "hypothese": "L'amplitude de l'onde R influence la cinétique de repolarisation mesurée par l'intervalle ST dans les battements consécutifs."
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "1_qrs_morph2 ~ 1_qrs_morph3",
+   "stat": 0.971,
+   "score": 0.7766459608656973,
+   "detail": {
+    "spearman": 0.971,
+    "pearson": 0.943,
+    "n": 18810,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.97 sur 18809 lignes (découverte : +0.97)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F4",
+   "avis": {
+    "id": "F4",
+    "verdict": "artefact",
+    "explication": "Corrélation quasi parfaite (r = 0.97) entre deux dimensions morphologiques consécutives (1_qrs_morph2 et 1_qrs_morph3), traduisant probablement une redondance de calcul ou une fuite de représentation.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "1_rPeak ~ 1_qrs_morph3",
+   "stat": 0.956,
+   "score": 0.764650341983408,
+   "detail": {
+    "spearman": 0.956,
+    "pearson": 0.912,
+    "n": 18810,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.96 sur 18809 lignes (découverte : +0.96)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F5",
+   "avis": {
+    "id": "F5",
+    "verdict": "artefact",
+    "explication": "Corrélation extrêmement élevée entre le pic R et une caractéristique morphologique QRS (1_rPeak ~ 1_qrs_morph3), indiquant que la variable morphologique encode directement l'amplitude du pic.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "1_st_interval ~ 1_qrs_morph2",
+   "stat": 0.265,
+   "score": 0.7645625975563215,
+   "detail": {
+    "spearman": -0.422,
+    "pearson": -0.157,
+    "n": 18810,
+    "confirmation": "confirmé — ρ = -0.42 sur 18809 lignes (découverte : -0.42)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F6",
+   "avis": {
+    "id": "F6",
+    "verdict": "pertinent",
+    "explication": "Lien significatif entre l'intervalle ST et la morphologie QRS (1_st_interval ~ 1_qrs_morph2), reliant la phase de repolarisation aux caractéristiques du complexe QRS.",
+    "hypothese": "La configuration du complexe QRS prédit en partie la durée et la pente de l'intervalle ST lors de la repolarisation ventriculaire."
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "1_qrs_morph1 ~ 1_qrs_morph2",
+   "stat": 0.952,
+   "score": 0.7618415135426799,
+   "detail": {
+    "spearman": 0.952,
+    "pearson": 0.943,
+    "n": 18810,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.95 sur 18809 lignes (découverte : +0.95)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F7",
+   "avis": {
+    "id": "F7",
+    "verdict": "artefact",
+    "explication": "Forte colinéarité linéaire entre deux coefficients de morphologie QRS adjacents (1_qrs_morph1 et 1_qrs_morph2), révélant un codage redondant ou une projection multi-dimensionnelle corrélée.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "1_st_interval ~ 1_qrs_morph3",
+   "stat": 0.257,
+   "score": 0.7574742406642634,
+   "detail": {
+    "spearman": -0.45,
+    "pearson": -0.193,
+    "n": 18810,
+    "confirmation": "confirmé — ρ = -0.45 sur 18809 lignes (découverte : -0.45)"
+   },
+   "confirme": 1.0,
+   "dataset": "IdaFLab/ECG-Arrhythmia",
+   "id": "F8",
+   "avis": {
+    "id": "F8",
+    "verdict": "pertinent",
+    "explication": "Lien non linéaire confirmé entre l'intervalle ST et les descripteurs morphologiques QRS (1_st_interval et 1_qrs_morph3).",
+    "hypothese": "Les altérations de la morphologie QRS s'accompagnent de variations systématiques de l'intervalle ST, révélant un couplage électrophysiologique global."
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "IdaFLab/ECG-Arrhythmia",
+    "target": null,
+    "description": "Credits: ECG Arrhythmia Classification Dataset (https://www.kaggle.com/datasets/sadmansakib7/ecg-arrhythmia-classification-dataset)",
+    "fichier": "combined_dataset_balanced.parquet",
+    "url": "https://huggingface.co/datasets/IdaFLab/ECG-Arrhythmia",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 84225,
+     "confirmation": 20000
+    },
+    "did": "hf:IdaFLab/ECG-Arrhythmia",
+    "colonnes": {
+     "num": [
+      "0_pre-RR",
+      "0_post-RR",
+      "0_pPeak",
+      "0_tPeak",
+      "0_rPeak",
+      "0_sPeak",
+      "0_qPeak",
+      "0_qrs_interval",
+      "0_pq_interval",
+      "0_qt_interval",
+      "0_st_interval",
+      "0_qrs_morph0",
+      "0_qrs_morph1",
+      "0_qrs_morph2",
+      "0_qrs_morph3",
+      "0_qrs_morph4",
+      "1_pre-RR",
+      "1_post-RR",
+      "1_pPeak",
+      "1_tPeak",
+      "1_rPeak",
+      "1_sPeak",
+      "1_qPeak",
+      "1_qrs_interval",
+      "1_pq_interval"
+     ],
+     "groupes": [
+      "type"
+     ]
+    }
+   },
+   "lignes": 168168,
+   "colonnes": 34,
+   "fig": "2026-12-02_IdaFLab_ECG_Arrhythmia.png",
+   "n_findings": 94,
+   "findings": [
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> type = F",
+     "stat": 12.5,
+     "score": 0.9,
+     "detail": {
+      "taux_dans_ce_groupe": "25.0%",
+      "taux_global": "2.0%",
+      "p": 4.6e-224,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "pertinent",
+      "explication": "Concentration remarquable d'un type particulier d'arythmie ou d'anomalie au sein de la variable type, marquant un déséquilibre de classe important.",
+      "hypothese": "Les anomalies de type F présentent des profils morphologiques spécifiques de l'intervalle ST et des pics R qui permettent de les distinguer nettement des autres battements."
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "0_sPeak ~ 0_st_interval",
+     "stat": 0.317,
+     "score": 0.8173581035180076,
+     "detail": {
+      "spearman": -0.744,
+      "pearson": -0.427,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = -0.74 sur 20000 lignes (découverte : -0.74)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "pertinent",
+      "explication": "Forte relation monotone non linéaire entre l'amplitude du pic S (0_sPeak) et la durée de l'intervalle ST (0_st_interval) sur le premier battement analysé.",
+      "hypothese": "La repolarisation ventriculaire (intervalle ST) est fortement modulée par la profondeur de la déflexion négative du pic S, traduisant une modification électrophysiologique sous-jacente."
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_rPeak ~ 1_st_interval",
+     "stat": 0.284,
+     "score": 0.7838161066523885,
+     "detail": {
+      "spearman": -0.445,
+      "pearson": -0.161,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.44 sur 18809 lignes (découverte : -0.45)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "pertinent",
+      "explication": "Liaison non linéaire confirmée entre l'amplitude du pic R et l'intervalle ST sur le second battement (1_rPeak et 1_st_interval).",
+      "hypothese": "L'amplitude de l'onde R influence la cinétique de repolarisation mesurée par l'intervalle ST dans les battements consécutifs."
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_qrs_morph2 ~ 1_qrs_morph3",
+     "stat": 0.971,
+     "score": 0.7766459608656973,
+     "detail": {
+      "spearman": 0.971,
+      "pearson": 0.943,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 18809 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F4",
+     "avis": {
+      "id": "F4",
+      "verdict": "artefact",
+      "explication": "Corrélation quasi parfaite (r = 0.97) entre deux dimensions morphologiques consécutives (1_qrs_morph2 et 1_qrs_morph3), traduisant probablement une redondance de calcul ou une fuite de représentation.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_rPeak ~ 1_qrs_morph3",
+     "stat": 0.956,
+     "score": 0.764650341983408,
+     "detail": {
+      "spearman": 0.956,
+      "pearson": 0.912,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.96 sur 18809 lignes (découverte : +0.96)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F5",
+     "avis": {
+      "id": "F5",
+      "verdict": "artefact",
+      "explication": "Corrélation extrêmement élevée entre le pic R et une caractéristique morphologique QRS (1_rPeak ~ 1_qrs_morph3), indiquant que la variable morphologique encode directement l'amplitude du pic.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_st_interval ~ 1_qrs_morph2",
+     "stat": 0.265,
+     "score": 0.7645625975563215,
+     "detail": {
+      "spearman": -0.422,
+      "pearson": -0.157,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.42 sur 18809 lignes (découverte : -0.42)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F6",
+     "avis": {
+      "id": "F6",
+      "verdict": "pertinent",
+      "explication": "Lien significatif entre l'intervalle ST et la morphologie QRS (1_st_interval ~ 1_qrs_morph2), reliant la phase de repolarisation aux caractéristiques du complexe QRS.",
+      "hypothese": "La configuration du complexe QRS prédit en partie la durée et la pente de l'intervalle ST lors de la repolarisation ventriculaire."
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_qrs_morph1 ~ 1_qrs_morph2",
+     "stat": 0.952,
+     "score": 0.7618415135426799,
+     "detail": {
+      "spearman": 0.952,
+      "pearson": 0.943,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.95 sur 18809 lignes (découverte : +0.95)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F7",
+     "avis": {
+      "id": "F7",
+      "verdict": "artefact",
+      "explication": "Forte colinéarité linéaire entre deux coefficients de morphologie QRS adjacents (1_qrs_morph1 et 1_qrs_morph2), révélant un codage redondant ou une projection multi-dimensionnelle corrélée.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_st_interval ~ 1_qrs_morph3",
+     "stat": 0.257,
+     "score": 0.7574742406642634,
+     "detail": {
+      "spearman": -0.45,
+      "pearson": -0.193,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.45 sur 18809 lignes (découverte : -0.45)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia",
+     "id": "F8",
+     "avis": {
+      "id": "F8",
+      "verdict": "pertinent",
+      "explication": "Lien non linéaire confirmé entre l'intervalle ST et les descripteurs morphologiques QRS (1_st_interval et 1_qrs_morph3).",
+      "hypothese": "Les altérations de la morphologie QRS s'accompagnent de variations systématiques de l'intervalle ST, révélant un couplage électrophysiologique global."
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_qPeak ~ 1_pq_interval",
+     "stat": 0.256,
+     "score": 0.7564281331907771,
+     "detail": {
+      "spearman": -0.479,
+      "pearson": -0.223,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.49 sur 18809 lignes (découverte : -0.48)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_pq_interval ~ 1_qrs_morph0",
+     "stat": 0.256,
+     "score": 0.7564281331907771,
+     "detail": {
+      "spearman": -0.479,
+      "pearson": -0.223,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.49 sur 18809 lignes (découverte : -0.48)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_rPeak ~ 1_pq_interval",
+     "stat": 0.256,
+     "score": 0.7555361338624964,
+     "detail": {
+      "spearman": -0.355,
+      "pearson": -0.099,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.37 sur 18809 lignes (découverte : -0.35)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_rPeak ~ 1_qrs_morph2",
+     "stat": 0.941,
+     "score": 0.7527733470712701,
+     "detail": {
+      "spearman": 0.941,
+      "pearson": 0.881,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.94 sur 18809 lignes (découverte : +0.94)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "1_st_interval ~ 1_qrs_morph4",
+     "stat": 0.252,
+     "score": 0.7520360052438015,
+     "detail": {
+      "spearman": -0.51,
+      "pearson": -0.258,
+      "n": 18810,
+      "confirmation": "confirmé — ρ = -0.51 sur 18809 lignes (découverte : -0.51)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_qPeak ~ 1_qrs_morph1",
+     "stat": 0.927,
+     "score": 0.7412397230746284,
+     "detail": {
+      "spearman": 0.927,
+      "pearson": 0.957,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.93 sur 18809 lignes (découverte : +0.93)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    },
+    {
+     "kind": "correlation",
+     "vars": "1_qrs_morph0 ~ 1_qrs_morph1",
+     "stat": 0.927,
+     "score": 0.7412397230746284,
+     "detail": {
+      "spearman": 0.927,
+      "pearson": 0.957,
+      "n": 18810,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.93 sur 18809 lignes (découverte : +0.93)"
+     },
+     "confirme": 1.0,
+     "dataset": "IdaFLab/ECG-Arrhythmia"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "DynamicSuperb/HeartAnomalyDetection_HeartbeatSounds",
+    "target": "label",
+    "description": "",
+    "fichier": "data/test/metadata3.csv",
+    "url": "https://huggingface.co/datasets/DynamicSuperb/HeartAnomalyDetection_HeartbeatSounds",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 149,
+     "confirmation": 163
+    },
+    "did": "hf:DynamicSuperb/HeartAnomalyDetection_HeartbeatSounds",
+    "colonnes": {
+     "num": [],
+     "groupes": [
+      "label"
+     ]
+    }
+   },
+   "lignes": 312,
+   "colonnes": 4,
+   "fig": null,
+   "n_findings": 0,
+   "findings": []
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_images",
+   "ref": "LidongYang/EEG_Image_decode",
+   "erreur": "501 Server Error: Not Implemented for url: https://datasets-server.huggingface.co/splits?dataset=LidongYang%2FEEG_Image_decode"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "mirom11/eeg-veritas-results",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "PULSE-ECG/ECGBench",
+   "erreur": "trop petit ((50, 4))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "abmallick/heart-breath-sleep-stage-dataset",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "dronefreak/Wrist-PPG-Exercise",
+   "erreur": "trop petit ((19, 20))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "pttrn-io/heartbeats-mitbih-raw",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "shreyanbr/PPG-data-for-ML",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "UUUooUUU/Heartbeat",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": []
+}
