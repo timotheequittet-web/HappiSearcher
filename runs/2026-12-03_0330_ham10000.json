@@ -1,0 +1,1501 @@
+{
+ "id": "2026-12-03_0330_ham10000",
+ "date": "2026-12-03T03:46",
+ "sujet": "Imagerie médicale et attributs cachés",
+ "question": "Les images médicales (peau, radio, IRM) permettent-elles de retrouver le sexe ou l'âge du patient, et ces informations biaisent-elles les diagnostics ?",
+ "keywords": [
+  "ham10000",
+  "skin lesion",
+  "dermatology",
+  "chest x-ray",
+  "xray",
+  "mri",
+  "ultrasound"
+ ],
+ "analyse": {
+  "synthese": "L'analyse des datasets dermatologiques confirme de fortes corrélations spatiales entre pixels voisins sur les images (HAM10000) et démontre qu'il est possible de prédire le genre du patient à partir des métadonnées et dimensions des lésions. Les infrastructures sanitaires (eau courante et égouts) montrent également de fortes associations, témoignant de déterminants socio-économiques sous-jacents. Enfin, la forte corrélation entre les deux diamètres des lésions valide la cohérence des mesures cliniques de triage.",
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "Forte corrélation spatiale inévitable entre deux pixels adjacents ou très proches sur une image numérique.",
+    "hypothese": ""
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Autonomie locale des pixels voisins dans une image dermatoscopique.",
+    "hypothese": ""
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "trivial",
+    "explication": "Corrélation spatiale standard entre pixels proches.",
+    "hypothese": ""
+   },
+   "F4": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "Continuité spatiale normale d'une image matricielle.",
+    "hypothese": ""
+   },
+   "F5": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale classique des pixels.",
+    "hypothese": ""
+   },
+   "F6": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale entre pixels de l'image.",
+    "hypothese": ""
+   },
+   "F7": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale de voisinage.",
+    "hypothese": ""
+   },
+   "F8": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale de pixels adjacents.",
+    "hypothese": ""
+   },
+   "F9": {
+    "id": "F9",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation géométrique entre le premier et le second diamètre mesurés sur les lésions cutanées.",
+    "hypothese": "Le rapport d'aspect des lésions cutanées tend vers l'isotropie (formes circulaires ou elliptiques régulières) indépendamment de leur taille absolue."
+   },
+   "F10": {
+    "id": "F10",
+    "verdict": "pertinent",
+    "explication": "Il est possible de prédire le genre du patient à partir des caractéristiques et dimensions des lésions ainsi que du phototype.",
+    "hypothese": "Les dimensions et la localisation des lésions cutanées présentent des biais liés au genre du patient en raison de différences d'exposition et de zones de consultation."
+   },
+   "F11": {
+    "id": "F11",
+    "verdict": "pertinent",
+    "explication": "Forte association logique et géographique entre la présence d'eau courante et d'un système d'égouts dans le contexte socio-économique des patients.",
+    "hypothese": "L'accès aux infrastructures de base (eau et assainissement) varie de manière conjointe selon le niveau socio-économique mesuré par les variables environnementales."
+   },
+   "F12": {
+    "id": "F12",
+    "verdict": "pertinent",
+    "explication": "Forte association entre l'historique de croissance d'une lésion et son changement perçu par le patient.",
+    "hypothese": "Les patients perçoivent et rapportent de manière cohérente la croissance et l'évolution visuelle de leurs lésions cutanées."
+   },
+   "F13": {
+    "id": "F13",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation entre les origines géographiques ou ethniques déclarées du père et de la mère.",
+    "hypothese": "L'endogamie géographique et culturelle se reflète nettement dans les origines des parents au sein de la cohorte."
+   },
+   "F14": {
+    "id": "F14",
+    "verdict": "artefact",
+    "explication": "Corrélation mécanique entre l'identifiant séquentiel de la lésion (lesion_id) et le statut de biopsie lié à l'ordre d'inclusion.",
+    "hypothese": ""
+   },
+   "F15": {
+    "id": "F15",
+    "verdict": "pertinent",
+    "explication": "Forte association entre le diagnostic dermatologique et le type de confirmation diagnostique utilisé.",
+    "hypothese": "Le choix de la méthode de confirmation (histologie, suivi, consensus) dépend fortement de la nature et de la complexité du diagnostic de la lésion."
+   },
+   "F16": {
+    "id": "F16",
+    "verdict": "pertinent",
+    "explication": "Association significative entre le diagnostic final de la lésion et l'historique de croissance rapporté.",
+    "hypothese": "Les lésions malignes présentent plus fréquemment un historique de croissance rapide rapporté par les patients comparativement aux lésions bénignes."
+   },
+   "F17": {
+    "id": "F17",
+    "verdict": "pertinent",
+    "explication": "Forte association entre la douleur (hurt) et le saignement (bleed) des lésions cutanées.",
+    "hypothese": "Les symptômes d'ulcération (saignement) et de douleur locale surviennent conjointement sur les lésions cutanées inflammatoires ou avancées."
+   }
+  },
+  "pistes": [
+   "Analyser les biais de genre dans la présentation clinique des lésions cutanées",
+   "Étudier l'impact des variables socio-économiques sur le triage des biopsies",
+   "Évaluer la morphologie géométrique des lésions selon leur malignité"
+  ],
+  "nouveautes": {
+   "84": {
+    "id": "H84",
+    "nouveaute": "deja_connu",
+    "explication": "La variation des caractéristiques morphologiques selon les types d'arythmie cardiaque est largement documentée en électrocardiographie."
+   },
+   "85": {
+    "id": "H85",
+    "nouveaute": "deja_connu",
+    "explication": "La classification automatique des battements cardiaques à partir des intervalles RR et des pics morphologiques est un sujet classique de traitement du signal ECG."
+   }
+  },
+  "hypotheses": [
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "diameter_1",
+    "y": "diameter_2",
+    "groupe": "gender",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre diameter_1 et diameter_2 change-t-il selon le genre dans la variable gender ?",
+    "requete_biblio": "skin lesion diameter gender difference dermatology"
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "age",
+    "y": "diameter_1",
+    "groupe": "diagnostic",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre age et diameter_1 change-t-il selon le diagnostic dans la variable diagnostic ?",
+    "requete_biblio": "skin lesion diameter age diagnostic correlation"
+   },
+   {
+    "type": "prediction",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "cible": "gender",
+    "variables": [
+     "age",
+     "fitspatrick",
+     "diameter_1",
+     "diameter_2"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire le genre avec seulement age, fitspatrick, diameter_1, diameter_2 ?",
+    "requete_biblio": "predicting gender from skin lesion clinical features"
+   },
+   {
+    "type": "seuil",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "age",
+    "y": "biopsed",
+    "seuil": 50.0,
+    "forme": "pente",
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre age et biopsed est-il plus fort au-dessus de l'âge de 50.0 ?",
+    "requete_biblio": "skin lesion biopsy rate age threshold"
+   }
+  ],
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "correlation",
+   "vars": "pixel0755 ~ pixel0782",
+   "stat": 0.979,
+   "score": 0.7831906484794835,
+   "detail": {
+    "spearman": 0.979,
+    "pearson": 0.987,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "Forte corrélation spatiale inévitable entre deux pixels adjacents ou très proches sur une image numérique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0055 ~ pixel0026",
+   "stat": 0.979,
+   "score": 0.7829999542743045,
+   "detail": {
+    "spearman": 0.979,
+    "pearson": 0.986,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "Autonomie locale des pixels voisins dans une image dermatoscopique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0728 ~ pixel0757",
+   "stat": 0.978,
+   "score": 0.7823516402687047,
+   "detail": {
+    "spearman": 0.978,
+    "pearson": 0.986,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "trivial",
+    "explication": "Corrélation spatiale standard entre pixels proches.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0027 ~ pixel0026",
+   "stat": 0.978,
+   "score": 0.7820985278645508,
+   "detail": {
+    "spearman": 0.978,
+    "pearson": 0.975,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F4",
+   "avis": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "Continuité spatiale normale d'une image matricielle.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0783 ~ pixel0782",
+   "stat": 0.977,
+   "score": 0.781747568544712,
+   "detail": {
+    "spearman": 0.977,
+    "pearson": 0.972,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F5",
+   "avis": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale classique des pixels.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0028 ~ pixel0001",
+   "stat": 0.977,
+   "score": 0.7816994738028771,
+   "detail": {
+    "spearman": 0.977,
+    "pearson": 0.986,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F6",
+   "avis": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale entre pixels de l'image.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0727 ~ pixel0754",
+   "stat": 0.976,
+   "score": 0.7811281487862025,
+   "detail": {
+    "spearman": 0.976,
+    "pearson": 0.983,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F7",
+   "avis": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale de voisinage.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "pixel0755 ~ pixel0754",
+   "stat": 0.974,
+   "score": 0.7790974559359882,
+   "detail": {
+    "spearman": 0.974,
+    "pearson": 0.968,
+    "n": 5087,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.97)"
+   },
+   "confirme": 1.0,
+   "dataset": "jarvisit/ham10000-skin-lesions",
+   "id": "F8",
+   "avis": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Autocorrélation spatiale de pixels adjacents.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "diameter_1 ~ diameter_2",
+   "stat": 0.888,
+   "score": 0.7106998674642959,
+   "detail": {
+    "spearman": 0.888,
+    "pearson": 0.797,
+    "n": 729,
+    "q": 8.3e-247,
+    "confirmation": "confirmé — ρ = +0.90 sur 765 lignes (découverte : +0.89)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F9",
+   "avis": {
+    "id": "F9",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation géométrique entre le premier et le second diamètre mesurés sur les lésions cutanées.",
+    "hypothese": "Le rapport d'aspect des lésions cutanées tend vers l'isotropie (formes circulaires ou elliptiques régulières) indépendamment de leur taille absolue."
+   }
+  },
+  {
+   "kind": "attribut_cache",
+   "vars": "signal -> gender",
+   "stat": 0.607,
+   "score": 0.6069261598285504,
+   "detail": {
+    "balanced_accuracy": 0.607,
+    "hasard": 0.5,
+    "validation": "aléatoire",
+    "n": 729,
+    "variables_les_plus_informatives": "lesion_id, diameter_1, fitspatrick, diameter_2",
+    "confirmation": "confirmé — balanced_accuracy = 0.63 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   "confirme": true,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F10",
+   "avis": {
+    "id": "F10",
+    "verdict": "pertinent",
+    "explication": "Il est possible de prédire le genre du patient à partir des caractéristiques et dimensions des lésions ainsi que du phototype.",
+    "hypothese": "Les dimensions et la localisation des lésions cutanées présentent des biais liés au genre du patient en raison de différences d'exposition et de zones de consultation."
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "has_piped_water ~ has_sewage_system",
+   "stat": 0.779,
+   "score": 0.5453510222196083,
+   "detail": {
+    "cramers_v": 0.779,
+    "p": 3.1e-98,
+    "confirmation": "confirmé — V = 0.72 (découverte : 0.78)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F11",
+   "avis": {
+    "id": "F11",
+    "verdict": "pertinent",
+    "explication": "Forte association logique et géographique entre la présence d'eau courante et d'un système d'égouts dans le contexte socio-économique des patients.",
+    "hypothese": "L'accès aux infrastructures de base (eau et assainissement) varie de manière conjointe selon le niveau socio-économique mesuré par les variables environnementales."
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "grew ~ changed",
+   "stat": 0.73,
+   "score": 0.5111708855106444,
+   "detail": {
+    "cramers_v": 0.73,
+    "p": 1.2e-259,
+    "confirmation": "confirmé — V = 0.72 (découverte : 0.73)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F12",
+   "avis": {
+    "id": "F12",
+    "verdict": "pertinent",
+    "explication": "Forte association entre l'historique de croissance d'une lésion et son changement perçu par le patient.",
+    "hypothese": "Les patients perçoivent et rapportent de manière cohérente la croissance et l'évolution visuelle de leurs lésions cutanées."
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "background_father ~ background_mother",
+   "stat": 0.563,
+   "score": 0.3939007007279458,
+   "detail": {
+    "cramers_v": 0.563,
+    "p": 0.0,
+    "confirmation": "confirmé — V = 0.59 (découverte : 0.56)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F13",
+   "avis": {
+    "id": "F13",
+    "verdict": "pertinent",
+    "explication": "Forte corrélation entre les origines géographiques ou ethniques déclarées du père et de la mère.",
+    "hypothese": "L'endogamie géographique et culturelle se reflète nettement dans les origines des parents au sein de la cohorte."
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "lesion_id ~ biopsed",
+   "stat": -0.475,
+   "score": 0.38038898662772774,
+   "detail": {
+    "spearman": -0.475,
+    "pearson": -0.556,
+    "n": 1130,
+    "q": 6.2e-64,
+    "confirmation": "confirmé — ρ = -0.37 sur 1168 lignes (découverte : -0.47)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F14",
+   "avis": {
+    "id": "F14",
+    "verdict": "artefact",
+    "explication": "Corrélation mécanique entre l'identifiant séquentiel de la lésion (lesion_id) et le statut de biopsie lié à l'ordre d'inclusion.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "dx ~ diagnosis_confirm_type",
+   "stat": 0.461,
+   "score": 0.3224425303136207,
+   "detail": {
+    "cramers_v": 0.461,
+    "p": 0.0,
+    "confirmation": "confirmé — V = 0.46 (découverte : 0.46)"
+   },
+   "confirme": 1.0,
+   "dataset": "zujiguts/skin-lesion-trainOne-full",
+   "id": "F15",
+   "avis": {
+    "id": "F15",
+    "verdict": "pertinent",
+    "explication": "Forte association entre le diagnostic dermatologique et le type de confirmation diagnostique utilisé.",
+    "hypothese": "Le choix de la méthode de confirmation (histologie, suivi, consensus) dépend fortement de la nature et de la complexité du diagnostic de la lésion."
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "diagnostic ~ grew",
+   "stat": 0.444,
+   "score": 0.31113664759563203,
+   "detail": {
+    "cramers_v": 0.444,
+    "p": 1.2e-89,
+    "confirmation": "confirmé — V = 0.42 (découverte : 0.44)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F16",
+   "avis": {
+    "id": "F16",
+    "verdict": "pertinent",
+    "explication": "Association significative entre le diagnostic final de la lésion et l'historique de croissance rapporté.",
+    "hypothese": "Les lésions malignes présentent plus fréquemment un historique de croissance rapide rapporté par les patients comparativement aux lésions bénignes."
+   }
+  },
+  {
+   "kind": "association_categorielle",
+   "vars": "hurt ~ bleed",
+   "stat": 0.437,
+   "score": 0.3059540108106474,
+   "detail": {
+    "cramers_v": 0.437,
+    "p": 3.8e-92,
+    "confirmation": "confirmé — V = 0.38 (découverte : 0.44)"
+   },
+   "confirme": 1.0,
+   "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+   "id": "F17",
+   "avis": {
+    "id": "F17",
+    "verdict": "pertinent",
+    "explication": "Forte association entre la douleur (hurt) et le saignement (bleed) des lésions cutanées.",
+    "hypothese": "Les symptômes d'ulcération (saignement) et de douleur locale surviennent conjointement sur les lésions cutanées inflammatoires ou avancées."
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "zujiguts/skin-lesion-trainOne-full",
+    "target": null,
+    "description": "Skin Lesion Dataset — trainOne Full All 7 HAM10000 classes including Melanocytic Nevi (nv). Source: ISIC 2018 Challenge Task 3. Code Description Count ---------- ------------------------------------- ------- nv Melanocytic Nevi (benign) 5000 mel Melanoma (deadly) 1113 bkl Benign Keratosis 1099 bcc Basal Cell Carcinoma (cancer) 514 akiec Actinic Keratosis (monitor) 327 vasc Vascular Lesions 142 df ",
+    "fichier": "trainOne.csv",
+    "url": "https://huggingface.co/datasets/zujiguts/skin-lesion-trainOne-full",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 4149,
+     "confirmation": 4161
+    },
+    "did": "hf:zujiguts/skin-lesion-trainOne-full",
+    "colonnes": {
+     "num": [],
+     "groupes": [
+      "dx",
+      "diagnosis_confirm_type"
+     ]
+    }
+   },
+   "lignes": 8310,
+   "colonnes": 5,
+   "fig": null,
+   "n_findings": 1,
+   "findings": [
+    {
+     "kind": "association_categorielle",
+     "vars": "dx ~ diagnosis_confirm_type",
+     "stat": 0.461,
+     "score": 0.3224425303136207,
+     "detail": {
+      "cramers_v": 0.461,
+      "p": 0.0,
+      "confirmation": "confirmé — V = 0.46 (découverte : 0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "zujiguts/skin-lesion-trainOne-full",
+     "id": "F15",
+     "avis": {
+      "id": "F15",
+      "verdict": "pertinent",
+      "explication": "Forte association entre le diagnostic dermatologique et le type de confirmation diagnostique utilisé.",
+      "hypothese": "Le choix de la méthode de confirmation (histologie, suivi, consensus) dépend fortement de la nature et de la complexité du diagnostic de la lésion."
+     }
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "jarvisit/ham10000-skin-lesions",
+    "target": "label",
+    "description": "HAM10000 Skin Lesion Dataset Dataset Description The HAM10000 dataset contains 10,015 dermatoscopic images of pigmented skin lesions. Classes - akiec: Actinic Keratoses and Intraepithelial Carcinoma - bcc: Basal Cell Carcinoma - bkl: Benign Keratosis-like Lesions - df: Dermatofibroma - mel: Melanoma - nv: Melanocytic Nevi - vasc: Vascular Lesions Usage python from datasets import load_dataset data",
+    "fichier": "hmnist_28_28_L.csv",
+    "url": "https://huggingface.co/datasets/jarvisit/ham10000-skin-lesions",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 5087,
+     "confirmation": 4928
+    },
+    "did": "hf:jarvisit/ham10000-skin-lesions",
+    "colonnes": {
+     "num": [
+      "pixel0000",
+      "pixel0001",
+      "pixel0002",
+      "pixel0003",
+      "pixel0004",
+      "pixel0005",
+      "pixel0006",
+      "pixel0007",
+      "pixel0008",
+      "pixel0009",
+      "pixel0010",
+      "pixel0011",
+      "pixel0012",
+      "pixel0013",
+      "pixel0014",
+      "pixel0015",
+      "pixel0016",
+      "pixel0017",
+      "pixel0018",
+      "pixel0019",
+      "pixel0020",
+      "pixel0021",
+      "pixel0022",
+      "pixel0023",
+      "pixel0024"
+     ],
+     "groupes": []
+    }
+   },
+   "lignes": 10015,
+   "colonnes": 785,
+   "fig": "2026-12-03_jarvisit_ham10000_skin_lesions.png",
+   "n_findings": 1026,
+   "findings": [
+    {
+     "kind": "correlation",
+     "vars": "pixel0755 ~ pixel0782",
+     "stat": 0.979,
+     "score": 0.7831906484794835,
+     "detail": {
+      "spearman": 0.979,
+      "pearson": 0.987,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "trivial",
+      "explication": "Forte corrélation spatiale inévitable entre deux pixels adjacents ou très proches sur une image numérique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0055 ~ pixel0026",
+     "stat": 0.979,
+     "score": 0.7829999542743045,
+     "detail": {
+      "spearman": 0.979,
+      "pearson": 0.986,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "trivial",
+      "explication": "Autonomie locale des pixels voisins dans une image dermatoscopique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0728 ~ pixel0757",
+     "stat": 0.978,
+     "score": 0.7823516402687047,
+     "detail": {
+      "spearman": 0.978,
+      "pearson": 0.986,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "trivial",
+      "explication": "Corrélation spatiale standard entre pixels proches.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0027 ~ pixel0026",
+     "stat": 0.978,
+     "score": 0.7820985278645508,
+     "detail": {
+      "spearman": 0.978,
+      "pearson": 0.975,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F4",
+     "avis": {
+      "id": "F4",
+      "verdict": "trivial",
+      "explication": "Continuité spatiale normale d'une image matricielle.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0783 ~ pixel0782",
+     "stat": 0.977,
+     "score": 0.781747568544712,
+     "detail": {
+      "spearman": 0.977,
+      "pearson": 0.972,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F5",
+     "avis": {
+      "id": "F5",
+      "verdict": "trivial",
+      "explication": "Autocorrélation spatiale classique des pixels.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0028 ~ pixel0001",
+     "stat": 0.977,
+     "score": 0.7816994738028771,
+     "detail": {
+      "spearman": 0.977,
+      "pearson": 0.986,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F6",
+     "avis": {
+      "id": "F6",
+      "verdict": "trivial",
+      "explication": "Autocorrélation spatiale entre pixels de l'image.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0727 ~ pixel0754",
+     "stat": 0.976,
+     "score": 0.7811281487862025,
+     "detail": {
+      "spearman": 0.976,
+      "pearson": 0.983,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F7",
+     "avis": {
+      "id": "F7",
+      "verdict": "trivial",
+      "explication": "Autocorrélation spatiale de voisinage.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0755 ~ pixel0754",
+     "stat": 0.974,
+     "score": 0.7790974559359882,
+     "detail": {
+      "spearman": 0.974,
+      "pearson": 0.968,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.98 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions",
+     "id": "F8",
+     "avis": {
+      "id": "F8",
+      "verdict": "trivial",
+      "explication": "Autocorrélation spatiale de pixels adjacents.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0000 ~ pixel0001",
+     "stat": 0.974,
+     "score": 0.7788831374508457,
+     "detail": {
+      "spearman": 0.974,
+      "pearson": 0.97,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0756 ~ pixel0757",
+     "stat": 0.973,
+     "score": 0.7785716722862976,
+     "detail": {
+      "spearman": 0.973,
+      "pearson": 0.972,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0782 ~ pixel0727",
+     "stat": 0.973,
+     "score": 0.7781248041625418,
+     "detail": {
+      "spearman": 0.973,
+      "pearson": 0.985,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0754 ~ pixel0699",
+     "stat": 0.97,
+     "score": 0.7761998448776852,
+     "detail": {
+      "spearman": 0.97,
+      "pearson": 0.982,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.97 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0026 ~ pixel0083",
+     "stat": 0.969,
+     "score": 0.7754244645831734,
+     "detail": {
+      "spearman": 0.969,
+      "pearson": 0.983,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.96 sur 4928 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0001 ~ pixel0056",
+     "stat": 0.965,
+     "score": 0.772315790229634,
+     "detail": {
+      "spearman": 0.965,
+      "pearson": 0.983,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.96 sur 4928 lignes (découverte : +0.96)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    },
+    {
+     "kind": "correlation",
+     "vars": "pixel0429 ~ pixel0457",
+     "stat": 0.965,
+     "score": 0.771634576598931,
+     "detail": {
+      "spearman": 0.965,
+      "pearson": 0.964,
+      "n": 5087,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.96 sur 4928 lignes (découverte : +0.96)"
+     },
+     "confirme": 1.0,
+     "dataset": "jarvisit/ham10000-skin-lesions"
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "target": null,
+    "description": "smartphone-skin-lesion-biopsy-triage Mirror of public source data, taken on 2026-11-18. Each section below names one source, its licence and its attribution; the original licence of each source applies. Files listed as unchanged are byte-for-byte copies of the published files; files listed as built were made from the source by the steps given, and nothing else was changed. skin_lesions - Licence: ",
+    "fichier": "skin_lesions/metadata.csv",
+    "url": "https://huggingface.co/datasets/test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "meta_cols": {
+     "age": "age",
+     "sexe": "gender"
+    },
+    "moities": {
+     "decouverte": 1130,
+     "confirmation": 1168
+    },
+    "did": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "colonnes": {
+     "num": [
+      "lesion_id",
+      "age",
+      "fitspatrick",
+      "diameter_1",
+      "diameter_2",
+      "biopsed"
+     ],
+     "groupes": [
+      "smoke",
+      "drink",
+      "pesticide",
+      "gender",
+      "skin_cancer_history",
+      "cancer_history",
+      "has_piped_water",
+      "has_sewage_system",
+      "diagnostic",
+      "itch"
+     ]
+    }
+   },
+   "lignes": 2298,
+   "colonnes": 26,
+   "fig": "2026-12-03_test_authoring_smartphone_skin_lesion_bi.png",
+   "n_findings": 9,
+   "findings": [
+    {
+     "kind": "correlation",
+     "vars": "diameter_1 ~ diameter_2",
+     "stat": 0.888,
+     "score": 0.7106998674642959,
+     "detail": {
+      "spearman": 0.888,
+      "pearson": 0.797,
+      "n": 729,
+      "q": 8.3e-247,
+      "confirmation": "confirmé — ρ = +0.90 sur 765 lignes (découverte : +0.89)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F9",
+     "avis": {
+      "id": "F9",
+      "verdict": "pertinent",
+      "explication": "Forte corrélation géométrique entre le premier et le second diamètre mesurés sur les lésions cutanées.",
+      "hypothese": "Le rapport d'aspect des lésions cutanées tend vers l'isotropie (formes circulaires ou elliptiques régulières) indépendamment de leur taille absolue."
+     }
+    },
+    {
+     "kind": "attribut_cache",
+     "vars": "signal -> gender",
+     "stat": 0.607,
+     "score": 0.6069261598285504,
+     "detail": {
+      "balanced_accuracy": 0.607,
+      "hasard": 0.5,
+      "validation": "aléatoire",
+      "n": 729,
+      "variables_les_plus_informatives": "lesion_id, diameter_1, fitspatrick, diameter_2",
+      "confirmation": "confirmé — balanced_accuracy = 0.63 sur d'autres personnes / lignes (hasard 0.50)"
+     },
+     "confirme": true,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F10",
+     "avis": {
+      "id": "F10",
+      "verdict": "pertinent",
+      "explication": "Il est possible de prédire le genre du patient à partir des caractéristiques et dimensions des lésions ainsi que du phototype.",
+      "hypothese": "Les dimensions et la localisation des lésions cutanées présentent des biais liés au genre du patient en raison de différences d'exposition et de zones de consultation."
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "has_piped_water ~ has_sewage_system",
+     "stat": 0.779,
+     "score": 0.5453510222196083,
+     "detail": {
+      "cramers_v": 0.779,
+      "p": 3.1e-98,
+      "confirmation": "confirmé — V = 0.72 (découverte : 0.78)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F11",
+     "avis": {
+      "id": "F11",
+      "verdict": "pertinent",
+      "explication": "Forte association logique et géographique entre la présence d'eau courante et d'un système d'égouts dans le contexte socio-économique des patients.",
+      "hypothese": "L'accès aux infrastructures de base (eau et assainissement) varie de manière conjointe selon le niveau socio-économique mesuré par les variables environnementales."
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "grew ~ changed",
+     "stat": 0.73,
+     "score": 0.5111708855106444,
+     "detail": {
+      "cramers_v": 0.73,
+      "p": 1.2e-259,
+      "confirmation": "confirmé — V = 0.72 (découverte : 0.73)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F12",
+     "avis": {
+      "id": "F12",
+      "verdict": "pertinent",
+      "explication": "Forte association entre l'historique de croissance d'une lésion et son changement perçu par le patient.",
+      "hypothese": "Les patients perçoivent et rapportent de manière cohérente la croissance et l'évolution visuelle de leurs lésions cutanées."
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "background_father ~ background_mother",
+     "stat": 0.563,
+     "score": 0.3939007007279458,
+     "detail": {
+      "cramers_v": 0.563,
+      "p": 0.0,
+      "confirmation": "confirmé — V = 0.59 (découverte : 0.56)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F13",
+     "avis": {
+      "id": "F13",
+      "verdict": "pertinent",
+      "explication": "Forte corrélation entre les origines géographiques ou ethniques déclarées du père et de la mère.",
+      "hypothese": "L'endogamie géographique et culturelle se reflète nettement dans les origines des parents au sein de la cohorte."
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "lesion_id ~ biopsed",
+     "stat": -0.475,
+     "score": 0.38038898662772774,
+     "detail": {
+      "spearman": -0.475,
+      "pearson": -0.556,
+      "n": 1130,
+      "q": 6.2e-64,
+      "confirmation": "confirmé — ρ = -0.37 sur 1168 lignes (découverte : -0.47)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F14",
+     "avis": {
+      "id": "F14",
+      "verdict": "artefact",
+      "explication": "Corrélation mécanique entre l'identifiant séquentiel de la lésion (lesion_id) et le statut de biopsie lié à l'ordre d'inclusion.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "diagnostic ~ grew",
+     "stat": 0.444,
+     "score": 0.31113664759563203,
+     "detail": {
+      "cramers_v": 0.444,
+      "p": 1.2e-89,
+      "confirmation": "confirmé — V = 0.42 (découverte : 0.44)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F16",
+     "avis": {
+      "id": "F16",
+      "verdict": "pertinent",
+      "explication": "Association significative entre le diagnostic final de la lésion et l'historique de croissance rapporté.",
+      "hypothese": "Les lésions malignes présentent plus fréquemment un historique de croissance rapide rapporté par les patients comparativement aux lésions bénignes."
+     }
+    },
+    {
+     "kind": "association_categorielle",
+     "vars": "hurt ~ bleed",
+     "stat": 0.437,
+     "score": 0.3059540108106474,
+     "detail": {
+      "cramers_v": 0.437,
+      "p": 3.8e-92,
+      "confirmation": "confirmé — V = 0.38 (découverte : 0.44)"
+     },
+     "confirme": 1.0,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+     "id": "F17",
+     "avis": {
+      "id": "F17",
+      "verdict": "pertinent",
+      "explication": "Forte association entre la douleur (hurt) et le saignement (bleed) des lésions cutanées.",
+      "hypothese": "Les symptômes d'ulcération (saignement) et de douleur locale surviennent conjointement sur les lésions cutanées inflammatoires ou avancées."
+     }
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ diameter_1, diameter_2, fitspatrick",
+     "stat": 3.97,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 23,
+      "sur": 1130,
+      "variables_qui_les_distinguent": "diameter_1 (4.0 σ), diameter_2 (3.1 σ), fitspatrick (0.7 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage"
+    }
+   ]
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_images",
+   "ref": "dnamodel/xraydar-multimodal",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "Digital-Dermatology/CleanPatrick",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "huseyincavus/skin-cancer-ham10000",
+   "erreur": "501 Server Error: Not Implemented for url: https://datasets-server.huggingface.co/rows?dataset=huseyincavus%2Fskin-cancer-ham10000&config=default&spli"
+  },
+  {
+   "source": "hf_images",
+   "ref": "msancheza/microCube-Duke-Breast-MRI",
+   "erreur": "501 Server Error: Not Implemented for url: https://datasets-server.huggingface.co/splits?dataset=msancheza%2FmicroCube-Duke-Breast-MRI"
+  },
+  {
+   "source": "hf_images",
+   "ref": "MF180/DermaVision-HAM10000-Benchmark",
+   "erreur": "500 Server Error: Internal Server Error for url: https://datasets-server.huggingface.co/rows?dataset=MF180%2FDermaVision-HAM10000-Benchmark&config=def"
+  },
+  {
+   "source": "hf_images",
+   "ref": "vpasx/lgg-mri-segmentation-research",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "pulmo/chest-xray-images",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "Manas2703/chest-xray-14",
+   "erreur": "501 Server Error: Not Implemented for url: https://datasets-server.huggingface.co/rows?dataset=Manas2703%2Fchest-xray-14&config=default&split=train&of"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "FLowOak/mri_knee",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "ahmed-ai/skin-lesions-classification-dataset",
+   "erreur": "trop petit ((1222, 2))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "liodon-ai/dental-panoramic-xray-yolo",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "makhresearch/skin-lesion-segmentation-classification",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "timm/nih-chest-xray-14",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": [
+  {
+   "id": 84,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "hf:IdaFLab/ECG-Arrhythmia",
+    "x": "0_sPeak",
+    "y": "0_st_interval",
+    "groupe": "type",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre 0_sPeak et 0_st_interval change-t-il selon le type d'arythmie dans la variable type ?",
+    "requete_biblio": "ECG s peak st interval arrhythmia morphology"
+   },
+   "statut": "confirmée",
+   "resume": "Dans IdaFLab/ECG-Arrhythmia, la corrélation 0_sPeak~0_st_interval vaut +0.43 pour « type = Q » contre -0.77 pour « type = N » (écart 1.20, p = 0). Attention : relation non linéaire ou valeurs extrêmes dans « type = N, type = VEB, type = Q, type = F » (Spearman ≠ Pearson) ; un modèle non linéaire (GAM, splines, log) serait plus adapté. [Testé sur : moitié de confirmation (83943 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "type = N": {
+      "rho": -0.771,
+      "pearson": -0.467,
+      "n": 45051
+     },
+     "type = VEB": {
+      "rho": -0.655,
+      "pearson": -0.444,
+      "n": 25714
+     },
+     "type = SVEB": {
+      "rho": -0.487,
+      "pearson": -0.387,
+      "n": 9304
+     },
+     "type = Q": {
+      "rho": 0.433,
+      "pearson": -0.169,
+      "n": 3265
+     },
+     "type = F": {
+      "rho": -0.768,
+      "pearson": -0.545,
+      "n": 609
+     }
+    },
+    "p_difference": 0.0,
+    "donnees_test": "moitié de confirmation (83943 lignes jamais vues à l'exploration)",
+    "holm": "p = 0, seuil corrigé 0.025 (2 tests cette nuit)",
+    "confusion": "aucune variable de confusion (âge, sexe) disponible dans ce dataset",
+    "generalisation": "aucun dataset INDÉPENDANT avec les mêmes variables (0_sPeak, 0_st_interval, type) parmi 8 essayés"
+   },
+   "sujet": "Signaux du cœur et du cerveau",
+   "confusion": [
+    null,
+    "aucune variable de confusion (âge, sexe) disponible dans ce dataset"
+   ],
+   "generalisation": [
+    null,
+    "aucun dataset INDÉPENDANT avec les mêmes variables (0_sPeak, 0_st_interval, type) parmi 8 essayés"
+   ],
+   "biblio": [
+    {
+     "titre": "ECG-based heartbeat classification for arrhythmia detection: A survey",
+     "annee": 2015,
+     "citations": 1010,
+     "url": "https://doi.org/10.1016/j.cmpb.2015.12.008"
+    },
+    {
+     "titre": "Arrhythmia Classification of ECG Signals Using Hybrid Features",
+     "annee": 2018,
+     "citations": 105,
+     "url": "https://doi.org/10.1155/2018/1380348"
+    },
+    {
+     "titre": "Investigating Cardiac Arrhythmia in ECG using Random Forest Classification",
+     "annee": 2012,
+     "citations": 92,
+     "url": "https://doi.org/10.5120/4599-6557"
+    },
+    {
+     "titre": "Arrhythmia Recognition and Classification Using Combined Parametric and Visual Pattern Features of ECG Morphology",
+     "annee": 2020,
+     "citations": 112,
+     "url": "https://doi.org/10.1109/access.2020.2979256"
+    },
+    {
+     "titre": "Constrained transformer network for ECG signal processing and arrhythmia classification",
+     "annee": 2021,
+     "citations": 245,
+     "url": "https://doi.org/10.1186/s12911-021-01546-2"
+    }
+   ],
+   "expertise": {
+    "avis": "A_TESTER_AUTREMENT",
+    "qualite_formulation": "L'énoncé teste correctement une modération (le lien entre X et Y varie selon le type d'arythmie), mais emploie un vocabulaire observationnel adapté.",
+    "reformulation": "",
+    "diagnostic_statistique": "Forte divergence entre Spearman et Pearson (|Spearman - Pearson| > 0.15) dans plusieurs groupes, notamment pour 'type = Q' (0.43 vs -0.17), indiquant une non-linéarité prononcée ou des valeurs extrêmes.",
+    "modele_recommande": "régression avec interaction y ~ x * z avec splines (GAM)",
+    "robustesse": "Grande taille d'échantillon offrant une bonne puissance, mais absence totale de variables de confusion cliniques (âge, sexe) et aucun jeu de données externe pour la généralisation.",
+    "interpretation_domaine": "En électrophysiologie cardiaque, la morphologie du signal ECG (pic S et intervalle ST) varie fortement selon l'origine de l'arythmie (normale, ventriculaire, supraventriculaire), modifiant la géométrie des ondes.",
+    "action_pipeline": "Intégrer automatiquement un modèle additif généralisé (GAM) ou une régression robuste lorsque l'écart entre Pearson et Spearman dépasse le seuil critique.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "La variation des caractéristiques morphologiques selon les types d'arythmie cardiaque est largement documentée en électrocardiographie.",
+   "pertinence": {
+    "niveau": 2,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": true,
+      "note": "confirmée sur des données jamais vues, et après correction pour tests multiples (p = 0, seuil corrigé 0.025 (2 tests cette nuit))"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : A_TESTER_AUTREMENT"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "aucune variable de confusion (âge, sexe) disponible dans ce dataset"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "aucun dataset INDÉPENDANT avec les mêmes variables (0_sPeak, 0_st_interval, type) parmi 8 essayés"
+     }
+    ]
+   }
+  },
+  {
+   "id": 85,
+   "spec": {
+    "type": "prediction",
+    "dataset_id": "hf:IdaFLab/ECG-Arrhythmia",
+    "cible": "type",
+    "variables": [
+     "0_pre-RR",
+     "0_post-RR",
+     "0_pPeak",
+     "0_tPeak",
+     "0_rPeak",
+     "0_sPeak",
+     "0_qPeak",
+     "0_qrs_interval",
+     "0_pq_interval",
+     "0_qt_interval",
+     "0_st_interval"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire le type de battement cardiaque avec seulement les intervalles et pics du premier battement ?",
+    "requete_biblio": "ECG intervals peak classification arrhythmia"
+   },
+   "statut": "confirmée",
+   "resume": "Dans IdaFLab/ECG-Arrhythmia, prédire type avec 0_pre-RR, 0_post-RR, 0_pPeak, 0_tPeak, 0_rPeak, 0_sPeak, 0_qPeak, 0_qrs_interval, 0_pq_interval, 0_qt_interval, 0_st_interval donne balanced_accuracy = 0.75 (hasard ≈ 0.20, p = 0.048 sur 20 permutations, validation aléatoire). [Testé sur : moitié de confirmation (83943 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "balanced_accuracy": 0.752,
+    "hasard": 0.201,
+    "p_permutation": 0.0476,
+    "p_z": 1e-12,
+    "validation": "aléatoire",
+    "n": 5000,
+    "donnees_test": "moitié de confirmation (83943 lignes jamais vues à l'exploration)",
+    "holm": "p = 1e-12, seuil corrigé 0.05 (2 tests cette nuit)",
+    "confusion": "contrôle non applicable à ce type de test",
+    "generalisation": "aucun dataset INDÉPENDANT avec les mêmes variables (type, 0_pre-RR, 0_post-RR, 0_pPeak, 0_tPeak, 0_rPeak, 0_sPeak, 0_qPeak, 0_qrs_interval, 0_pq_interval, 0_qt_interval, 0_st_interval) parmi 8 essayés"
+   },
+   "sujet": "Signaux du cœur et du cerveau",
+   "confusion": [
+    null,
+    "contrôle non applicable à ce type de test"
+   ],
+   "generalisation": [
+    null,
+    "aucun dataset INDÉPENDANT avec les mêmes variables (type, 0_pre-RR, 0_post-RR, 0_pPeak, 0_tPeak, 0_rPeak, 0_sPeak, 0_qPeak, 0_qrs_interval, 0_pq_interval, 0_qt_interval, 0_st_interval) parmi 8 essayés"
+   ],
+   "biblio": [
+    {
+     "titre": "ECG-based heartbeat classification for arrhythmia detection: A survey",
+     "annee": 2015,
+     "citations": 1010,
+     "url": "https://doi.org/10.1016/j.cmpb.2015.12.008"
+    },
+    {
+     "titre": "Classification of ECG Arrhythmia using Recurrent Neural Networks",
+     "annee": 2018,
+     "citations": 325,
+     "url": "https://doi.org/10.1016/j.procs.2018.05.045"
+    },
+    {
+     "titre": "METHODS OF CLASSIFICATION OF ARRHYTHMIAS BASED ON ENCODING SEQUENCES OF RR-INTERVALS OF ECG SIGNAL",
+     "annee": 2021,
+     "citations": 11,
+     "url": "https://doi.org/10.46960/1816-210x_2021_1_38"
+    },
+    {
+     "titre": "Optimal Multi-Stage Arrhythmia Classification Approach",
+     "annee": 2020,
+     "citations": 292,
+     "url": "https://doi.org/10.1038/s41598-020-59821-7"
+    },
+    {
+     "titre": "Investigating Cardiac Arrhythmia in ECG using Random Forest Classification",
+     "annee": 2012,
+     "citations": 92,
+     "url": "https://doi.org/10.5120/4599-6557"
+    }
+   ],
+   "expertise": {
+    "avis": "OUI",
+    "qualite_formulation": "L'énoncé correspond bien aux variables testées et cible un problème de prédiction bien défini sans prêter à confusion sur la causalité.",
+    "reformulation": "",
+    "diagnostic_statistique": "La précision équilibrée (0.75) dépasse nettement le hasard (0.20) avec un p-valeur de permutation significatif. Toutefois, l'absence de comparaison avec des modèles non linéaires plus complexes limite l'évaluation fine des interactions entre intervalles.",
+    "modele_recommande": "Random Forest, XGBoost ou réseaux de neurones pour capturer les interactions complexes entre pics et intervalles ECG.",
+    "robustesse": "La taille de l'échantillon est grande (N=5000 pour l'entraînement/test et 83943 en validation), mais les données proviennent d'une source unique, ce qui limite la généralisabilité à d'autres cliniques ou appareils d'ECG.",
+    "interpretation_domaine": "En cardiologie, la morphologie du signal ECG (intervalles PR, QT, QRS et amplitudes des pics P, Q, R, S, T) est directement liée à la propagation de l'impulsion électrique et permet de classifier les arythmies, tel que documenté dans la littérature.",
+    "action_pipeline": "Intégrer une validation croisée multi-centrique et tester des modèles en arbre de décision pour capturer les seuils physiologiques non linéaires.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "La classification automatique des battements cardiaques à partir des intervalles RR et des pics morphologiques est un sujet classique de traitement du signal ECG.",
+   "pertinence": {
+    "niveau": 4,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": true,
+      "note": "confirmée sur des données jamais vues, et après correction pour tests multiples (p = 1e-12, seuil corrigé 0.05 (2 tests cette nuit))"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": true,
+      "note": "avis d'expert : OUI"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "contrôle non applicable à ce type de test"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "aucun dataset INDÉPENDANT avec les mêmes variables (type, 0_pre-RR, 0_post-RR, 0_pPeak, 0_tPeak, 0_rPeak, 0_sPeak, 0_qPeak, 0_qrs_interval, 0_pq_interval, 0_qt_interval, 0_st_interval) parmi 8 essayés"
+     }
+    ]
+   }
+  }
+ ]
+}

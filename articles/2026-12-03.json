@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-03",
+ "faits": {
+  "date": "2026-12-03",
+  "date_longue": "3 décembre 2026",
+  "sujets": [
+   "Imagerie médicale et attributs cachés"
+  ],
+  "questions": [
+   "Les images médicales (peau, radio, IRM) permettent-elles de retrouver le sexe ou l'âge du patient, et ces informations biaisent-elles les diagnostics ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "zujiguts/skin-lesion-trainOne-full",
+    "lignes": 8310,
+    "colonnes": 5,
+    "resultats_bruts": 1,
+    "confirmes_sur_moitie_independante": 1
+   },
+   {
+    "nom": "jarvisit/ham10000-skin-lesions",
+    "lignes": 10015,
+    "colonnes": 785,
+    "resultats_bruts": 1026,
+    "confirmes_sur_moitie_independante": 15
+   },
+   {
+    "nom": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "lignes": 2298,
+    "colonnes": 26,
+    "resultats_bruts": 9,
+    "confirmes_sur_moitie_independante": 8
+   }
+  ],
+  "datasets_ecartes": 13,
+  "hypotheses_testees": [
+   {
+    "id": "H84",
+    "enonce": "Le lien entre 0_sPeak et 0_st_interval change-t-il selon le type d'arythmie dans la variable type ?",
+    "statut": "confirmée",
+    "niveau": 2,
+    "qualification": "piste fragile (niveau 2/6)",
+    "resultat": "Dans IdaFLab/ECG-Arrhythmia, la corrélation 0_sPeak~0_st_interval vaut +0.43 pour « type = Q » contre -0.77 pour « type = N » (écart 1.20, p = 0). Attention : relation non linéaire ou valeurs extrêmes dans « type = N, type = VEB, type = Q, type = F » (Spearman ≠ Pearson) ; un modèle non linéaire (GAM, splines, log) serait plus adapté.",
+    "bloque_a": "Non trivial : avis d'expert : A_TESTER_AUTREMENT",
+    "litterature": "La variation des caractéristiques morphologiques selon les types d'arythmie cardiaque est largement documentée en électrocardiographie."
+   },
+   {
+    "id": "H85",
+    "enonce": "Peut-on prédire le type de battement cardiaque avec seulement les intervalles et pics du premier battement ?",
+    "statut": "confirmée",
+    "niveau": 4,
+    "qualification": "résultat solide à ce stade (niveau 4/6)",
+    "resultat": "Dans IdaFLab/ECG-Arrhythmia, prédire type avec 0_pre-RR, 0_post-RR, 0_pPeak, 0_tPeak, 0_rPeak, 0_sPeak, 0_qPeak, 0_qrs_interval, 0_pq_interval, 0_qt_interval, 0_st_interval donne balanced_accuracy = 0.75 (hasard ≈ 0.20, p = 0.048 sur 20 permutations, validation aléatoire).",
+    "bloque_a": "Nouveau : déjà connu",
+    "litterature": "La classification automatique des battements cardiaques à partir des intervalles RR et des pics morphologiques est un sujet classique de traitement du signal ECG."
+   }
+  ],
+  "bilan_tests": {
+   "confirmée": 2
+  },
+  "resultats_solides": [
+   "H85"
+  ],
+  "decouvertes_confirmees_jugees_pertinentes": [
+   {
+    "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "variables": "diameter_1 ~ diameter_2",
+    "type": "correlation",
+    "explication": "Forte corrélation géométrique entre le premier et le second diamètre mesurés sur les lésions cutanées.",
+    "detail": "confirmé — ρ = +0.90 sur 765 lignes (découverte : +0.89)"
+   },
+   {
+    "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "variables": "signal -> gender",
+    "type": "attribut_cache",
+    "explication": "Il est possible de prédire le genre du patient à partir des caractéristiques et dimensions des lésions ainsi que du phototype.",
+    "detail": "confirmé — balanced_accuracy = 0.63 sur d'autres personnes / lignes (hasard 0.50)"
+   },
+   {
+    "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "variables": "has_piped_water ~ has_sewage_system",
+    "type": "association_categorielle",
+    "explication": "Forte association logique et géographique entre la présence d'eau courante et d'un système d'égouts dans le contexte socio-économique des patients.",
+    "detail": "confirmé — V = 0.72 (découverte : 0.78)"
+   },
+   {
+    "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "variables": "grew ~ changed",
+    "type": "association_categorielle",
+    "explication": "Forte association entre l'historique de croissance d'une lésion et son changement perçu par le patient.",
+    "detail": "confirmé — V = 0.72 (découverte : 0.73)"
+   },
+   {
+    "dataset": "test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "variables": "background_father ~ background_mother",
+    "type": "association_categorielle",
+    "explication": "Forte corrélation entre les origines géographiques ou ethniques déclarées du père et de la mère.",
+    "detail": "confirmé — V = 0.59 (découverte : 0.56)"
+   }
+  ],
+  "nombre_nouvelles_hypotheses": 4,
+  "nouvelles_hypotheses": [
+   "Le lien entre diameter_1 et diameter_2 change-t-il selon le genre dans la variable gender ?",
+   "Le lien entre age et diameter_1 change-t-il selon le diagnostic dans la variable diagnostic ?",
+   "Peut-on prédire le genre avec seulement age, fitspatrick, diameter_1, diameter_2 ?",
+   "Le lien entre age et biopsed est-il plus fort au-dessus de l'âge de 50.0 ?"
+  ],
+  "runs": [
+   "2026-12-03_0330_ham10000"
+  ]
+ },
+ "en_chiffres": [
+  "3 datasets analysés, 13 écartés (illisibles, hors sujet ou indisponibles)",
+  "2 hypothèses testées : 2 confirmée",
+  "1 résultat solide (niveau ≥ 3/6)",
+  "4 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Imagerie médicale et attributs cachés : l'enquête nocturne de la Raspberry",
+ "chapo": "Cette nuit, la Raspberry Pi a analysé des données pour tester si les images médicales permettent de retrouver le sexe ou l'âge du patient et identifier d'éventuels biais de diagnostic.",
+ "paragraphes": [
+  "Durant son exploration, la machine a testé plusieurs hypothèses sur des données électrocardiographiques et médicales. L'hypothèse H85 a abouti à un résultat solide à ce stade (niveau 4/6), montrant qu'il est possible de prédire le type de battement cardiaque avec les intervalles et pics du premier battement, avec une précision évaluée à 0.75. L'hypothèse H84 a quant à elle fourni une piste fragile (niveau 2/6), révélant que le lien entre le pic d'onde s et l'intervalle st varie selon le type d'arythmie.",
+  "L'analyse a également exploré des pistes d'observation dans les données de triage de lésions cutanées par smartphone. La machine a relevé un lien entre les caractéristiques des lésions et le genre du patient, avec une précision de 0.63. D'autres associations ont été confirmées, notamment une corrélation géométrique entre le premier et le second diamètre des lésions avec un coefficient de +0.90 sur 765 lignes, ainsi qu'un lien entre la présence d'eau courante et d'un système d'égouts affichant une association de 0.72."
+ ],
+ "redaction": "rédigé par gemini-3.5-flash-lite, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "la prédiction du genre à partir des lésions cutanées",
+    "requetes": [
+     "skin lesion gender prediction bias",
+     "medical imaging patient demographics"
+    ]
+   },
+   {
+    "theme": "l'analyse morphologique des lésions cutanées",
+    "requetes": [
+     "skin lesion geometric feature correlation",
+     "dermatoscopic image analysis dimensions"
+    ]
+   }
+  ],
+  "titre": "Lesions cutanées et intelligence artificielle",
+  "paragraphes": [
+   "L'analyse morphologique, c'est-à-dire l'étude de la forme et de l'aspect des lésions cutanées, c'est-à-dire des altérations de la peau comme les taches ou les boutons, s'appuie de plus en plus sur des outils informatiques [1, 2]. Ces systèmes d'aide au diagnostic visent à assister les médecins, mais la recherche montre qu'ils font face à des difficultés liées à la taille limitée des collections de données d'images et à la présence de biais raciaux [1, 2]. Par ailleurs, les collections d'images de peau manquent souvent d'une diversité visible de types de peau, ce qui entraîne une baisse de performance des modèles pour les peaux plus sombres qui sont moins représentées [3].",
+   "Les programmes informatiques utilisant l'apprentissage automatique, c'est-à-dire des méthodes permettant aux machines d'apprendre à partir de données, intègrent parfois des préjugés liés au genre ou à l'origine qui défavorisent les populations minoritaires [4]. Les chercheurs étudient la manière de détecter et de corriger ces biais dans les algorithmes, même si de nombreux aspects manquent encore d'études approfondies [4]. Reste à savoir si l'analyse de ces images médicales trahit des informations personnelles et si cela pèse sur la justesse des diagnostics."
+  ],
+  "references": [
+   {
+    "titre": "A survey, review, and future trends of skin lesion segmentation and classification",
+    "annee": 2023,
+    "auteurs": "Hasan et al.",
+    "revue": "Computers in Biology and Medicine",
+    "citations": 196,
+    "url": "https://doi.org/10.1016/j.compbiomed.2023.106624",
+    "theme": "l'analyse morphologique des lésions cutanées"
+   },
+   {
+    "titre": "Machine Learning and Deep Learning Methods for Skin Lesion Classification and Diagnosis: A Systematic Review",
+    "annee": 2021,
+    "auteurs": "Kassem et al.",
+    "revue": "Diagnostics",
+    "citations": 335,
+    "url": "https://doi.org/10.3390/diagnostics11081390",
+    "theme": "l'analyse morphologique des lésions cutanées"
+   },
+   {
+    "titre": "Skin Type Diversity in Skin Lesion Datasets: A Review",
+    "annee": 2024,
+    "auteurs": "Alipour et al.",
+    "revue": "Current Dermatology Reports",
+    "citations": 64,
+    "url": "https://doi.org/10.1007/s13671-024-00440-0",
+    "theme": "la prédiction du genre à partir des lésions cutanées"
+   },
+   {
+    "titre": "Exploring gender biases in ML and AI academic research through systematic literature review",
+    "annee": 2022,
+    "auteurs": "Shrestha & Das",
+    "revue": "Frontiers in Artificial Intelligence",
+    "citations": 162,
+    "url": "https://doi.org/10.3389/frai.2022.976838",
+    "theme": "la prédiction du genre à partir des lésions cutanées"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 4 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}
