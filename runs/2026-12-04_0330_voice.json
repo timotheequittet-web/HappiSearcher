@@ -1,0 +1,597 @@
+{
+ "id": "2026-12-04_0330_voice",
+ "date": "2026-12-04T03:35",
+ "sujet": "Ce que dit la voix",
+ "question": "Que révèle la voix au-delà des mots (genre, âge, émotion, maladie de Parkinson), et quelles caractéristiques acoustiques portent ces informations ?",
+ "keywords": [
+  "voice",
+  "speech",
+  "vowel",
+  "gender recognition by voice",
+  "parkinson",
+  "speaker",
+  "emotion speech"
+ ],
+ "analyse": {
+  "synthese": "Cette session explore l'analyse acoustique de la voix pour identifier des traits personnels, des pathologies comme Parkinson ou des états émotionnels au-delà du contenu verbal. L'analyse des résultats précédents met en évidence des défis méthodologiques dans la robustesse des modèles de classification basés sur des métriques morphologiques ou cliniques. Les nouvelles pistes visent à cartographier plus finement les relations entre les indices vocaux et les marqueurs physiologiques ou démographiques.",
+  "verdicts": {
+   "H86": {
+    "id": "H86",
+    "verdict": "artefact",
+    "explication": "Le lien entre diameter_1 et diameter_2 relève d'une redondance dimensionnelle sur des lésions cutanées sans rapport avec le sujet sur la voix.",
+    "hypothese": ""
+   },
+   "H87": {
+    "id": "H87",
+    "verdict": "artefact",
+    "explication": "La variation du lien entre âge et diamètre tumoral selon le diagnostic dermatologique n'a aucun lien avec la bio-acoustique vocale.",
+    "hypothese": ""
+   },
+   "H88": {
+    "id": "H88",
+    "verdict": "trivial",
+    "explication": "La faible prédictibilité du genre à partir de caractéristiques dermatologiques est un artefact statistique ou un biais mineur du dataset cutané.",
+    "hypothese": ""
+   },
+   "H89": {
+    "id": "H89",
+    "verdict": "artefact",
+    "explication": "L'analyse du seuil d'âge sur la biopsie cutanée ne concerne pas le signal vocal et a été réfutée.",
+    "hypothese": ""
+   }
+  },
+  "pistes": [
+   "Étudier les variations de la fréquence fondamentale (F0) selon les classes d'âge pour différents groupes démographiques.",
+   "Croiser les mesures de jitter et de shimmer avec la présence de pathologies neurodégénératives comme Parkinson.",
+   "Analyser l'influence de l'intensité vocale sur la classification automatique des émotions dans la parole."
+  ],
+  "nouveautes": {
+   "86": {
+    "id": "H86",
+    "nouveaute": "deja_connu",
+    "explication": "La littérature dermatologique étudie abondamment les dimensions des lésions cutanées, sans lien avec la voix."
+   },
+   "87": {
+    "id": "H87",
+    "nouveaute": "deja_connu",
+    "explication": "Les corrélations entre âge et caractéristiques de lésions sont documentées en oncologie cutanée."
+   },
+   "88": {
+    "id": "H88",
+    "nouveaute": "partiellement_etudie",
+    "explication": "L'utilisation de métriques cliniques de base pour prédire des attributs démographiques est fréquente mais peu performante."
+   },
+   "89": {
+    "id": "H89",
+    "nouveaute": "deja_connu",
+    "explication": "L'effet de l'âge sur les indications de biopsie cutanée est un sujet classique de triage dermatologique."
+   }
+  },
+  "hypotheses": [],
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [],
+ "datasets": [],
+ "echecs": [
+  {
+   "source": "hf_tabular",
+   "ref": "fsicoli/common_voice_17_0",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "fixie-ai/common_voice_17_0",
+   "erreur": "unhashable type: 'dict'"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Vishu-321/Italian_Parkinsons_Voice_and_Speech",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "chainwu/CASIA_speech_emotion_recognition",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "DynamicSuperb/GenderRecognitionbyVoice_CommonVoice-DeltaSegment-15",
+   "erreur": "unhashable type: 'dict'"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "jiwaz123/Speech-emotion-english",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "fsicoli/common_voice_15_0",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": [
+  {
+   "id": 86,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "diameter_1",
+    "y": "diameter_2",
+    "groupe": "gender",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre diameter_1 et diameter_2 change-t-il selon le genre dans la variable gender ?",
+    "requete_biblio": "skin lesion diameter gender difference dermatology"
+   },
+   "statut": "non concluante",
+   "resume": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation diameter_1~diameter_2 vaut +0.91 pour « gender = MALE » contre +0.88 pour « gender = FEMALE » (écart 0.03, p = 0.029). [Testé sur : moitié de confirmation (1168 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "gender = MALE": {
+      "rho": 0.912,
+      "pearson": 0.9,
+      "n": 394
+     },
+     "gender = FEMALE": {
+      "rho": 0.881,
+      "pearson": 0.91,
+      "n": 371
+     }
+    },
+    "p_difference": 0.0285,
+    "donnees_test": "moitié de confirmation (1168 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.029, seuil corrigé 0.025 (4 tests cette nuit)"
+   },
+   "sujet": "Imagerie médicale et attributs cachés",
+   "biblio": [
+    {
+     "titre": "Dermatology in black skin",
+     "annee": 2024,
+     "citations": 33,
+     "url": "https://doi.org/10.1016/j.abd.2023.10.001"
+    },
+    {
+     "titre": "HONEY IN DERMATOLOGY AND SKIN CARE: A REVIEW",
+     "annee": 2023,
+     "citations": 4,
+     "url": "https://doi.org/10.56726/irjmets39199"
+    },
+    {
+     "titre": "Smartphone applications for triaging adults with skin lesions that are suspicious for melanoma",
+     "annee": 2018,
+     "citations": 167,
+     "url": "https://doi.org/10.1002/14651858.cd013192"
+    },
+    {
+     "titre": "Skin Lesions in Feline Leishmaniosis: A Systematic Review",
+     "annee": 2021,
+     "citations": 47,
+     "url": "https://doi.org/10.3390/pathogens10040472"
+    },
+    {
+     "titre": "Gender Differences in Behçet’s Disease Associated Uveitis",
+     "annee": 2014,
+     "citations": 50,
+     "url": "https://doi.org/10.1155/2014/820710"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "La formulation cible correctement une modération (effet d'interaction), mais la conclusion statistique contredit l'hypothèse d'une variation majeure.",
+    "reformulation": "Le lien géométrique entre diameter_1 et diameter_2 est-il significativement modulé par le genre (gender) ?",
+    "diagnostic_statistique": "L'écart de corrélation entre les groupes est minime (rho de 0.91 vs 0.88, Pearson de 0.90 vs 0.91). Bien que le test de différence soit formellement significatif (p = 0.028), il échoue au seuil corrigé de Bonferroni-Holm (0.025). De plus, pour le groupe FEMALE, l'écart absolu |Spearman - Pearson| = |0.881 - 0.91| = 0.029 (< 0.15), suggérant une linéarité forte sans non-linéarité majeure.",
+    "modele_recommande": "Régression linéaire multiple avec interaction : diameter_2 ~ diameter_1 * gender",
+    "robustesse": "Les tailles d'échantillon sont correctes (n=394 et n=371). Toutefois, le résultat ne passe pas le test de correction des comparaisons multiples (Holm). La colinéarité quasi-parfaite entre les deux diamètres d'une lésion cutanée reflète une contrainte anatomique universelle plutôt qu'une spécificité de genre.",
+    "interpretation_domainiale": "En dermatologie, les dimensions principales et secondaires des lésions cutanées (diameter_1 et diameter_2) suivent une proportionnalité géométrique quasi-constante, indépendamment du sexe du patient. L'écart statistique observé est un artefact de grande puissance plutôt qu'une différence clinique pertinente.",
+    "action_pipeline": "Ajouter un filtre sur la taille de l'effet (effect size) en plus de la p-valeur pour éviter de valider des variations minimes mais statistiquement significatives dues à de grands échantillons.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "La littérature dermatologique étudie abondamment les dimensions des lésions cutanées, sans lien avec la voix.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "non concluante"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 87,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "age",
+    "y": "diameter_1",
+    "groupe": "diagnostic",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre age et diameter_1 change-t-il selon le diagnostic dans la variable diagnostic ?",
+    "requete_biblio": "skin lesion diameter age diagnostic correlation"
+   },
+   "statut": "non concluante",
+   "resume": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation age~diameter_1 vaut +0.25 pour « diagnostic = SCC » contre -0.25 pour « diagnostic = MEL » (écart 0.50, p = 0.02). [Testé sur : moitié de confirmation (1168 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "diagnostic = BCC": {
+      "rho": 0.055,
+      "pearson": 0.047,
+      "n": 438
+     },
+     "diagnostic = ACK": {
+      "rho": 0.164,
+      "pearson": 0.062,
+      "n": 144
+     },
+     "diagnostic = NEV": {
+      "rho": -0.066,
+      "pearson": -0.187,
+      "n": 41
+     },
+     "diagnostic = SCC": {
+      "rho": 0.248,
+      "pearson": 0.242,
+      "n": 90
+     },
+     "diagnostic = MEL": {
+      "rho": -0.253,
+      "pearson": -0.145,
+      "n": 30
+     }
+    },
+    "p_difference": 0.0201,
+    "donnees_test": "moitié de confirmation (1168 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.02, seuil corrigé 0.017 (4 tests cette nuit)"
+   },
+   "sujet": "Imagerie médicale et attributs cachés",
+   "biblio": [
+    {
+     "titre": "Skin lesions in ulcerative colitis.",
+     "annee": 1969,
+     "citations": 73,
+     "url": "https://doi.org/10.1136/gut.10.4.255"
+    },
+    {
+     "titre": "Clinical, Dermoscopic, and Histopathological Correlation of Pigmented Skin Lesions at a Tertiary Care Dermatology Center",
+     "annee": 2026,
+     "citations": 0,
+     "url": "https://doi.org/10.7759/cureus.116571"
+    },
+    {
+     "titre": "Automated diagnosis of pigmented skin lesions",
+     "annee": 2002,
+     "citations": 197,
+     "url": "https://doi.org/10.1002/ijc.10620"
+    },
+    {
+     "titre": "Spectrophotometric assessment of pigmented skin lesions: methods and feature selection for evaluation of diagnostic performance",
+     "annee": 2000,
+     "citations": 123,
+     "url": "https://doi.org/10.1088/0031-9155/45/3/312"
+    },
+    {
+     "titre": "Improved Skin Lesion Diagnostics for General Practice by Computer-Aided Diagnostics",
+     "annee": 2015,
+     "citations": 14,
+     "url": "https://doi.org/10.1201/b19107-13"
+    }
+   ],
+   "expertise": {
+    "avis": "A_TESTER_AUTREMENT",
+    "qualite_formulation": "La formulation est correcte et bien orientée sur la modération, mais utilise le terme de 'lien' qui doit être interprété strictement de manière observationnelle.",
+    "reformulation": "",
+    "diagnostic_statistique": "L'écart entre Pearson (-0.145) et Spearman (-0.253) dans le groupe MEL (|diff| = 0.108) et NEV (|diff| = 0.121) suggère une légère non-linéarité ou la présence de valeurs aberrantes. De plus, le test de correction de Holm (p = 0.02 vs seuil à 0.017) ne valide pas formellement le seuil de significativité retenu.",
+    "modele_recommande": "régression linéaire avec interaction y ~ x * z ou modèle additif généralisé (GAM)",
+    "robustesse": "La taille de certains groupes est très faible, notamment pour MEL (n = 30) et NEV (n = 41), ce qui fragilise la puissance statistique et augmente le risque de faux positifs ou de sensibilité aux valeurs extrêmes.",
+    "interpretation_domaine": "En dermatologie, la taille des lésions (diameter_1) et l'âge des patients varient significativement selon la pathologie (mélanome vs carcinome). Toutefois, ces résultats observationnels peuvent être affectés par des biais de sélection liés aux cliniques d'origine ou au triage des patients par smartphone.",
+    "action_pipeline": "Ajouter une vérification de la taille minimale des sous-groupes (ex: n > 50) avant d'exécuter des tests d'interaction et intégrer systématiquement les seuils de correction multiple stricts.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "Les corrélations entre âge et caractéristiques de lésions sont documentées en oncologie cutanée.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "non concluante"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : A_TESTER_AUTREMENT"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 88,
+   "spec": {
+    "type": "prediction",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "cible": "gender",
+    "variables": [
+     "age",
+     "fitspatrick",
+     "diameter_1",
+     "diameter_2"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire le genre avec seulement age, fitspatrick, diameter_1, diameter_2 ?",
+    "requete_biblio": "predicting gender from skin lesion clinical features"
+   },
+   "statut": "confirmée",
+   "resume": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, prédire gender avec age, fitspatrick, diameter_1, diameter_2 donne balanced_accuracy = 0.61 (hasard ≈ 0.50, p = 0.048 sur 20 permutations, validation aléatoire). [Testé sur : moitié de confirmation (1168 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "balanced_accuracy": 0.607,
+    "hasard": 0.502,
+    "p_permutation": 0.0476,
+    "p_z": 6.95e-06,
+    "validation": "aléatoire",
+    "n": 765,
+    "donnees_test": "moitié de confirmation (1168 lignes jamais vues à l'exploration)",
+    "holm": "p = 7e-06, seuil corrigé 0.013 (4 tests cette nuit)",
+    "confusion": "contrôle non applicable à ce type de test",
+    "generalisation": "aucun dataset INDÉPENDANT avec les mêmes variables (gender, age, fitspatrick, diameter_1, diameter_2) parmi 12 essayés (1 simple(s) copie(s) du même dataset ignorée(s))"
+   },
+   "sujet": "Imagerie médicale et attributs cachés",
+   "confusion": [
+    null,
+    "contrôle non applicable à ce type de test"
+   ],
+   "generalisation": [
+    null,
+    "aucun dataset INDÉPENDANT avec les mêmes variables (gender, age, fitspatrick, diameter_1, diameter_2) parmi 12 essayés (1 simple(s) copie(s) du même dataset ignorée(s))"
+   ],
+   "biblio": [
+    {
+     "titre": "Predicting the clinical management of skin lesions using deep learning",
+     "annee": 2021,
+     "citations": 60,
+     "url": "https://doi.org/10.1038/s41598-021-87064-7"
+    },
+    {
+     "titre": "Non-Melanoma Skin Cancers: Biological and Clinical Features",
+     "annee": 2020,
+     "citations": 236,
+     "url": "https://doi.org/10.3390/ijms21155394"
+    },
+    {
+     "titre": "Clinical features-based machine learning models to separate sexually transmitted infections from other skin diagnoses",
+     "annee": 2024,
+     "citations": 14,
+     "url": "https://doi.org/10.1016/j.jinf.2024.106128"
+    },
+    {
+     "titre": "Skin Lesions Classification Using Convolutional Neural Networks in Clinical Images",
+     "annee": 2018,
+     "citations": 91,
+     "url": "https://doi.org/10.48550/arxiv.1812.02316"
+    },
+    {
+     "titre": "Smartphone applications for triaging adults with skin lesions that are suspicious for melanoma",
+     "annee": 2018,
+     "citations": 167,
+     "url": "https://doi.org/10.1002/14651858.cd013192"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "L'énoncé cherche à prédire le genre biologique à partir de caractéristiques dermatologiques (âge, phototype Fitzpatrick, dimensions de la lésion).",
+    "reformulation": "Existe-t-il une association statistique entre le genre et l'âge, le phototype Fitzpatrick ainsi que les dimensions de la lésion cutanée ?",
+    "diagnostic_statistique": "La performance de prédiction reste très faible (balanced accuracy de 0.61). Bien que le p-value soit formellement sous 0.05, la taille d'effet est négligeable pour une tâche de classification clinique.",
+    "modele_recommande": "régression logistique multivariée ou forêt aléatoire avec analyse des courbes ROC",
+    "robustesse": "Faible pouvoir prédictif malgré un échantillon correct. Risque d'artefact statistique ou de biais de confusion lié à l'épidémiologie des types de lésions selon le genre.",
+    "interpretation_domaine": "En dermatologie clinique, les dimensions d'une lésion, l'âge et le phototype ne contiennent pas d'information biologique suffisante pour déterminer le genre du patient de manière fiable.",
+    "action_pipeline": "Exclure les tests de prédiction de variables démographiques immuables (comme le genre) à partir de caractéristiques purement morphologiques et cliniques non spécifiques.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "partiellement_etudie",
+   "nouveaute_expl": "L'utilisation de métriques cliniques de base pour prédire des attributs démographiques est fréquente mais peu performante.",
+   "pertinence": {
+    "niveau": 2,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": true,
+      "note": "confirmée sur des données jamais vues, et après correction pour tests multiples (p = 7e-06, seuil corrigé 0.013 (4 tests cette nuit))"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "contrôle non applicable à ce type de test"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà partiellement étudié"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "aucun dataset INDÉPENDANT avec les mêmes variables (gender, age, fitspatrick, diameter_1, diameter_2) parmi 12 essayés (1 simple(s) copie(s) du même dataset ignorée(s))"
+     }
+    ]
+   }
+  },
+  {
+   "id": 89,
+   "spec": {
+    "type": "seuil",
+    "dataset_id": "hf:test-authoring/smartphone-skin-lesion-biopsy-triage",
+    "x": "age",
+    "y": "biopsed",
+    "seuil": 50.0,
+    "forme": "pente",
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre age et biopsed est-il plus fort au-dessus de l'âge de 50.0 ?",
+    "requete_biblio": "skin lesion biopsy rate age threshold"
+   },
+   "statut": "réfutée",
+   "resume": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation age~biopsed vaut +0.06 pour « age > 50 » contre +0.14 pour « age ≤ 50 » (p = 0.21). [Testé sur : moitié de confirmation (1168 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "age ≤ 50": {
+      "rho": 0.142,
+      "pearson": 0.133,
+      "n": 280
+     },
+     "age > 50": {
+      "rho": 0.056,
+      "pearson": 0.061,
+      "n": 888
+     }
+    },
+    "groupe_predit_plus_fort": "age > 50",
+    "p_difference": 0.207,
+    "donnees_test": "moitié de confirmation (1168 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.21, seuil corrigé 0.05 (4 tests cette nuit)"
+   },
+   "sujet": "Imagerie médicale et attributs cachés",
+   "biblio": [
+    {
+     "titre": "Assessment of Accuracy of an Artificial Intelligence Algorithm to Detect Melanoma in Images of Skin Lesions",
+     "annee": 2019,
+     "citations": 270,
+     "url": "https://doi.org/10.1001/jamanetworkopen.2019.13436"
+    },
+    {
+     "titre": "EFNS guidelines on the use of skin biopsy in the diagnosis of peripheral neuropathy",
+     "annee": 2005,
+     "citations": 627,
+     "url": "https://doi.org/10.1111/j.1468-1331.2005.01260.x"
+    },
+    {
+     "titre": "Skin biopsy as a diagnostic tool in peripheral neuropathy",
+     "annee": 2007,
+     "citations": 186,
+     "url": "https://doi.org/10.1038/ncpneuro0630"
+    },
+    {
+     "titre": "Smartphone applications for triaging adults with skin lesions that are suspicious for melanoma",
+     "annee": 2018,
+     "citations": 167,
+     "url": "https://doi.org/10.1002/14651858.cd013192"
+    },
+    {
+     "titre": "Monoclonal antibody targeting BDCA2 ameliorates skin lesions in systemic lupus erythematosus",
+     "annee": 2019,
+     "citations": 327,
+     "url": "https://doi.org/10.1172/jci124466"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "L'énoncé formule correctement une question de modération par seuil d'âge. Le terme « lien » est bien utilisé pour des données observationnelles.",
+    "reformulation": "Le lien entre l'âge et la biopsie est-il plus fort chez les patients de plus de 50 ans que chez les plus jeunes ?",
+    "diagnostic_statistique": "Le test montre une corrélation légèrement plus forte sous 50 ans (+0.14) qu'au-dessus (+0.06), mais la différence n'est pas statistiquement significative (p = 0.21). L'écart entre Spearman et Pearson est faible dans les deux groupes (< 0.01), indiquant des relations globalement linéaires sans valeurs aberrantes majeures.",
+    "modele_recommande": "régression logistique avec spline ou terme quadratique pour l'âge, et test d'interaction formel",
+    "robustesse": "La taille d'échantillon est correcte (n=888 vs n=280), mais le déséquilibre des groupes peut affecter la puissance statistique. Les données proviennent de smartphones pour le triage de lésions cutanées, introduisant un biais de sélection potentiel des utilisateurs.",
+    "interpretation_domaine": "En dermatologie, la prise de décision pour une biopsie dépend de critères cliniques (règle ABCDE) plutôt que de l'âge seul. Chez les patients jeunes, une lésion suspecte déclenche plus systématiquement une biopsie, expliquant un lien potentiellement plus direct, tandis qu'après 50 ans, la prévalence des lésions bénignes (kératoses séborrhéiques) augmente le taux de faux positifs.",
+    "action_pipeline": "Tester un modèle de régression logistique avec effet non linéaire de l'âge (spline cubique) pour identifier d'éventuels seuils alternatifs de biopsie.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "L'effet de l'âge sur les indications de biopsie cutanée est un sujet classique de triage dermatologique.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  }
+ ]
+}

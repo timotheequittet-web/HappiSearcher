@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-04",
+ "faits": {
+  "date": "2026-12-04",
+  "date_longue": "4 décembre 2026",
+  "sujets": [
+   "Ce que dit la voix"
+  ],
+  "questions": [
+   "Que révèle la voix au-delà des mots (genre, âge, émotion, maladie de Parkinson), et quelles caractéristiques acoustiques portent ces informations ?"
+  ],
+  "datasets_analyses": [],
+  "datasets_ecartes": 7,
+  "hypotheses_testees": [
+   {
+    "id": "H86",
+    "enonce": "Le lien entre diameter_1 et diameter_2 change-t-il selon le genre dans la variable gender ?",
+    "statut": "non concluante",
+    "niveau": 0,
+    "qualification": "non concluante",
+    "resultat": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation diameter_1~diameter_2 vaut +0.91 pour « gender = MALE » contre +0.88 pour « gender = FEMALE » (écart 0.03, p = 0.029).",
+    "bloque_a": null,
+    "litterature": "La littérature dermatologique étudie abondamment les dimensions des lésions cutanées, sans lien avec la voix."
+   },
+   {
+    "id": "H87",
+    "enonce": "Le lien entre age et diameter_1 change-t-il selon le diagnostic dans la variable diagnostic ?",
+    "statut": "non concluante",
+    "niveau": 0,
+    "qualification": "non concluante",
+    "resultat": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation age~diameter_1 vaut +0.25 pour « diagnostic = SCC » contre -0.25 pour « diagnostic = MEL » (écart 0.50, p = 0.02).",
+    "bloque_a": null,
+    "litterature": "Les corrélations entre âge et caractéristiques de lésions sont documentées en oncologie cutanée."
+   },
+   {
+    "id": "H88",
+    "enonce": "Peut-on prédire le genre avec seulement age, fitspatrick, diameter_1, diameter_2 ?",
+    "statut": "confirmée",
+    "niveau": 2,
+    "qualification": "piste fragile (niveau 2/6)",
+    "resultat": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, prédire gender avec age, fitspatrick, diameter_1, diameter_2 donne balanced_accuracy = 0.61 (hasard ≈ 0.50, p = 0.048 sur 20 permutations, validation aléatoire).",
+    "bloque_a": "Non trivial : avis d'expert : NON",
+    "litterature": "L'utilisation de métriques cliniques de base pour prédire des attributs démographiques est fréquente mais peu performante."
+   },
+   {
+    "id": "H89",
+    "enonce": "Le lien entre age et biopsed est-il plus fort au-dessus de l'âge de 50.0 ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans test-authoring/smartphone-skin-lesion-biopsy-triage, la corrélation age~biopsed vaut +0.06 pour « age > 50 » contre +0.14 pour « age ≤ 50 » (p = 0.21).",
+    "bloque_a": null,
+    "litterature": "L'effet de l'âge sur les indications de biopsie cutanée est un sujet classique de triage dermatologique."
+   }
+  ],
+  "bilan_tests": {
+   "non concluante": 2,
+   "confirmée": 1,
+   "réfutée": 1
+  },
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [],
+  "nombre_nouvelles_hypotheses": 0,
+  "nouvelles_hypotheses": [],
+  "runs": [
+   "2026-12-04_0330_voice"
+  ]
+ },
+ "en_chiffres": [
+  "0 dataset analysé, 7 écartés (illisibles, hors sujet ou indisponibles)",
+  "4 hypothèses testées : 2 non concluante, 1 confirmée, 1 réfutée",
+  "0 résultat solide (niveau ≥ 3/6)"
+ ],
+ "titre": "Enquête nocturne : ce que cachent les données",
+ "chapo": "La Raspberry Pi a mené son enquête nocturne en analysant les liens entre différentes variables cliniques.",
+ "paragraphes": [
+  "Cette nuit, la question était de savoir ce que révèle la voix au-delà des mots et quelles caractéristiques acoustiques portent ces informations. L'exploration a débuté avec 7 datasets écartés. 4 hypothèses ont été testées pour décortiquer ces pistes.",
+  "Parmi les tests réalisés, un résultat s'est dégagé sous la forme d'une piste fragile de niveau 2 sur 6, concernant la prédiction du genre à partir de l'âge, du phototype, et de dimensions de lésions cutanées, affichant une précision de 0.61. Un autre test a été réfuté concernant le lien entre l'âge et la biopsie, ce qui constitue une information utile pour la suite des recherches. Enfin, 2 tests sont restés non confluants."
+ ],
+ "redaction": "rédigé par gemini-3.5-flash-lite, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "l'analyse acoustique de la voix pour la détection de la maladie de Parkinson",
+    "requetes": [
+     "Parkinson disease acoustic voice analysis",
+     "voice biomarkers for parkinsons disease"
+    ]
+   },
+   {
+    "theme": "la prédiction du genre et de l'âge à partir des caractéristiques vocales",
+    "requetes": [
+     "vocal acoustic features gender age estimation",
+     "speech emotion and speaker characteristics analysis"
+    ]
+   }
+  ],
+  "titre": "Les secrets acoustiques de la voix",
+  "paragraphes": [
+   "La voix humaine possède des caractéristiques acoustiques, c'est-à-dire des propriétés sonores mesurables, comme la fréquence fondamentale et l'intensité vocale [1]. La recherche examine l'analyse de la voix pour identifier des troubles de la santé, notamment la maladie de Parkinson, une affection neurologique progressive [2]. La science sait déjà que cette maladie provoque des modifications vocales et que des analyses de la voix, combinées à des outils informatiques, permettent d'étudier ou de diagnostiquer cette pathologie [1, 3]. Cependant, la manière exacte dont les paramètres de la voix traduisent l'ensemble des informations personnelles ou médicales reste un champ d'étude ouvert. Il s'agit de comprendre comment les signaux sonores émis par le larynx portent des indices variés sur l'identité ou l'état de santé d'une personne."
+  ],
+  "references": [
+   {
+    "titre": "Impact of levodopa treatment in the voice pattern of Parkinson’s disease patients: a systematic review and meta-analysis",
+    "annee": 2018,
+    "auteurs": "Pinho et al.",
+    "revue": "CoDAS",
+    "citations": 46,
+    "url": "https://doi.org/10.1590/2317-1782/20182017200",
+    "theme": "l'analyse acoustique de la voix pour la détection de la maladie de Parkinson"
+   },
+   {
+    "titre": "Parkinson's disease: clinical features and diagnosis",
+    "annee": 2008,
+    "auteurs": "Jankovic",
+    "revue": "Journal of Neurology Neurosurgery & Psychiatry",
+    "citations": 7232,
+    "url": "https://doi.org/10.1136/jnnp.2007.131045",
+    "theme": "l'analyse acoustique de la voix pour la détection de la maladie de Parkinson"
+   },
+   {
+    "titre": "Voice analysis in Parkinson’s disease - a systematic literature review",
+    "annee": 2025,
+    "auteurs": "Xavier et al.",
+    "revue": "Artificial Intelligence in Medicine",
+    "citations": 34,
+    "url": "https://doi.org/10.1016/j.artmed.2025.103109",
+    "theme": "l'analyse acoustique de la voix pour la détection de la maladie de Parkinson"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 3 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}
