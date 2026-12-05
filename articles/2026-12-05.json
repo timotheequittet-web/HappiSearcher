@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-05",
+ "faits": {
+  "date": "2026-12-05",
+  "date_longue": "5 décembre 2026",
+  "sujets": [
+   "Détection d'anomalies et pannes"
+  ],
+  "questions": [
+   "Les anomalies et pannes sont-elles annoncées par des signaux précurseurs, et quels capteurs les trahissent en premier ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "lignes": 10000,
+    "colonnes": 14,
+    "resultats_bruts": 6,
+    "confirmes_sur_moitie_independante": 5
+   },
+   {
+    "nom": "skalpitin/Engine-Failure-Prediction",
+    "lignes": 15628,
+    "colonnes": 6,
+    "resultats_bruts": 1,
+    "confirmes_sur_moitie_independante": 0
+   },
+   {
+    "nom": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+    "lignes": 7500,
+    "colonnes": 10,
+    "resultats_bruts": 7,
+    "confirmes_sur_moitie_independante": 4
+   }
+  ],
+  "datasets_ecartes": 4,
+  "hypotheses_testees": [],
+  "bilan_tests": {},
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [],
+  "nombre_nouvelles_hypotheses": 4,
+  "nouvelles_hypotheses": [
+   "Peut-on prédire la variable Machine failure dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance uniquement avec les variables capteurs Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm] et Tool wear [min] ?",
+   "Le niveau moyen de Torque [Nm] fait-il un bond au-dessus du seuil de 180 min de Tool wear [min] dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance ?",
+   "Le lien entre le couple Torque [Nm] et la panne Machine failure change-t-il selon le type de produit Type dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance, et est-il plus fort pour la variante L ?",
+   "Le lien entre Engine rpm et Lub oil pressure dans le jeu skalpitin/Engine-Failure-Prediction est-il plus fort en dessous de 1500 Engine rpm ?"
+  ],
+  "runs": [
+   "2026-12-05_0330_fault"
+  ]
+ },
+ "en_chiffres": [
+  "3 datasets analysés, 4 écartés (illisibles, hors sujet ou indisponibles)",
+  "0 résultat solide (niveau ≥ 3/6)",
+  "4 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Détection de pannes : la Raspberry Pi cible de nouveaux signaux de capteurs",
+ "chapo": "Dans la nuit du 5 décembre 2026, la Raspberry s'est demandé si des capteurs pouvaient trahir les pannes mécaniques avant qu'elles ne surviennent. Sans résultat solide validé à ce stade, cette nuit d'exploration débouche sur 4 nouvelles hypothèses de travail.",
+ "paragraphes": [
+  "Pour savoir quels capteurs réagissent en premier, le robot a analysé plusieurs jeux de données publiques, tout en écartant 4 sources. L'investigation montre la fragilité de certains signaux : sur un jeu consacré aux défaillances de moteurs, le seul résultat brut observé n'a pas été confirmé sur une moitié indépendante de données. Aucun résultat solide n'a été retenu cette nuit, ce qui illustre l'exigence de la méthode pour trier les observations fiables.",
+  "L'enquête a toutefois permis de formuler 4 nouvelles pistes précises. La Raspberry cherche désormais à savoir si des grandeurs comme la température, la vitesse de rotation, le couple mécanique ou l'usure de l'outil permettent d'anticiper la panne d'une machine. Elle vérifiera aussi si le couple fait un bond au-delà de 180 min d'usure de l'outil, ou si le lien entre la vitesse du moteur et la pression d'huile change sous le seuil de 1500 tours par minute."
+ ],
+ "redaction": "rédigé par gemini-3.8-flash, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "Détection d'anomalies et pannes",
+    "requetes": [
+     "fault machine failure engine failure review",
+     "fault machine failure"
+    ]
+   }
+  ],
+  "titre": "Anticiper l'usure et les pannes des machines industrielles",
+  "paragraphes": [
+   "Dans les installations industrielles, surveiller l'état des équipements permet de détecter les pannes avant un arrêt complet [1, 2]. Les roulements, ces pièces mécaniques assurant la rotation des mécanismes, constituent l'une des causes principales de défaillance des machines tournantes [3]. Pour les transformateurs électriques, la surveillance classique repose sur des techniques comme l'analyse des gaz dissous ou le suivi des décharges partielles, c'est-à-dire de petites étincelles électriques internes [1].",
+   "L'intelligence artificielle permet désormais de faciliter la maintenance prédictive, une approche visant à planifier les réparations avant la panne [1]. Des modèles d'apprentissage automatique atteignent ainsi une précision supérieure à 95 % pour identifier les défauts des transformateurs [1]. Toutefois, fusionner les données de plusieurs sources et diagnostiquer des anomalies combinées sur des pièces variées comme les engrenages ou les rotors restent des défis majeurs [2]. Il reste à déterminer si des signaux avant-coureurs préviennent systématiquement ces dégradations et quels types de capteurs les enregistrent les premiers."
+  ],
+  "references": [
+   {
+    "titre": "AI AND MACHINE LEARNING IN TRANSFORMER FAULT DIAGNOSIS: A SYSTEMATIC REVIEW",
+    "annee": 2025,
+    "auteurs": "Khan",
+    "revue": "American Journal of Advanced Technology and Engineering Solutions",
+    "citations": 97,
+    "url": "https://doi.org/10.63125/sxb17553",
+    "theme": "Détection d'anomalies et pannes"
+   },
+   {
+    "titre": "Machine learning for fault analysis in rotating machinery: A comprehensive review",
+    "annee": 2023,
+    "auteurs": "Daş et al.",
+    "revue": "Heliyon",
+    "citations": 156,
+    "url": "https://doi.org/10.1016/j.heliyon.2023.e17584",
+    "theme": "Détection d'anomalies et pannes"
+   },
+   {
+    "titre": "A Systematic Review of Fuzzy Formalisms for Bearing Fault Diagnosis",
+    "annee": 2018,
+    "auteurs": "Li et al.",
+    "revue": "IEEE Transactions on Fuzzy Systems",
+    "citations": 149,
+    "url": "https://doi.org/10.1109/tfuzz.2018.2878200",
+    "theme": "Détection d'anomalies et pannes"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.8-flash à partir des seuls résumés des 3 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}

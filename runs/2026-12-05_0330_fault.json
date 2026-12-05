@@ -1,0 +1,901 @@
+{
+ "id": "2026-12-05_0330_fault",
+ "date": "2026-12-05T03:32",
+ "sujet": "Détection d'anomalies et pannes",
+ "question": "Les anomalies et pannes sont-elles annoncées par des signaux précurseurs, et quels capteurs les trahissent en premier ?",
+ "keywords": [
+  "fault",
+  "machine failure",
+  "engine failure",
+  "predictive maintenance",
+  "bearing",
+  "turbofan",
+  "steel plates",
+  "gas drift",
+  "anomaly",
+  "vibration",
+  "intrusion",
+  "aps failure"
+ ],
+ "analyse": {
+  "synthese": "Les analyses confirment des couplages physiques déterministes évidents dans les bancs de tests industriels (vitesse inversement liée au couple, et suivi direct de la température de process sur la température ambiante). Sur le jeu de données d'usure de machine-outil, les variables de pannes spécifiques présentent des dépendances logiques et mécaniques avec le statut global de défaillance. En revanche, sur le suivi des moteurs thermiques, les anomalies multivariées émergent prioritairement des déviations de pression de liquide de refroidissement et de température d'huile, confirmant le rôle clé des variables thermofluidiques comme précurseurs potentiels.",
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "La variable Failure Type est la déclinaison détaillée de Target, ce qui entraîne une dépendance logique mécanique.",
+    "hypothese": ""
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "pertinent",
+    "explication": "Les anomalies statistiques isolent quasi exclusivement les ruptures de puissance (PWF), suggérant que ce mode de panne induit des signatures extrêmes et nettes.",
+    "hypothese": "Les pannes de puissance présentent-elles une dispersion de couple nettement supérieure aux pannes d'usure d'outil ?"
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "trivial",
+    "explication": "Prédire Target à partir de Failure Type constitue une fuite directe d'information car 'Target' en est l'encodage binaire.",
+    "hypothese": ""
+   },
+   "F4": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "La relation inverse entre vitesse de rotation et couple découle directement de la formule physique de la puissance mécanique constante.",
+    "hypothese": ""
+   },
+   "F5": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Identique à F4, ce lien reflète la loi physique fondamentale liant couple, vitesse et puissance sur banc d'usinage.",
+    "hypothese": ""
+   },
+   "F6": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "La température du procédé est mécaniquement dépendante de la température ambiante du milieu avec un décalage thermique continu.",
+    "hypothese": ""
+   },
+   "F7": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Même relation thermodynamique attendue entre température ambiante et température de l'opération d'usinage.",
+    "hypothese": ""
+   },
+   "F8": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "La panne de dissipation thermique (HDF) est l'un des sous-types composant directement l'indicateur global Machine failure.",
+    "hypothese": ""
+   },
+   "F9": {
+    "id": "F9",
+    "verdict": "trivial",
+    "explication": "La défaillance par contrainte excessive (OSF) fait partie des composantes directes de l'indicateur binaire de panne.",
+    "hypothese": ""
+   },
+   "F10": {
+    "id": "F10",
+    "verdict": "trivial",
+    "explication": "La panne d'alimentation (PWF) constitue également un sous-ensemble prédéfini de la variable globale de défaillance.",
+    "hypothese": ""
+   },
+   "F11": {
+    "id": "F11",
+    "verdict": "trivial",
+    "explication": "Score prédictif artificiellement parfait dû à l'utilisation de variables dérivées du label de panne.",
+    "hypothese": ""
+   },
+   "F12": {
+    "id": "F12",
+    "verdict": "trivial",
+    "explication": "Les anomalies détectées correspondent sans surprise aux lignes déjà étiquetées comme défaillantes (PWF, OSF).",
+    "hypothese": ""
+   },
+   "F13": {
+    "id": "F13",
+    "verdict": "pertinent",
+    "explication": "Sur le moteur, les anomalies se manifestent principalement par la pression du liquide de refroidissement et la température d'huile avant le régime moteur.",
+    "hypothese": "Les anomalies thermiques d'huile précèdent-elles les chutes de pression de refroidissement en régime stable ?"
+   },
+   "F14": {
+    "id": "F14",
+    "verdict": "trivial",
+    "explication": "L'anomalie est sur-représentée par la variable cible Target déjà étiquetée dans le jeu modifié.",
+    "hypothese": ""
+   }
+  },
+  "pistes": [
+   "Tester l'existence de seuils non-linéaires sur l'usure d'outil au-delà desquels le couple et la vitesse subissent des perturbations brusques.",
+   "Évaluer la capacité des seuls signaux physiques continus (températures, pressions, couple) à anticiper les défaillances sans utiliser les sous-classes de panne.",
+   "Analyser les couplages thermomécaniques dans les moteurs thermiques entre pression d'huile et température de refroidissement."
+  ],
+  "nouveautes": {},
+  "hypotheses": [
+   {
+    "type": "prediction",
+    "dataset_id": "hf:TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "cible": "Machine failure",
+    "variables": [
+     "Air temperature [K]",
+     "Process temperature [K]",
+     "Rotational speed [rpm]",
+     "Torque [Nm]",
+     "Tool wear [min]"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire la variable Machine failure dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance uniquement avec les variables capteurs Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm] et Tool wear [min] ?",
+    "requete_biblio": "predictive maintenance machine failure continuous sensor features classification"
+   },
+   {
+    "type": "seuil",
+    "dataset_id": "hf:TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "x": "Tool wear [min]",
+    "y": "Torque [Nm]",
+    "seuil": 180,
+    "forme": "saut",
+    "plus_fort": "au_dessus",
+    "enonce": "Le niveau moyen de Torque [Nm] fait-il un bond au-dessus du seuil de 180 min de Tool wear [min] dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance ?",
+    "requete_biblio": "tool wear threshold torque jump milling degradation"
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "x": "Torque [Nm]",
+    "y": "Machine failure",
+    "groupe": "Type",
+    "seuil": null,
+    "plus_fort": "L",
+    "enonce": "Le lien entre le couple Torque [Nm] et la panne Machine failure change-t-il selon le type de produit Type dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance, et est-il plus fort pour la variante L ?",
+    "requete_biblio": "product variant machine failure torque sensitivity comparison"
+   },
+   {
+    "type": "seuil",
+    "dataset_id": "hf:skalpitin/Engine-Failure-Prediction",
+    "x": "Engine rpm",
+    "y": "Lub oil pressure",
+    "seuil": 1500,
+    "forme": "pente",
+    "plus_fort": "en_dessous",
+    "enonce": "Le lien entre Engine rpm et Lub oil pressure dans le jeu skalpitin/Engine-Failure-Prediction est-il plus fort en dessous de 1500 Engine rpm ?",
+    "requete_biblio": "engine rpm lubricating oil pressure regime curve threshold"
+   }
+  ],
+  "modele": "gemini-3.8-flash"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "variable_cle_pour_cible",
+   "vars": "Failure Type -> Target",
+   "stat": 0.143,
+   "score": 0.9410803652973008,
+   "detail": {
+    "mutual_info": 0.143,
+    "part_de_l_info": 0.54,
+    "confirmation": "non applicable — revalidation impossible ('b')"
+   },
+   "confirme": null,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "La variable Failure Type est la déclinaison détaillée de Target, ce qui entraîne une dépendance logique mécanique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "anomalies_concentrees",
+   "vars": "anomalies -> Failure Type = Power Failure",
+   "stat": 46.9,
+   "score": 0.9,
+   "detail": {
+    "taux_dans_ce_groupe": "93.8%",
+    "taux_global": "2.0%",
+    "p": 0.0,
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "pertinent",
+    "explication": "Les anomalies statistiques isolent quasi exclusivement les ruptures de puissance (PWF), suggérant que ce mode de panne induit des signatures extrêmes et nettes.",
+    "hypothese": "Les pannes de puissance présentent-elles une dispersion de couple nettement supérieure aux pannes d'usure d'outil ?"
+   }
+  },
+  {
+   "kind": "cible_expliquee_par_une_variable",
+   "vars": "Failure Type -> Target",
+   "stat": 0.98,
+   "score": 0.9,
+   "detail": {
+    "score_1_variable": 0.98,
+    "score_toutes": 0.969,
+    "note": "relation forte ou fuite de données",
+    "confirmation": "confirmé — balanced_accuracy = 0.99 sur des données jamais vues (hasard 0.50, découverte 0.98)"
+   },
+   "confirme": 1.0,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "trivial",
+    "explication": "Prédire Target à partir de Failure Type constitue une fuite directe d'information car 'Target' en est l'encodage binaire.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Rotational speed [rpm] ~ Torque [Nm]",
+   "stat": -0.92,
+   "score": 0.7358536664674142,
+   "detail": {
+    "spearman": -0.92,
+    "pearson": -0.881,
+    "n": 3748,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.91 sur 3752 lignes (découverte : -0.92)"
+   },
+   "confirme": 1.0,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F4",
+   "avis": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "La relation inverse entre vitesse de rotation et couple découle directement de la formule physique de la puissance mécanique constante.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Rotational speed [rpm] ~ Torque [Nm]",
+   "stat": -0.916,
+   "score": 0.7324972507648648,
+   "detail": {
+    "spearman": -0.916,
+    "pearson": -0.877,
+    "n": 4999,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = -0.92 sur 5001 lignes (découverte : -0.92)"
+   },
+   "confirme": 1.0,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F5",
+   "avis": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Identique à F4, ce lien reflète la loi physique fondamentale liant couple, vitesse et puissance sur banc d'usinage.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Air temperature [K] ~ Process temperature [K]",
+   "stat": 0.865,
+   "score": 0.6919627883342793,
+   "detail": {
+    "spearman": 0.865,
+    "pearson": 0.875,
+    "n": 3748,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.86 sur 3752 lignes (découverte : +0.86)"
+   },
+   "confirme": 1.0,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F6",
+   "avis": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "La température du procédé est mécaniquement dépendante de la température ambiante du milieu avec un décalage thermique continu.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Air temperature [K] ~ Process temperature [K]",
+   "stat": 0.863,
+   "score": 0.6906575180759286,
+   "detail": {
+    "spearman": 0.863,
+    "pearson": 0.874,
+    "n": 4999,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.87 sur 5001 lignes (découverte : +0.86)"
+   },
+   "confirme": 1.0,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F7",
+   "avis": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Même relation thermodynamique attendue entre température ambiante et température de l'opération d'usinage.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Machine failure ~ HDF",
+   "stat": 0.586,
+   "score": 0.46852381899909634,
+   "detail": {
+    "spearman": 0.586,
+    "pearson": 0.586,
+    "n": 4999,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.57 sur 5001 lignes (découverte : +0.59)"
+   },
+   "confirme": 1.0,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F8",
+   "avis": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "La panne de dissipation thermique (HDF) est l'un des sous-types composant directement l'indicateur global Machine failure.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Machine failure ~ OSF",
+   "stat": 0.56,
+   "score": 0.4483505183712373,
+   "detail": {
+    "spearman": 0.56,
+    "pearson": 0.56,
+    "n": 4999,
+    "q": 0.0,
+    "confirmation": "confirmé — ρ = +0.50 sur 5001 lignes (découverte : +0.56)"
+   },
+   "confirme": 1.0,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F9",
+   "avis": {
+    "id": "F9",
+    "verdict": "trivial",
+    "explication": "La défaillance par contrainte excessive (OSF) fait partie des composantes directes de l'indicateur binaire de panne.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "correlation",
+   "vars": "Machine failure ~ PWF",
+   "stat": 0.483,
+   "score": 0.38655761194542015,
+   "detail": {
+    "spearman": 0.483,
+    "pearson": 0.483,
+    "n": 4999,
+    "q": 7.8e-290,
+    "confirmation": "confirmé — ρ = +0.56 sur 5001 lignes (découverte : +0.48)"
+   },
+   "confirme": 1.0,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F10",
+   "avis": {
+    "id": "F10",
+    "verdict": "trivial",
+    "explication": "La panne d'alimentation (PWF) constitue également un sous-ensemble prédéfini de la variable globale de défaillance.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "predictibilite_cible",
+   "vars": "* -> Target",
+   "stat": 0.969,
+   "score": 0.37551699568297076,
+   "detail": {
+    "balanced_accuracy": 0.969,
+    "baseline": 0.5,
+    "avec_seulement_Failure Type": 0.98,
+    "confirmation": "confirmé — balanced_accuracy = 0.98 sur des données jamais vues (hasard 0.50, découverte 0.969)"
+   },
+   "confirme": 1.0,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F11",
+   "avis": {
+    "id": "F11",
+    "verdict": "trivial",
+    "explication": "Score prédictif artificiellement parfait dû à l'utilisation de variables dérivées du label de panne.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "profil_anomalies",
+   "vars": "anomalies ~ Machine failure, PWF, OSF",
+   "stat": 5.42,
+   "score": 0.3,
+   "detail": {
+    "n_anomalies": 100,
+    "sur": 4999,
+    "variables_qui_les_distinguent": "Machine failure (5.4 σ), PWF (4.1 σ), OSF (3.2 σ)",
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+   "id": "F12",
+   "avis": {
+    "id": "F12",
+    "verdict": "trivial",
+    "explication": "Les anomalies détectées correspondent sans surprise aux lignes déjà étiquetées comme défaillantes (PWF, OSF).",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "profil_anomalies",
+   "vars": "anomalies ~ Coolant pressure, lub oil temp, Engine rpm",
+   "stat": 1.31,
+   "score": 0.3,
+   "detail": {
+    "n_anomalies": 156,
+    "sur": 7781,
+    "variables_qui_les_distinguent": "Coolant pressure (1.3 σ), lub oil temp (1.2 σ), Engine rpm (1.0 σ)",
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "skalpitin/Engine-Failure-Prediction",
+   "id": "F13",
+   "avis": {
+    "id": "F13",
+    "verdict": "pertinent",
+    "explication": "Sur le moteur, les anomalies se manifestent principalement par la pression du liquide de refroidissement et la température d'huile avant le régime moteur.",
+    "hypothese": "Les anomalies thermiques d'huile précèdent-elles les chutes de pression de refroidissement en régime stable ?"
+   }
+  },
+  {
+   "kind": "profil_anomalies",
+   "vars": "anomalies ~ Target, Torque [Nm], Tool wear [min]",
+   "stat": 4.66,
+   "score": 0.3,
+   "detail": {
+    "n_anomalies": 75,
+    "sur": 3748,
+    "variables_qui_les_distinguent": "Target (4.7 σ), Torque [Nm] (0.9 σ), Tool wear [min] (0.5 σ)",
+    "confirmation": "non applicable — résultat descriptif"
+   },
+   "confirme": null,
+   "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+   "id": "F14",
+   "avis": {
+    "id": "F14",
+    "verdict": "trivial",
+    "explication": "L'anomalie est sur-représentée par la variable cible Target déjà étiquetée dans le jeu modifié.",
+    "hypothese": ""
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "target": null,
+    "description": "",
+    "fichier": "ai4i2020.csv",
+    "url": "https://huggingface.co/datasets/TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 4999,
+     "confirmation": 5001
+    },
+    "did": "hf:TinchoARS/AI4I-2020-Predictive-Maintenance",
+    "colonnes": {
+     "num": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Machine failure",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+     ],
+     "groupes": [
+      "Type"
+     ]
+    }
+   },
+   "lignes": 10000,
+   "colonnes": 14,
+   "fig": "2026-12-05_TinchoARS_AI4I_2020_Predictive_Maintenan.png",
+   "n_findings": 6,
+   "findings": [
+    {
+     "kind": "correlation",
+     "vars": "Rotational speed [rpm] ~ Torque [Nm]",
+     "stat": -0.916,
+     "score": 0.7324972507648648,
+     "detail": {
+      "spearman": -0.916,
+      "pearson": -0.877,
+      "n": 4999,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.92 sur 5001 lignes (découverte : -0.92)"
+     },
+     "confirme": 1.0,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F5",
+     "avis": {
+      "id": "F5",
+      "verdict": "trivial",
+      "explication": "Identique à F4, ce lien reflète la loi physique fondamentale liant couple, vitesse et puissance sur banc d'usinage.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Air temperature [K] ~ Process temperature [K]",
+     "stat": 0.863,
+     "score": 0.6906575180759286,
+     "detail": {
+      "spearman": 0.863,
+      "pearson": 0.874,
+      "n": 4999,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.87 sur 5001 lignes (découverte : +0.86)"
+     },
+     "confirme": 1.0,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F7",
+     "avis": {
+      "id": "F7",
+      "verdict": "trivial",
+      "explication": "Même relation thermodynamique attendue entre température ambiante et température de l'opération d'usinage.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Machine failure ~ HDF",
+     "stat": 0.586,
+     "score": 0.46852381899909634,
+     "detail": {
+      "spearman": 0.586,
+      "pearson": 0.586,
+      "n": 4999,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.57 sur 5001 lignes (découverte : +0.59)"
+     },
+     "confirme": 1.0,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F8",
+     "avis": {
+      "id": "F8",
+      "verdict": "trivial",
+      "explication": "La panne de dissipation thermique (HDF) est l'un des sous-types composant directement l'indicateur global Machine failure.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Machine failure ~ OSF",
+     "stat": 0.56,
+     "score": 0.4483505183712373,
+     "detail": {
+      "spearman": 0.56,
+      "pearson": 0.56,
+      "n": 4999,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.50 sur 5001 lignes (découverte : +0.56)"
+     },
+     "confirme": 1.0,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F9",
+     "avis": {
+      "id": "F9",
+      "verdict": "trivial",
+      "explication": "La défaillance par contrainte excessive (OSF) fait partie des composantes directes de l'indicateur binaire de panne.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Machine failure ~ PWF",
+     "stat": 0.483,
+     "score": 0.38655761194542015,
+     "detail": {
+      "spearman": 0.483,
+      "pearson": 0.483,
+      "n": 4999,
+      "q": 7.8e-290,
+      "confirmation": "confirmé — ρ = +0.56 sur 5001 lignes (découverte : +0.48)"
+     },
+     "confirme": 1.0,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F10",
+     "avis": {
+      "id": "F10",
+      "verdict": "trivial",
+      "explication": "La panne d'alimentation (PWF) constitue également un sous-ensemble prédéfini de la variable globale de défaillance.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ Machine failure, PWF, OSF",
+     "stat": 5.42,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 100,
+      "sur": 4999,
+      "variables_qui_les_distinguent": "Machine failure (5.4 σ), PWF (4.1 σ), OSF (3.2 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "TinchoARS/AI4I-2020-Predictive-Maintenance",
+     "id": "F12",
+     "avis": {
+      "id": "F12",
+      "verdict": "trivial",
+      "explication": "Les anomalies détectées correspondent sans surprise aux lignes déjà étiquetées comme défaillantes (PWF, OSF).",
+      "hypothese": ""
+     }
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "skalpitin/Engine-Failure-Prediction",
+    "target": null,
+    "description": "",
+    "fichier": "Xtrain.csv",
+    "url": "https://huggingface.co/datasets/skalpitin/Engine-Failure-Prediction",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 7781,
+     "confirmation": 7847
+    },
+    "did": "hf:skalpitin/Engine-Failure-Prediction",
+    "colonnes": {
+     "num": [
+      "Engine rpm",
+      "Lub oil pressure",
+      "Fuel pressure",
+      "Coolant pressure",
+      "lub oil temp",
+      "Coolant temp"
+     ],
+     "groupes": []
+    }
+   },
+   "lignes": 15628,
+   "colonnes": 6,
+   "fig": null,
+   "n_findings": 1,
+   "findings": [
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ Coolant pressure, lub oil temp, Engine rpm",
+     "stat": 1.31,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 156,
+      "sur": 7781,
+      "variables_qui_les_distinguent": "Coolant pressure (1.3 σ), lub oil temp (1.2 σ), Engine rpm (1.0 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "skalpitin/Engine-Failure-Prediction",
+     "id": "F13",
+     "avis": {
+      "id": "F13",
+      "verdict": "pertinent",
+      "explication": "Sur le moteur, les anomalies se manifestent principalement par la pression du liquide de refroidissement et la température d'huile avant le régime moteur.",
+      "hypothese": "Les anomalies thermiques d'huile précèdent-elles les chutes de pression de refroidissement en régime stable ?"
+     }
+    }
+   ]
+  },
+  {
+   "meta": {
+    "name": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+    "target": "Target",
+    "description": "",
+    "fichier": "data/train-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 3748,
+     "confirmation": 3752
+    },
+    "did": "hf:EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+    "colonnes": {
+     "num": [
+      "UDI",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Target"
+     ],
+     "groupes": [
+      "Type",
+      "Failure Type"
+     ]
+    }
+   },
+   "lignes": 7500,
+   "colonnes": 10,
+   "fig": "2026-12-05_EddyGiusepe_Modified_dataset_for_predict.png",
+   "n_findings": 7,
+   "findings": [
+    {
+     "kind": "variable_cle_pour_cible",
+     "vars": "Failure Type -> Target",
+     "stat": 0.143,
+     "score": 0.9410803652973008,
+     "detail": {
+      "mutual_info": 0.143,
+      "part_de_l_info": 0.54,
+      "confirmation": "non applicable — revalidation impossible ('b')"
+     },
+     "confirme": null,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "trivial",
+      "explication": "La variable Failure Type est la déclinaison détaillée de Target, ce qui entraîne une dépendance logique mécanique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "anomalies_concentrees",
+     "vars": "anomalies -> Failure Type = Power Failure",
+     "stat": 46.9,
+     "score": 0.9,
+     "detail": {
+      "taux_dans_ce_groupe": "93.8%",
+      "taux_global": "2.0%",
+      "p": 0.0,
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "pertinent",
+      "explication": "Les anomalies statistiques isolent quasi exclusivement les ruptures de puissance (PWF), suggérant que ce mode de panne induit des signatures extrêmes et nettes.",
+      "hypothese": "Les pannes de puissance présentent-elles une dispersion de couple nettement supérieure aux pannes d'usure d'outil ?"
+     }
+    },
+    {
+     "kind": "cible_expliquee_par_une_variable",
+     "vars": "Failure Type -> Target",
+     "stat": 0.98,
+     "score": 0.9,
+     "detail": {
+      "score_1_variable": 0.98,
+      "score_toutes": 0.969,
+      "note": "relation forte ou fuite de données",
+      "confirmation": "confirmé — balanced_accuracy = 0.99 sur des données jamais vues (hasard 0.50, découverte 0.98)"
+     },
+     "confirme": 1.0,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "trivial",
+      "explication": "Prédire Target à partir de Failure Type constitue une fuite directe d'information car 'Target' en est l'encodage binaire.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Rotational speed [rpm] ~ Torque [Nm]",
+     "stat": -0.92,
+     "score": 0.7358536664674142,
+     "detail": {
+      "spearman": -0.92,
+      "pearson": -0.881,
+      "n": 3748,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = -0.91 sur 3752 lignes (découverte : -0.92)"
+     },
+     "confirme": 1.0,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F4",
+     "avis": {
+      "id": "F4",
+      "verdict": "trivial",
+      "explication": "La relation inverse entre vitesse de rotation et couple découle directement de la formule physique de la puissance mécanique constante.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "correlation",
+     "vars": "Air temperature [K] ~ Process temperature [K]",
+     "stat": 0.865,
+     "score": 0.6919627883342793,
+     "detail": {
+      "spearman": 0.865,
+      "pearson": 0.875,
+      "n": 3748,
+      "q": 0.0,
+      "confirmation": "confirmé — ρ = +0.86 sur 3752 lignes (découverte : +0.86)"
+     },
+     "confirme": 1.0,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F6",
+     "avis": {
+      "id": "F6",
+      "verdict": "trivial",
+      "explication": "La température du procédé est mécaniquement dépendante de la température ambiante du milieu avec un décalage thermique continu.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "predictibilite_cible",
+     "vars": "* -> Target",
+     "stat": 0.969,
+     "score": 0.37551699568297076,
+     "detail": {
+      "balanced_accuracy": 0.969,
+      "baseline": 0.5,
+      "avec_seulement_Failure Type": 0.98,
+      "confirmation": "confirmé — balanced_accuracy = 0.98 sur des données jamais vues (hasard 0.50, découverte 0.969)"
+     },
+     "confirme": 1.0,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F11",
+     "avis": {
+      "id": "F11",
+      "verdict": "trivial",
+      "explication": "Score prédictif artificiellement parfait dû à l'utilisation de variables dérivées du label de panne.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "profil_anomalies",
+     "vars": "anomalies ~ Target, Torque [Nm], Tool wear [min]",
+     "stat": 4.66,
+     "score": 0.3,
+     "detail": {
+      "n_anomalies": 75,
+      "sur": 3748,
+      "variables_qui_les_distinguent": "Target (4.7 σ), Torque [Nm] (0.9 σ), Tool wear [min] (0.5 σ)",
+      "confirmation": "non applicable — résultat descriptif"
+     },
+     "confirme": null,
+     "dataset": "EddyGiusepe/Modified_dataset_for_predictive_maintenance",
+     "id": "F14",
+     "avis": {
+      "id": "F14",
+      "verdict": "trivial",
+      "explication": "L'anomalie est sur-représentée par la variable cible Target déjà étiquetée dans le jeu modifié.",
+      "hypothese": ""
+     }
+    }
+   ]
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_tabular",
+   "ref": "BinhPhuoc/Fault_Bearing_Datasets",
+   "erreur": "trop petit ((200000, 2))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "mayankchugh-learning/machine-failure-logs",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "opt456758/machine-failure-logs",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "pgurazada1/machine-failure-logs",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": []
+}
