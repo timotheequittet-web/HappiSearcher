@@ -1,0 +1,155 @@
+{
+ "date": "2026-12-06",
+ "faits": {
+  "date": "2026-12-06",
+  "date_longue": "6 décembre 2026",
+  "sujets": [
+   "Astronomie et physique"
+  ],
+  "questions": [
+   "Quelles régularités physiques émergent des mesures (étoiles, pulsars, particules), et quels objets anormaux méritent un second regard ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "mstz/higgs",
+    "lignes": 98050,
+    "colonnes": 29,
+    "resultats_bruts": 1,
+    "confirmes_sur_moitie_independante": 0
+   },
+   {
+    "nom": "bingbangboom/exoplanet-transit-detection",
+    "lignes": 23567,
+    "colonnes": 33,
+    "resultats_bruts": 42,
+    "confirmes_sur_moitie_independante": 15
+   },
+   {
+    "nom": "mibrahimzia/Exoplanets_Data",
+    "lignes": 9201,
+    "colonnes": 6,
+    "resultats_bruts": 8,
+    "confirmes_sur_moitie_independante": 4
+   }
+  ],
+  "datasets_ecartes": 5,
+  "hypotheses_testees": [
+   {
+    "id": "H90",
+    "enonce": "Peut-on prédire la variable Machine failure dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance uniquement avec les variables capteurs Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm] et Tool wear [min] ?",
+    "statut": "confirmée",
+    "niveau": 4,
+    "qualification": "résultat solide à ce stade (niveau 4/6)",
+    "resultat": "Dans TinchoARS/AI4I-2020-Predictive-Maintenance, prédire Machine failure avec Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], Tool wear [min] donne balanced_accuracy = 0.77 (hasard ≈ 0.50, p = 0.048 sur 20 permutations, validation aléatoire).",
+    "bloque_a": "Nouveau : déjà connu",
+    "litterature": "La prédiction des pannes machine à partir de variables thermiques, vibratoires et mécaniques est le standard documenté de ce benchmark industriel."
+   },
+   {
+    "id": "H91",
+    "enonce": "Le niveau moyen de Torque [Nm] fait-il un bond au-dessus du seuil de 180 min de Tool wear [min] dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans TinchoARS/AI4I-2020-Predictive-Maintenance, Torque [Nm] vaut en moyenne 39.9 juste en dessous de Tool wear [min] = 180 et 40.3 juste au-dessus (écart +0.04 écart-type, p = 0.69, fenêtre ±36.9).",
+    "bloque_a": null,
+    "litterature": "L'usure d'un outil évolue de manière continue ou par régimes d'usure sans saut instantané déterministe du couple à 180 minutes."
+   },
+   {
+    "id": "H92",
+    "enonce": "Le lien entre le couple Torque [Nm] et la panne Machine failure change-t-il selon le type de produit Type dans le jeu TinchoARS/AI4I-2020-Predictive-Maintenance, et est-il plus fort pour la variante L ?",
+    "statut": "confirmée",
+    "niveau": 2,
+    "qualification": "piste fragile (niveau 2/6)",
+    "resultat": "Dans TinchoARS/AI4I-2020-Predictive-Maintenance, la corrélation Torque [Nm]~Machine failure vaut +0.20 pour « Type = L » contre +0.10 pour « Type = M » (p = 0.0013).",
+    "bloque_a": "Non trivial : avis d'expert : A_TESTER_AUTREMENT",
+    "litterature": "L'interaction entre charge mécanique, type de produit et défaillance est connue en fiabilité mais la force relative selon la variante L reste une observation empirique spécifique."
+   },
+   {
+    "id": "H93",
+    "enonce": "Le lien entre Engine rpm et Lub oil pressure dans le jeu skalpitin/Engine-Failure-Prediction est-il plus fort en dessous de 1500 Engine rpm ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans skalpitin/Engine-Failure-Prediction, la corrélation Engine rpm~Lub oil pressure vaut +0.03 pour « Engine rpm ≤ 1500 » contre +0.08 pour « Engine rpm > 1500 » (p = 0.55).",
+    "bloque_a": null,
+    "litterature": "La courbe de pression d'huile en fonction du régime moteur suit les lois de lubrification hydrodynamique sans seuil arbitraire à 1500 tr/min."
+   }
+  ],
+  "bilan_tests": {
+   "confirmée": 2,
+   "réfutée": 2
+  },
+  "resultats_solides": [
+   "H90"
+  ],
+  "decouvertes_confirmees_jugees_pertinentes": [
+   {
+    "dataset": "mibrahimzia/Exoplanets_Data",
+    "variables": "* -> label",
+    "type": "predictibilite_cible",
+    "explication": "La nature des exoplanètes (label) est prédictible avec un gain substantiel par rapport au hasard à partir des paramètres d'orbite et d'étoile.",
+    "detail": "confirmé — balanced_accuracy = 0.65 sur des données jamais vues (hasard 0.33, découverte 0.615)"
+   }
+  ],
+  "nombre_nouvelles_hypotheses": 4,
+  "nouvelles_hypotheses": [
+   "Peut-on prédire la présence d'un signal bosonique is_boson dans mstz/higgs uniquement à partir des variables cinématiques missing_energy_magnitude, lepton_pT, jet1pt et jet2pt ?",
+   "Peut-on prédire la catégorie de disposition dans bingbangboom/exoplanet-transit-detection uniquement à partir de confidence_score, depth_ppm, duration_hrs, period_days et planet_radius_earth ?",
+   "Le lien entre period_days et depth_ppm change-t-il selon n_planets_in_system dans bingbangboom/exoplanet-transit-detection, et est-il plus fort en dessous de 1.0 ?",
+   "Le niveau moyen de confidence_score fait-il un bond au passage du seuil de 1.8 planet_radius_earth dans le jeu bingbangboom/exoplanet-transit-detection ?"
+  ],
+  "runs": [
+   "2026-12-06_0330_pulsar"
+  ]
+ },
+ "en_chiffres": [
+  "3 datasets analysés, 5 écartés (illisibles, hors sujet ou indisponibles)",
+  "4 hypothèses testées : 2 confirmée, 2 réfutée",
+  "1 résultat solide (niveau ≥ 3/6)",
+  "4 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Capteurs industriels et exoplanètes : l'enquête nocturne de la Raspberry",
+ "chapo": "La nuit du 6 décembre 2026, la Raspberry a testé 4 hypothèses et exploré des données physiques. Bilan : 2 tests confirmés, 2 réfutés et une piste astronomique relevée.",
+ "paragraphes": [
+  "Dans les données de maintenance, la machine a validé un résultat solide à ce stade : prédire la panne à partir de 5 variables de capteurs atteint une exactitude équilibrée de 0.77, contre 0.50 pour le hasard (p = 0.048). Bien que déjà connu dans la littérature industrielle, ce constat confirme la pertinence des mesures thermiques et mécaniques. À l'inverse, l'hypothèse d'un saut brutal du couple au seuil de 180 minutes d'usure d'outil est réfutée, la moyenne passant seulement de 39.9 à 40.3 (p = 0.69).",
+  "Une autre vérification a réfuté tout changement de force du lien entre régime moteur et pression d'huile autour de 1500 tours par minute (p = 0.55). Enfin, en explorant les données astronomiques, la Raspberry a isolé une piste intéressante : la nature des exoplanètes s'avère prédictible avec une exactitude de 0.65 face à un hasard de 0.33, uniquement à partir des paramètres d'orbite et d'étoile."
+ ],
+ "redaction": "rédigé par gemini-3.8-flash, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "Astronomie et physique",
+    "requetes": [
+     "pulsar galaxy star review",
+     "pulsar galaxy"
+    ]
+   }
+  ],
+  "titre": "Pulsars et nébuleuses : entre régularités et signaux atypiques",
+  "paragraphes": [
+   "Un pulsar est une étoile en rotation très rapide qui émet des faisceaux d'ondes radio réguliers [1]. Les grands relevés astronomiques ont permis d'identifier une population de plus de 1800 pulsars [1]. Parmi eux, les scientifiques observent des pulsars dits millisecondes ainsi que des systèmes binaires, c'est-à-dire des couples formés d'un pulsar en orbite avec une autre étoile [1]. Ces objets se répartissent notamment dans le disque de notre Galaxie et au sein d'amas globulaires, certains présentant des masses mesurées supérieures à 1,5 M⊙ [1].",
+   "Néanmoins, certaines observations mettent en évidence des comportements singuliers qui s'écartent des prévisions théoriques [2]. Le pulsar du Crabe émet ainsi des pulsations en rayons gamma atteignant des énergies de 400 GeV, un niveau supérieur à ce qui était anticipé [2]. Sa nébuleuse montre également d'intenses éruptions gamma durant quelques jours, alors que son émission était supposée stable [2]. D'autres cas remarquables existent, comme un pulsar milliseconde suivant une orbite très étirée, d'excentricité e = 0,44, autour d'un compagnon non évolué [1]. Il s'agit alors d'explorer quelles régularités se dessinent à travers ces mesures et quels objets anormaux appellent une analyse plus approfondie."
+  ],
+  "references": [
+   {
+    "titre": "Binary and Millisecond Pulsars",
+    "annee": 2008,
+    "auteurs": "Lorimer",
+    "revue": "Living Reviews in Relativity",
+    "citations": 756,
+    "url": "https://doi.org/10.12942/lrr-2008-8",
+    "theme": "Astronomie et physique"
+   },
+   {
+    "titre": "The surprising Crab pulsar and its nebula: a review",
+    "annee": 2014,
+    "auteurs": "Buehler & Blandford",
+    "revue": "Reports on Progress in Physics",
+    "citations": 270,
+    "url": "https://doi.org/10.1088/0034-4885/77/6/066901",
+    "theme": "Astronomie et physique"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.8-flash à partir des seuls résumés des 2 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}
