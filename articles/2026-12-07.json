@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-07",
+ "faits": {
+  "date": "2026-12-07",
+  "date_longue": "7 décembre 2026",
+  "sujets": [
+   "Biologie et génomique"
+  ],
+  "questions": [
+   "Quelles signatures moléculaires (gènes, protéines) distinguent les groupes biologiques, et lesquelles sont inattendues ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "BrentLab/yeast_genome_resources",
+    "lignes": 5358,
+    "colonnes": 10,
+    "resultats_bruts": 2,
+    "confirmes_sur_moitie_independante": 0
+   }
+  ],
+  "datasets_ecartes": 8,
+  "hypotheses_testees": [
+   {
+    "id": "H94",
+    "enonce": "Peut-on prédire la présence d'un signal bosonique is_boson dans mstz/higgs uniquement à partir des variables cinématiques missing_energy_magnitude, lepton_pT, jet1pt et jet2pt ?",
+    "statut": "non concluante",
+    "niveau": 0,
+    "qualification": "non concluante",
+    "resultat": "Dans mstz/higgs, prédire is_boson avec missing_energy_magnitude, lepton_pT, jet1pt, jet2pt donne balanced_accuracy = 0.56 (hasard ≈ 0.50, p = 0.048 sur 20 permutations, validation aléatoire).",
+    "bloque_a": null,
+    "litterature": "L'identification du boson de Higgs à partir des variables cinématiques est un problème classique amplement documenté par le challenge Kaggle 2014."
+   },
+   {
+    "id": "H95",
+    "enonce": "Peut-on prédire la catégorie de disposition dans bingbangboom/exoplanet-transit-detection uniquement à partir de confidence_score, depth_ppm, duration_hrs, period_days et planet_radius_earth ?",
+    "statut": "confirmée",
+    "niveau": 4,
+    "qualification": "résultat solide à ce stade (niveau 4/6)",
+    "resultat": "Dans bingbangboom/exoplanet-transit-detection, prédire disposition avec confidence_score, depth_ppm, duration_hrs, period_days, planet_radius_earth donne balanced_accuracy = 0.94 (hasard ≈ 0.33, p = 0.048 sur 20 permutations, validation aléatoire).",
+    "bloque_a": "Nouveau : déjà connu",
+    "litterature": "La classification automatisée des candidats Kepler à l'aide des paramètres de transit et du score de confiance est un standard en astrophysique observationnelle."
+   },
+   {
+    "id": "H96",
+    "enonce": "Le lien entre period_days et depth_ppm change-t-il selon n_planets_in_system dans bingbangboom/exoplanet-transit-detection, et est-il plus fort en dessous de 1.0 ?",
+    "statut": "confirmée",
+    "niveau": 2,
+    "qualification": "piste fragile (niveau 2/6)",
+    "resultat": "Dans bingbangboom/exoplanet-transit-detection, la corrélation period_days~depth_ppm vaut +0.39 pour « n_planets_in_system = 4 » contre -0.26 pour « n_planets_in_system = 0 » (écart 0.65, p = 0.00052). Attention : relation non linéaire ou valeurs extrêmes dans « n_planets_in_system = 2, n_planets_in_system = 4 » (Spearman ≠ Pearson) ; un modèle non linéaire (GAM, splines, log) serait plus adapté.",
+    "bloque_a": "Non trivial : avis d'expert : A_TESTER_AUTREMENT",
+    "litterature": "La corrélation entre période et profondeur de transit selon la multiplicité planétaire est cohérente avec la dynamique orbitale des systèmes compacts, mais rarement formulée sous cet angle statistique précis."
+   },
+   {
+    "id": "H97",
+    "enonce": "Le niveau moyen de confidence_score fait-il un bond au passage du seuil de 1.8 planet_radius_earth dans le jeu bingbangboom/exoplanet-transit-detection ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans bingbangboom/exoplanet-transit-detection, confidence_score vaut en moyenne 0.547 juste en dessous de planet_radius_earth = 1.8 et 0.576 juste au-dessus (écart +0.07 écart-type, p = 0.1, fenêtre ±1.64e+04).",
+    "bloque_a": null,
+    "litterature": "L'existence de la vallée du rayon vers 1,8 rayon terrestre (Fulton gap) est bien connue, mais elle n'engendre pas nécessairement un saut direct sur le score de confiance algorithmique."
+   }
+  ],
+  "bilan_tests": {
+   "non concluante": 1,
+   "confirmée": 2,
+   "réfutée": 1
+  },
+  "resultats_solides": [
+   "H95"
+  ],
+  "decouvertes_confirmees_jugees_pertinentes": [],
+  "nombre_nouvelles_hypotheses": 3,
+  "nouvelles_hypotheses": [
+   "Peut-on prédire l'inclusion dans in_mahendrawada_features dans hf:BrentLab/yeast_genome_resources uniquement à partir de promoter_exact_aligns, start et end ?",
+   "Le lien entre start et promoter_exact_aligns change-t-il selon strand dans hf:BrentLab/yeast_genome_resources ?",
+   "Le niveau moyen de promoter_exact_aligns fait-il un bond au passage du seuil de 500000 start dans hf:BrentLab/yeast_genome_resources, et est-il plus fort en dessous ?"
+  ],
+  "runs": [
+   "2026-12-07_0330_gene expression"
+  ]
+ },
+ "en_chiffres": [
+  "1 dataset analysé, 8 écartés (illisibles, hors sujet ou indisponibles)",
+  "4 hypothèses testées : 2 confirmée, 1 non concluante, 1 réfutée",
+  "1 résultat solide (niveau ≥ 3/6)",
+  "3 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Exoplanètes et particules : la Raspberry Pi passe ses hypothèses au crible",
+ "chapo": "Dans la nuit du 7 décembre 2026, la Raspberry a testé 4 hypothèses de physique et d'astrophysique. Entre prédictions confirmées et pistes à retravailler, l'enquête a dégagé un résultat solide à ce stade.",
+ "paragraphes": [
+  "L'analyse s'est concentrée sur les détections de transits exoplanétaires. La Raspberry y confirme un résultat solide à ce stade : le statut d'un signal se prédit avec une exactitude équilibrée de 0.94 (pour 0.33 par hasard) à partir de caractéristiques telles que le rayon de la planète, la période orbitale et la durée de passage. Ce lien statistique est toutefois déjà connu des astrophysiciens. À l'inverse, l'hypothèse d'une rupture nette du score de confiance au seuil de 1.8 rayon terrestre est réfutée : la valeur passe seulement de 0.547 à 0.576 (p = 0.1), invalidant l'existence d'un bond à cet endroit.",
+  "Une seconde piste fragile a émergé : le lien entre la période et la profondeur du transit varie selon le nombre de planètes dans le système, affichant une corrélation de +0.39 pour 4 planètes contre -0.26 pour 0 planète. Les données présentant des non-linéarités, cette piste devra être testée autrement. Enfin, la prédiction d'un signal de boson à partir de 4 mesures cinématiques reste non concluante avec une exactitude de 0.56, tout juste au-dessus des 0.50 du hasard."
+ ],
+ "redaction": "rédigé par gemini-3.8-flash, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "Biologie et génomique",
+    "requetes": [
+     "gene expression protein yeast review",
+     "gene expression protein"
+    ]
+   }
+  ],
+  "titre": "Les secrets moléculaires de la levure",
+  "paragraphes": [
+   "Les gènes sont des portions d'ADN qui contiennent les instructions pour fabriquer des molécules indispensables à la vie, comme les protéines. Chez la levure, la recherche a beaucoup progressé dans la compréhension de l'expression des gènes, c'est-à-dire la manière dont ces instructions sont lues et transformées en action [1]. La fabrication des protéines est étroitement régulée, notamment au moment de son démarrage, grâce à des protéines spécifiques qui interagissent entre elles [1].",
+   "Certaines protéines dites multifonctionnelles, ou « moonlighting », possèdent la capacité inattendue de participer à des processus biologiques totalement différents au sein de la même cellule [2]. Des enzymes qui aident à transformer le sucre en énergie jouent ainsi d'autres rôles surprenants, comme la régulation des gènes [2]. La recherche sait identifier ces comportements multiples, mais il reste difficile de prédire à l'avance ces fonctions inattendues qui échappent aux classifications classiques [2]. L'analyse minutieuse de ces gènes et de ces protéines permet de mieux comprendre quelles signatures moléculaires inattendues caractérisent les différents groupes biologiques."
+  ],
+  "references": [
+   {
+    "titre": "Posttranscriptional Control of Gene Expression in Yeast",
+    "annee": 1998,
+    "auteurs": "McCarthy",
+    "revue": "Microbiology and Molecular Biology Reviews",
+    "citations": 268,
+    "url": "https://doi.org/10.1128/mmbr.62.4.1492-1553.1998",
+    "theme": "Biologie et génomique"
+   },
+   {
+    "titre": "Moonlighting Proteins in Yeasts",
+    "annee": 2008,
+    "auteurs": "Gancedo & Flores",
+    "revue": "Microbiology and Molecular Biology Reviews",
+    "citations": 204,
+    "url": "https://doi.org/10.1128/mmbr.00036-07",
+    "theme": "Biologie et génomique"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 2 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}
