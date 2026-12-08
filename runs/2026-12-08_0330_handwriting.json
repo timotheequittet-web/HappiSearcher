@@ -1,0 +1,970 @@
+{
+ "id": "2026-12-08_0330_handwriting",
+ "date": "2026-12-08T03:38",
+ "sujet": "Écriture et geste",
+ "question": "Notre écriture et nos gestes trahissent-ils notre identité ou notre état, au-delà de ce qu'on écrit ?",
+ "keywords": [
+  "handwriting",
+  "pendigits",
+  "signature verification",
+  "gesture",
+  "keystroke",
+  "mouse dynamics",
+  "optdigits"
+ ],
+ "analyse": {
+  "verdicts": {
+   "F1": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "La vitesse de frappe et la latence maximale maximale sont des mesures mathématiquement liées de la cadence temporelle de frappe.",
+    "hypothese": ""
+   },
+   "F2": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "La durée des digraphes et la vitesse de frappe mesurent essentiellement la même dimension temporelle de l'activité dactylographique.",
+    "hypothese": ""
+   },
+   "F3": {
+    "id": "F3",
+    "verdict": "pertinent",
+    "explication": "Le lien fort entre le temps de maintien maximal et la latence minimale entre les touches révèle une contrainte biomécanique sous-jacente du mouvement des doigts.",
+    "hypothese": "Les utilisateurs ayant un temps de maintien élevé réduisent proportionnellement leurs temps de latence inter-touches pour maintenir un rythme fluide."
+   },
+   "F4": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "L' आएगी latence moyenne et la latence maximale du clavier sont deux statistiques descriptives de la même distribution temporelle.",
+    "hypothese": ""
+   },
+   "F5": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Liaison mécanique directe entre la latence moyenne de frappe et la durée moyenne des digraphes.",
+    "hypothese": ""
+   },
+   "F6": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "Relation mécanique entre des métriques maximales décrivant les mêmes événements temporels de frappe.",
+    "hypothese": ""
+   },
+   "F7": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Redondance entre des mesures temporelles de latence et d'intervalle entre les touches.",
+    "hypothese": ""
+   },
+   "F8": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Redondance statistique entre des indicateurs maximaux de latence et d'inter-relâchement.",
+    "hypothese": ""
+   }
+  },
+  "hypotheses": [
+   {
+    "type": "prediction",
+    "dataset_id": "hf:dishamodi/Keystroke_Processed",
+    "cible": "output_label",
+    "variables": [
+     "Typing Speed",
+     "Avg Hold Time",
+     "Avg Keystroke Latency",
+     "Avg Digraph Duration"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire l'output_label en utilisant uniquement Typing Speed, Avg Hold Time, Avg Keystroke Latency et Avg Digraph Duration dans hf:dishamodi/Keystroke_Processed ?",
+    "requete_biblio": [
+     "keystroke dynamics user identification typing speed",
+     "behavioral biometrics keyboard typing patterns classification"
+    ]
+   },
+   {
+    "type": "sous_groupe",
+    "dataset_id": "hf:dishamodi/Keystroke_Processed",
+    "x": "Avg Hold Time",
+    "y": "Avg Digraph Duration",
+    "groupe": "No of Backspaces",
+    "seuil": 5.0,
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre Avg Hold Time et Avg Digraph Duration change-t-il selon que No of Backspaces est supérieur ou inférieur à 5.0 dans hf:dishamodi/Keystroke_Processed ?",
+    "requete_biblio": [
+     "keystroke dynamics error correction backspace patterns",
+     "typing rhythm cognitive load backspaces duration"
+    ]
+   },
+   {
+    "type": "seuil",
+    "dataset_id": "hf:dishamodi/Keystroke_Processed",
+    "x": "Typing Speed",
+    "y": "Avg Keystroke Latency",
+    "seuil": 50.0,
+    "forme": "pente",
+    "plus_fort": "au_dessus",
+    "enonce": "Le lien entre Typing Speed et Avg Keystroke Latency est-il plus fort au-dessus du seuil Typing Speed = 50.0 dans hf:dishamodi/Keystroke_Processed ?",
+    "requete_biblio": [
+     "typing speed latency non linear relationship keyboard",
+     "keystroke timing models fast versus slow typists"
+    ]
+   }
+  ],
+  "nouveautes": {
+   "98": {
+    "id": "H98",
+    "nouveaute": "deja_connu",
+    "explication": "La prédiction de traits génomiques à partir de coordonnées de promoteurs a déjà été amplement étudiée sans succès probant dans ce contexte."
+   }
+  },
+  "pistes": [
+   "Étudier l'impact du nombre de retours en arrière (No of Backspaces) sur la régularité des latences de frappe",
+   "Explorer la variabilité inter-individuelle de la structure temporelle des digraphes pour l'authentification biométrique",
+   "Analyser l'influence de la vitesse globale (Typing Speed) sur les temps de maintien des touches"
+  ],
+  "synthese": "L'analyse des dynamiques de frappe au clavier (dataset Keystroke_Processed) montre des relations monotones très fortes entre la vitesse de frappe, les latences et la durée des digraphes. Ces régularités confirment que les mouvements de dactylographie possèdent des structures temporelles internes hautement corrélées. La recherche progresse en explorant comment ces signatures biométriques du geste trahissent l'identité de l'utilisateur.",
+  "recupere": true,
+  "modele": "gemini-3.5-flash-lite"
+ },
+ "note_llm": null,
+ "top": [
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Typing Speed ~ Max Keystroke Latency",
+   "stat": 0.617,
+   "score": 1,
+   "detail": {
+    "spearman": 0.619,
+    "pearson": -0.002,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F1",
+   "avis": {
+    "id": "F1",
+    "verdict": "trivial",
+    "explication": "La vitesse de frappe et la latence maximale maximale sont des mesures mathématiquement liées de la cadence temporelle de frappe.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Typing Speed ~ Avg Digraph Duration",
+   "stat": 0.966,
+   "score": 1,
+   "detail": {
+    "spearman": 0.968,
+    "pearson": 0.001,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F2",
+   "avis": {
+    "id": "F2",
+    "verdict": "trivial",
+    "explication": "La durée des digraphes et la vitesse de frappe mesurent essentiellement la même dimension temporelle de l'activité dactylographique.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Max Hold Time ~ Min Inter-Release Latency",
+   "stat": 0.597,
+   "score": 1,
+   "detail": {
+    "spearman": -0.6,
+    "pearson": 0.003,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = -0.60 sur 20000 lignes (découverte : -0.60)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F3",
+   "avis": {
+    "id": "F3",
+    "verdict": "pertinent",
+    "explication": "Le lien fort entre le temps de maintien maximal et la latence minimale entre les touches révèle une contrainte biomécanique sous-jacente du mouvement des doigts.",
+    "hypothese": "Les utilisateurs ayant un temps de maintien élevé réduisent proportionnellement leurs temps de latence inter-touches pour maintenir un rythme fluide."
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Avg Keystroke Latency ~ Max Keystroke Latency",
+   "stat": 0.617,
+   "score": 1,
+   "detail": {
+    "spearman": 0.619,
+    "pearson": -0.002,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F4",
+   "avis": {
+    "id": "F4",
+    "verdict": "trivial",
+    "explication": "L' आएगी latence moyenne et la latence maximale du clavier sont deux statistiques descriptives de la même distribution temporelle.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Avg Keystroke Latency ~ Avg Digraph Duration",
+   "stat": 0.966,
+   "score": 1,
+   "detail": {
+    "spearman": 0.968,
+    "pearson": 0.001,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F5",
+   "avis": {
+    "id": "F5",
+    "verdict": "trivial",
+    "explication": "Liaison mécanique directe entre la latence moyenne de frappe et la durée moyenne des digraphes.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Max Keystroke Latency ~ Max Digraph Duration",
+   "stat": 0.933,
+   "score": 1,
+   "detail": {
+    "spearman": 0.934,
+    "pearson": -0.0,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.94 sur 20000 lignes (découverte : +0.93)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F6",
+   "avis": {
+    "id": "F6",
+    "verdict": "trivial",
+    "explication": "Relation mécanique entre des métriques maximales décrivant les mêmes événements temporels de frappe.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Max Keystroke Latency ~ Avg Inter-Release Latency",
+   "stat": 0.617,
+   "score": 1,
+   "detail": {
+    "spearman": 0.619,
+    "pearson": -0.002,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F7",
+   "avis": {
+    "id": "F7",
+    "verdict": "trivial",
+    "explication": "Redondance entre des mesures temporelles de latence et d'intervalle entre les touches.",
+    "hypothese": ""
+   }
+  },
+  {
+   "kind": "relation_monotone_non_lineaire",
+   "vars": "Max Keystroke Latency ~ Max Inter-Release Latency",
+   "stat": 0.949,
+   "score": 1,
+   "detail": {
+    "spearman": 0.949,
+    "pearson": -0.0,
+    "n": 20000,
+    "confirmation": "confirmé — ρ = +0.95 sur 20000 lignes (découverte : +0.95)"
+   },
+   "confirme": 1.0,
+   "dataset": "dishamodi/Keystroke_Processed",
+   "id": "F8",
+   "avis": {
+    "id": "F8",
+    "verdict": "trivial",
+    "explication": "Redondance statistique entre des indicateurs maximaux de latence et d'inter-relâchement.",
+    "hypothese": ""
+   }
+  }
+ ],
+ "datasets": [
+  {
+   "meta": {
+    "name": "dishamodi/Keystroke_Processed",
+    "target": null,
+    "description": "Processed 136M Keystroke Dataset This dataset is derived from the original 136M keystroke dataset, which contained raw data collected from a variety of typists. The processed version includes additional metrics that distinguish human and bot behavior, making it useful for research in keystroke dynamics and behavioral analysis. Metrics specific to bot behavior were generated using Selenium scripts,",
+    "fichier": "keystroke_processed_data.csv",
+    "url": "https://huggingface.co/datasets/dishamodi/Keystroke_Processed",
+    "meta_cols": {},
+    "moities": {
+     "decouverte": 67908,
+     "confirmation": 20000
+    },
+    "did": "hf:dishamodi/Keystroke_Processed",
+    "colonnes": {
+     "num": [
+      "Typing Speed",
+      "No of Backspaces",
+      "Avg Hold Time",
+      "Max Hold Time",
+      "Min Hold Time",
+      "Avg Keystroke Latency",
+      "Max Keystroke Latency",
+      "Min Keystroke Latency",
+      "Avg Digraph Duration",
+      "Max Digraph Duration",
+      "Min Digraph Duration",
+      "Avg Inter-Release Latency",
+      "Max Inter-Release Latency",
+      "Min Inter-Release Latency",
+      "output_label"
+     ],
+     "groupes": []
+    }
+   },
+   "lignes": 135709,
+   "colonnes": 15,
+   "fig": "2026-12-08_dishamodi_Keystroke_Processed.png",
+   "n_findings": 48,
+   "findings": [
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Typing Speed ~ Max Keystroke Latency",
+     "stat": 0.617,
+     "score": 1,
+     "detail": {
+      "spearman": 0.619,
+      "pearson": -0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F1",
+     "avis": {
+      "id": "F1",
+      "verdict": "trivial",
+      "explication": "La vitesse de frappe et la latence maximale maximale sont des mesures mathématiquement liées de la cadence temporelle de frappe.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Typing Speed ~ Avg Digraph Duration",
+     "stat": 0.966,
+     "score": 1,
+     "detail": {
+      "spearman": 0.968,
+      "pearson": 0.001,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F2",
+     "avis": {
+      "id": "F2",
+      "verdict": "trivial",
+      "explication": "La durée des digraphes et la vitesse de frappe mesurent essentiellement la même dimension temporelle de l'activité dactylographique.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Max Hold Time ~ Min Inter-Release Latency",
+     "stat": 0.597,
+     "score": 1,
+     "detail": {
+      "spearman": -0.6,
+      "pearson": 0.003,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = -0.60 sur 20000 lignes (découverte : -0.60)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F3",
+     "avis": {
+      "id": "F3",
+      "verdict": "pertinent",
+      "explication": "Le lien fort entre le temps de maintien maximal et la latence minimale entre les touches révèle une contrainte biomécanique sous-jacente du mouvement des doigts.",
+      "hypothese": "Les utilisateurs ayant un temps de maintien élevé réduisent proportionnellement leurs temps de latence inter-touches pour maintenir un rythme fluide."
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Keystroke Latency ~ Max Keystroke Latency",
+     "stat": 0.617,
+     "score": 1,
+     "detail": {
+      "spearman": 0.619,
+      "pearson": -0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F4",
+     "avis": {
+      "id": "F4",
+      "verdict": "trivial",
+      "explication": "L' आएगी latence moyenne et la latence maximale du clavier sont deux statistiques descriptives de la même distribution temporelle.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Keystroke Latency ~ Avg Digraph Duration",
+     "stat": 0.966,
+     "score": 1,
+     "detail": {
+      "spearman": 0.968,
+      "pearson": 0.001,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F5",
+     "avis": {
+      "id": "F5",
+      "verdict": "trivial",
+      "explication": "Liaison mécanique directe entre la latence moyenne de frappe et la durée moyenne des digraphes.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Max Keystroke Latency ~ Max Digraph Duration",
+     "stat": 0.933,
+     "score": 1,
+     "detail": {
+      "spearman": 0.934,
+      "pearson": -0.0,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.94 sur 20000 lignes (découverte : +0.93)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F6",
+     "avis": {
+      "id": "F6",
+      "verdict": "trivial",
+      "explication": "Relation mécanique entre des métriques maximales décrivant les mêmes événements temporels de frappe.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Max Keystroke Latency ~ Avg Inter-Release Latency",
+     "stat": 0.617,
+     "score": 1,
+     "detail": {
+      "spearman": 0.619,
+      "pearson": -0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.63 sur 20000 lignes (découverte : +0.62)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F7",
+     "avis": {
+      "id": "F7",
+      "verdict": "trivial",
+      "explication": "Redondance entre des mesures temporelles de latence et d'intervalle entre les touches.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Max Keystroke Latency ~ Max Inter-Release Latency",
+     "stat": 0.949,
+     "score": 1,
+     "detail": {
+      "spearman": 0.949,
+      "pearson": -0.0,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.95 sur 20000 lignes (découverte : +0.95)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed",
+     "id": "F8",
+     "avis": {
+      "id": "F8",
+      "verdict": "trivial",
+      "explication": "Redondance statistique entre des indicateurs maximaux de latence et d'inter-relâchement.",
+      "hypothese": ""
+     }
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Digraph Duration ~ Max Digraph Duration",
+     "stat": 0.672,
+     "score": 1,
+     "detail": {
+      "spearman": 0.672,
+      "pearson": 0.0,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.67 sur 20000 lignes (découverte : +0.67)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Digraph Duration ~ Avg Inter-Release Latency",
+     "stat": 0.967,
+     "score": 1,
+     "detail": {
+      "spearman": 0.968,
+      "pearson": 0.001,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Digraph Duration ~ Max Inter-Release Latency",
+     "stat": 0.583,
+     "score": 1,
+     "detail": {
+      "spearman": 0.583,
+      "pearson": 0.0,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.59 sur 20000 lignes (découverte : +0.58)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Min Digraph Duration ~ Min Inter-Release Latency",
+     "stat": 0.971,
+     "score": 1,
+     "detail": {
+      "spearman": 0.974,
+      "pearson": -0.003,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.97 sur 20000 lignes (découverte : +0.97)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Min Keystroke Latency ~ Avg Inter-Release Latency",
+     "stat": 0.459,
+     "score": 0.9588612364983572,
+     "detail": {
+      "spearman": 0.461,
+      "pearson": 0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.47 sur 20000 lignes (découverte : +0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Avg Keystroke Latency ~ Min Keystroke Latency",
+     "stat": 0.459,
+     "score": 0.958825940483834,
+     "detail": {
+      "spearman": 0.461,
+      "pearson": 0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.47 sur 20000 lignes (découverte : +0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    },
+    {
+     "kind": "relation_monotone_non_lineaire",
+     "vars": "Typing Speed ~ Min Keystroke Latency",
+     "stat": 0.459,
+     "score": 0.9587718363225388,
+     "detail": {
+      "spearman": 0.461,
+      "pearson": 0.002,
+      "n": 20000,
+      "confirmation": "confirmé — ρ = +0.47 sur 20000 lignes (découverte : +0.46)"
+     },
+     "confirme": 1.0,
+     "dataset": "dishamodi/Keystroke_Processed"
+    }
+   ]
+  }
+ ],
+ "echecs": [
+  {
+   "source": "hf_images",
+   "ref": "1aurent/individuality-of-handwriting",
+   "erreur": "501 Server Error: Not Implemented for url: https://datasets-server.huggingface.co/rows?dataset=1aurent%2Findividuality-of-handwriting&config=default&s"
+  },
+  {
+   "source": "hf_images",
+   "ref": "ebixhaferaj/handwriting-signatures-dataset",
+   "erreur": "pas de colonne image + étiquette de classe"
+  },
+  {
+   "source": "hf_images",
+   "ref": "Peachyy2208/Signature-Verification-Dataset",
+   "erreur": "500 Server Error: Internal Server Error for url: https://datasets-server.huggingface.co/rows?dataset=Peachyy2208%2FSignature-Verification-Dataset&conf"
+  },
+  {
+   "source": "hf_images",
+   "ref": "LuisitoLuisito/handwriting-signatures-dataset",
+   "erreur": "500 Server Error: Internal Server Error for url: https://datasets-server.huggingface.co/rows?dataset=LuisitoLuisito%2Fhandwriting-signatures-dataset&c"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "Sakuzas/key_stroke_sound",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "drix10/keystroke-llm",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "dishamodi/mouse-dynamics",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "SignatureDetectionGroups/signature-verification-data",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "pham121/studd-keystroke",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "istLab/edgelet-imu-gestures",
+   "erreur": "trop petit ((95, 15))"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "dishamodi/keystroke-dataset-raw-generated",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  },
+  {
+   "source": "hf_tabular",
+   "ref": "notZ0R0/Gameplay-Dataset-Provider_valorant-pro-keystrokes",
+   "erreur": "aucun fichier de données tabulaires exploitable (parquet/csv ≤ 60 Mo)"
+  }
+ ],
+ "hypotheses_testees": [
+  {
+   "id": 98,
+   "spec": {
+    "type": "prediction",
+    "dataset_id": "hf:BrentLab/yeast_genome_resources",
+    "cible": "in_mahendrawada_features",
+    "variables": [
+     "promoter_exact_aligns",
+     "start",
+     "end"
+    ],
+    "groupe": null,
+    "enonce": "Peut-on prédire l'inclusion dans in_mahendrawada_features dans hf:BrentLab/yeast_genome_resources uniquement à partir de promoter_exact_aligns, start et end ?",
+    "requete_biblio": "yeast promoter exact alignments feature selection BrentLab"
+   },
+   "statut": "réfutée",
+   "resume": "Dans BrentLab/yeast_genome_resources, prédire in_mahendrawada_features avec promoter_exact_aligns, start, end donne balanced_accuracy = 0.50 (hasard ≈ 0.50, p = 1 sur 20 permutations, validation aléatoire). [Testé sur : moitié de confirmation (2662 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "balanced_accuracy": 0.5,
+    "hasard": 0.5,
+    "p_permutation": 1.0,
+    "p_z": 1.0,
+    "validation": "aléatoire",
+    "n": 2662,
+    "donnees_test": "moitié de confirmation (2662 lignes jamais vues à l'exploration)",
+    "holm": "p = 1, seuil corrigé 0.025 (3 tests cette nuit)"
+   },
+   "sujet": "Biologie et génomique",
+   "biblio": [],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "L'énoncé pose clairement une question de prédiction supervisée à partir de variables génomiques et positionnelles, mais l'hypothèse est réfutée par les données.",
+    "reformulation": "",
+    "diagnostic_statistique": "La balanced accuracy est de 0.50 avec une valeur p de 1.0 sur 20 permutations, ce qui indique une absence totale de pouvoir prédictif supérieur au hasard pour ce modèle sur ces variables.",
+    "modele_recommande": "Forêt aléatoire ou régression logistique avec régularisation ElasticNet après extraction de caractéristiques supplémentaires (k-mers, motifs transcriptionnels).",
+    "robustesse": "La taille de l'échantillon de test (n = 2662) est suffisante, mais les variables géographiques ou positionnelles brutes (start, end) et les alignements exacts de promoteurs ne suffisent pas à capturer la complexité des caractéristiques fonctionnelles (in_mahendrawada_features).",
+    "interpretation_domaine": "En biologie moléculaire, l'appartenance à une classe spécifique de caractéristiques génomiques dépend souvent de motifs complexes, de la structure de la chromatine ou de facteurs épigénétiques, et non de simples coordonnées chromosomiques ou d'alignements isolés.",
+    "action_pipeline": "Exclure ce sous-ensemble de variables pour la prédiction de cette cible et élargir l'exploration aux séquences complètes ou aux annotations fonctionnelles additionnelles.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "nouveaute": "deja_connu",
+   "nouveaute_expl": "La prédiction de traits génomiques à partir de coordonnées de promoteurs a déjà été amplement étudiée sans succès probant dans ce contexte.",
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": false,
+      "note": "déjà connu"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 99,
+   "spec": {
+    "type": "sous_groupe",
+    "dataset_id": "hf:BrentLab/yeast_genome_resources",
+    "x": "start",
+    "y": "promoter_exact_aligns",
+    "groupe": "strand",
+    "seuil": null,
+    "plus_fort": null,
+    "enonce": "Le lien entre start et promoter_exact_aligns change-t-il selon strand dans hf:BrentLab/yeast_genome_resources ?",
+    "requete_biblio": "yeast promoter duplication replication strand bias"
+   },
+   "statut": "réfutée",
+   "resume": "Dans BrentLab/yeast_genome_resources, la corrélation start~promoter_exact_aligns vaut -0.01 pour « strand = - » contre -0.01 pour « strand = - » (écart 0.00, p = 1). [Testé sur : moitié de confirmation (2662 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "groupes": {
+     "strand = -": {
+      "rho": -0.012,
+      "pearson": -0.008,
+      "n": 1331
+     },
+     "strand = +": {
+      "rho": NaN,
+      "pearson": NaN,
+      "n": 1331
+     }
+    },
+    "p_difference": 1.0,
+    "donnees_test": "moitié de confirmation (2662 lignes jamais vues à l'exploration)",
+    "holm": "p = 1, seuil corrigé 0.05 (3 tests cette nuit)"
+   },
+   "sujet": "Biologie et génomique",
+   "biblio": [
+    {
+     "titre": "Strand-biased cytosine deamination at the replication fork causes cytosine to thymine mutations in Escherichia coli",
+     "annee": 2016,
+     "citations": 110,
+     "url": "https://doi.org/10.1073/pnas.1522325113"
+    },
+    {
+     "titre": "Lagging-strand replication shapes the mutational landscape of the genome",
+     "annee": 2015,
+     "citations": 266,
+     "url": "https://doi.org/10.1038/nature14183"
+    },
+    {
+     "titre": "Unveiling the mystery of mitochondrial DNA replication in yeasts",
+     "annee": 2017,
+     "citations": 42,
+     "url": "https://doi.org/10.1016/j.mito.2017.07.009"
+    },
+    {
+     "titre": "Spontaneous deamination of cytosine to uracil is biased to the non-transcribed DNA strand in yeast",
+     "annee": 2023,
+     "citations": 5,
+     "url": "https://doi.org/10.1016/j.dnarep.2023.103489"
+    },
+    {
+     "titre": "Exonuclease mutations in DNA polymerase epsilon reveal replication strand specific mutation patterns and human origins of replication",
+     "annee": 2014,
+     "citations": 312,
+     "url": "https://doi.org/10.1101/gr.174789.114"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "La formulation de la modération est correcte, mais le test montre une absence totale de variance pour l'un des groupes (strand = + donne NaN).",
+    "reformulation": "",
+    "diagnostic_statistique": "Absence de corrélation observable (rho et Pearson proches de 0) et échec du calcul pour le groupe 'strand = +' (NaN, probablement constante ou données manquantes). Aucune différence significative entre les groupes (p = 1).",
+    "modele_recommande": "Aucun modèle pertinent car les données du groupe positif sont invalides ou constantes pour cette variable.",
+    "robustesse": "La taille d'échantillon est correcte (1331 par groupe), mais le groupe '+' présente des valeurs non calculables (NaN), invalidant la comparaison.",
+    "interpretation_domaine": "En génomique, les brins d'ADN (strand) présentent souvent des biais de réplication ou de transcription (comme le montre la bibliographie). Cependant, ici, les variables 'start' et 'promoter_exact_aligns' ne montrent aucun lien statistique, suggérant un artefact de codage ou l'absence d'association biologique mesurable dans ce jeu de données précis.",
+    "action_pipeline": "Ajouter un contrôle en amont pour éliminer les groupes ayant des variances nulles ou des valeurs NaN avant de lancer les tests de modération.",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": null,
+      "note": "nouveauté non évaluée"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  },
+  {
+   "id": 100,
+   "spec": {
+    "type": "seuil",
+    "dataset_id": "hf:BrentLab/yeast_genome_resources",
+    "x": "start",
+    "y": "promoter_exact_aligns",
+    "seuil": 500000,
+    "forme": "saut",
+    "plus_fort": "en_dessous",
+    "enonce": "Le niveau moyen de promoter_exact_aligns fait-il un bond au passage du seuil de 500000 start dans hf:BrentLab/yeast_genome_resources, et est-il plus fort en dessous ?",
+    "requete_biblio": "yeast chromosomal coordinates promoter alignment variation"
+   },
+   "statut": "réfutée",
+   "resume": "Dans BrentLab/yeast_genome_resources, promoter_exact_aligns vaut en moyenne 1.01 juste en dessous de start = 500000 et 1 juste au-dessus (écart -0.10 écart-type, p = 0.41, fenêtre ±2.28e+05). [Testé sur : moitié de confirmation (2662 lignes jamais vues à l'exploration)]",
+   "stats": {
+    "moy_dessous": 1.0106221547799696,
+    "moy_dessus": 1.0018083182640145,
+    "n_dessous": 659,
+    "n_dessus": 553,
+    "p": 0.406,
+    "donnees_test": "moitié de confirmation (2662 lignes jamais vues à l'exploration)",
+    "holm": "p = 0.41, seuil corrigé 0.017 (3 tests cette nuit)"
+   },
+   "sujet": "Biologie et génomique",
+   "biblio": [
+    {
+     "titre": "Complete DNA sequence of yeast chromosome II.",
+     "annee": 1994,
+     "citations": 258,
+     "url": "https://doi.org/10.1002/j.1460-2075.1994.tb06923.x"
+    },
+    {
+     "titre": "Reshuffling yeast chromosomes with CRISPR/Cas9",
+     "annee": 2019,
+     "citations": 73,
+     "url": "https://doi.org/10.1371/journal.pgen.1008332"
+    },
+    {
+     "titre": "Quantitative Analysis of Chromosome Condensation in Fission Yeast",
+     "annee": 2013,
+     "citations": 78,
+     "url": "https://doi.org/10.1128/mcb.01400-12"
+    },
+    {
+     "titre": "Chromatin architectures at fission yeast transcriptional promoters and replication origins",
+     "annee": 2012,
+     "citations": 55,
+     "url": "https://doi.org/10.1093/nar/gks351"
+    },
+    {
+     "titre": "Generation and Analysis of Chromosomal Contact Maps of Yeast Species",
+     "annee": 2015,
+     "citations": 17,
+     "url": "https://doi.org/10.1007/978-1-4939-3079-1_13"
+    }
+   ],
+   "expertise": {
+    "avis": "NON",
+    "qualite_formulation": "L'énoncé cherche à tester un saut au seuil de 500000, ce qui correspond bien au test de discontinuité effectué.",
+    "reformulation": "",
+    "diagnostic_statistique": "La différence entre les moyennes sous le seuil (1.01) et au-dessus (1.00) est minime et non significative (p = 0.41). L'hypothèse d'un saut de promoter_exact_aligns à cette coordonnée chromosomique est réfutée.",
+    "modele_recommande": "Régression par discontinuité (RDD) si un effet de bord potentiel existait, mais ici non pertinent vu l'absence de signal.",
+    "robustesse": "Testé sur un échantillon de confirmation de taille correcte (n_dessous = 659, n_dessus = 553), mais la correction de Holm (p = 0.41) confirme l'absence de résultat.",
+    "interpretation_domaine": "En génomique de la levure, les coordonnées chromosomiques absolues n'ont pas de signification fonctionnelle universelle pour l'alignement des promoteurs, sauf aux voisinages de régions spécifiques (télomères, centromères). 500000 pb est une position arbitraire sur un chromosome.",
+    "action_pipeline": "Éviter de tester des seuils arbitraires sur des coordonnées chromosomiques continues sans ancrage biologique (comme les centromères ou origines de réplication).",
+    "modele": "gemini-3.5-flash-lite"
+   },
+   "pertinence": {
+    "niveau": 0,
+    "decouverte": false,
+    "etapes": [
+     {
+      "nom": "Réel",
+      "ok": false,
+      "note": "réfutée"
+     },
+     {
+      "nom": "Interprétable",
+      "ok": true,
+      "note": "variables nommées"
+     },
+     {
+      "nom": "Non trivial",
+      "ok": false,
+      "note": "avis d'expert : NON"
+     },
+     {
+      "nom": "Non artefactuel",
+      "ok": null,
+      "note": "non vérifié"
+     },
+     {
+      "nom": "Nouveau",
+      "ok": null,
+      "note": "nouveauté non évaluée"
+     },
+     {
+      "nom": "Généralisable",
+      "ok": null,
+      "note": "non vérifié"
+     }
+    ]
+   }
+  }
+ ]
+}

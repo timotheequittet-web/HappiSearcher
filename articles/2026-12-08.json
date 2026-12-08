@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-08",
+ "faits": {
+  "date": "2026-12-08",
+  "date_longue": "8 décembre 2026",
+  "sujets": [
+   "Écriture et geste"
+  ],
+  "questions": [
+   "Notre écriture et nos gestes trahissent-ils notre identité ou notre état, au-delà de ce qu'on écrit ?"
+  ],
+  "datasets_analyses": [
+   {
+    "nom": "dishamodi/Keystroke_Processed",
+    "lignes": 135709,
+    "colonnes": 15,
+    "resultats_bruts": 48,
+    "confirmes_sur_moitie_independante": 15
+   }
+  ],
+  "datasets_ecartes": 12,
+  "hypotheses_testees": [
+   {
+    "id": "H98",
+    "enonce": "Peut-on prédire l'inclusion dans in_mahendrawada_features dans hf:BrentLab/yeast_genome_resources uniquement à partir de promoter_exact_aligns, start et end ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans BrentLab/yeast_genome_resources, prédire in_mahendrawada_features avec promoter_exact_aligns, start, end donne balanced_accuracy = 0.50 (hasard ≈ 0.50, p = 1 sur 20 permutations, validation aléatoire).",
+    "bloque_a": null,
+    "litterature": "La prédiction de traits génomiques à partir de coordonnées de promoteurs a déjà été amplement étudiée sans succès probant dans ce contexte."
+   },
+   {
+    "id": "H99",
+    "enonce": "Le lien entre start et promoter_exact_aligns change-t-il selon strand dans hf:BrentLab/yeast_genome_resources ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans BrentLab/yeast_genome_resources, la corrélation start~promoter_exact_aligns vaut -0.01 pour « strand = - » contre -0.01 pour « strand = - » (écart 0.00, p = 1).",
+    "bloque_a": null,
+    "litterature": null
+   },
+   {
+    "id": "H100",
+    "enonce": "Le niveau moyen de promoter_exact_aligns fait-il un bond au passage du seuil de 500000 start dans hf:BrentLab/yeast_genome_resources, et est-il plus fort en dessous ?",
+    "statut": "réfutée",
+    "niveau": 0,
+    "qualification": "réfutée",
+    "resultat": "Dans BrentLab/yeast_genome_resources, promoter_exact_aligns vaut en moyenne 1.01 juste en dessous de start = 500000 et 1 juste au-dessus (écart -0.10 écart-type, p = 0.41, fenêtre ±2.28e+05).",
+    "bloque_a": null,
+    "litterature": null
+   }
+  ],
+  "bilan_tests": {
+   "réfutée": 3
+  },
+  "resultats_solides": [],
+  "decouvertes_confirmees_jugees_pertinentes": [
+   {
+    "dataset": "dishamodi/Keystroke_Processed",
+    "variables": "Max Hold Time ~ Min Inter-Release Latency",
+    "type": "relation_monotone_non_lineaire",
+    "explication": "Le lien fort entre le temps de maintien maximal et la latence minimale entre les touches révèle une contrainte biomécanique sous-jacente du mouvement des doigts.",
+    "detail": "confirmé — ρ = -0.60 sur 20000 lignes (découverte : -0.60)"
+   }
+  ],
+  "nombre_nouvelles_hypotheses": 3,
+  "nouvelles_hypotheses": [
+   "Peut-on prédire l'output_label en utilisant uniquement Typing Speed, Avg Hold Time, Avg Keystroke Latency et Avg Digraph Duration dans hf:dishamodi/Keystroke_Processed ?",
+   "Le lien entre Avg Hold Time et Avg Digraph Duration change-t-il selon que No of Backspaces est supérieur ou inférieur à 5.0 dans hf:dishamodi/Keystroke_Processed ?",
+   "Le lien entre Typing Speed et Avg Keystroke Latency est-il plus fort au-dessus du seuil Typing Speed = 50.0 dans hf:dishamodi/Keystroke_Processed ?"
+  ],
+  "runs": [
+   "2026-12-08_0330_handwriting"
+  ]
+ },
+ "en_chiffres": [
+  "1 dataset analysé, 12 écartés (illisibles, hors sujet ou indisponibles)",
+  "3 hypothèses testées : 3 réfutée",
+  "0 résultat solide (niveau ≥ 3/6)",
+  "3 nouvelles hypothèses pour la nuit prochaine"
+ ],
+ "titre": "Enquête nocturne : la biomécanique des doigts au révélateur",
+ "chapo": "Cette nuit, la Raspberry a enquêté sur l'écriture et le geste pour savoir si nos actions trahissent notre identité.",
+ "paragraphes": [
+  "L'enquête menée cette nuit s'est penchée sur la question de savoir si notre écriture et nos gestes trahissent notre identité ou notre état, au-delà de ce qu'on écrit. Pour cela, la Raspberry a analysé 1 ensemble de données et écarté 12 autres pistes. Parmi les pistes explorées, une relation monotone non linéaire a émergé concernant les variables \"Max Hold Time ~ Min Inter-Release Latency\". Le lien fort entre le temps de maintien maximal et la latence minimale entre les touches révèle une contrainte biomécanique sous-jacente du mouvement des doigts, avec une valeur confirmée de rho = -0.60 sur 20000 lignes.",
+  "Cependant, toutes les pistes n'ont pas résisté à la vérification. 3 hypothèses ont été testées et se sont révélées réfutées, notamment concernant des prédictions et des variations de liens selon le brin dans un autre ensemble de données génomiques. Ces tests réfutés constituent une information utile pour orienter les prochaines recherches. 3 nouvelles hypothèses ont également été formulées pour les prochaines analyses de la Raspberry."
+ ],
+ "redaction": "rédigé par gemini-3.5-flash-lite, chiffres vérifiés automatiquement",
+ "etat_art": {
+  "themes": [
+   {
+    "theme": "dynamique de frappe au clavier et biomécanique",
+    "requetes": [
+     "keystroke dynamics biometric identification",
+     "typing rhythm behavioral biometrics"
+    ]
+   },
+   {
+    "theme": "reconnaissance des gestes et identification de l'écrivain",
+    "requetes": [
+     "handwriting gesture identity analysis",
+     "behavioral pattern recognition movement"
+    ]
+   }
+  ],
+  "titre": "La signature de nos gestes et de notre frappe",
+  "paragraphes": [
+   "La biométrie, c'est-à-dire l'utilisation de technologies pour l'identification des utilisateurs, s'intéresse particulièrement à la dynamique de frappe, qui tente de reconnaître les personnes grâce à leur rythme de frappe au clavier [1]. Cette approche est économique et s'intègre facilement dans les systèmes de sécurité informatique existants [2]. De nombreuses recherches évaluent ces modèles pour l'authentification et l'identification des utilisateurs [3].",
+   "La reconnaissance des gestes, qui est une approche pour comprendre le langage corporel humain, s'applique à divers domaines comme les interactions entre l'humain et l'ordinateur [4]. Pour l'écriture manuscrite, l'acquisition de cette compétence passe par une transition entre des mouvements programmés trait par trait chez les jeunes enfants et un contrôle automatique de la trajectoire globale chez l'adulte [5]. Ces mouvements s'appuient sur des programmes moteurs mémorisés [5]. Ces analyses de nos mouvements et de notre manière d'agir invitent à se demander si notre manière d'écrire et nos mouvements trahissent qui nous sommes ou notre état."
+  ],
+  "references": [
+   {
+    "titre": "A systematic review on keystroke dynamics",
+    "annee": 2013,
+    "auteurs": "Pisani & Lorena",
+    "revue": "Journal of the Brazilian Computer Society",
+    "citations": 107,
+    "url": "https://doi.org/10.1007/s13173-013-0117-7",
+    "theme": "dynamique de frappe au clavier et biomécanique"
+   },
+   {
+    "titre": "A Survey of Keystroke Dynamics Biometrics",
+    "annee": 2013,
+    "auteurs": "Teh et al.",
+    "revue": "The Scientific World JOURNAL",
+    "citations": 452,
+    "url": "https://doi.org/10.1155/2013/408280",
+    "theme": "dynamique de frappe au clavier et biomécanique"
+   },
+   {
+    "titre": "A Systematic Literature Review on Latest Keystroke Dynamics Based Models",
+    "annee": 2022,
+    "auteurs": "Roy et al.",
+    "revue": "IEEE Access",
+    "citations": 72,
+    "url": "https://doi.org/10.1109/access.2022.3197756",
+    "theme": "dynamique de frappe au clavier et biomécanique"
+   },
+   {
+    "titre": "Deep vision-based real-time hand gesture recognition: a review",
+    "annee": 2025,
+    "auteurs": "Cui et al.",
+    "revue": "PeerJ Computer Science",
+    "citations": 46,
+    "url": "https://doi.org/10.7717/peerj-cs.2921",
+    "theme": "reconnaissance des gestes et identification de l'écrivain"
+   },
+   {
+    "titre": "Motor control of handwriting in the developing brain: A review",
+    "annee": 2017,
+    "auteurs": "Palmis et al.",
+    "revue": "Cognitive Neuropsychology",
+    "citations": 155,
+    "url": "https://doi.org/10.1080/02643294.2017.1367654",
+    "theme": "reconnaissance des gestes et identification de l'écrivain"
+   }
+  ],
+  "redaction": "Rédigé par gemini-3.5-flash-lite à partir des seuls résumés des 5 articles cités (OpenAlex) ; références, chiffres et fidélité aux résumés contrôlés automatiquement"
+ }
+}
