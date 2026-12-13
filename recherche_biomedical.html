@@ -1,0 +1,318 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BioMedical — HappiSearcher</title><meta name="description" content="Suivre un genou blessé avec deux capteurs : la jambe opposée comme référence, et ce que montrent 40 patients après une rupture du ligament croisé."><meta property="og:title" content="BioMedical — HappiSearcher"><meta property="og:description" content="Suivre un genou blessé avec deux capteurs : la jambe opposée comme référence, et ce que montrent 40 patients après une rupture du ligament croisé."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf6'/%3E%3Cpath d='M5 26h22M5 26V5' stroke='%231b1a17' stroke-width='2'/%3E%3Ccircle cx='11' cy='19' r='2.5' fill='%231f4596'/%3E%3Ccircle cx='17' cy='14' r='2.5' fill='%231f4596'/%3E%3Ccircle cx='23' cy='9' r='2.5' fill='%231f4596'/%3E%3C/svg%3E"><link rel="alternate" type="application/rss+xml" title="Journal" href="feed.xml"><link rel="preload" href="fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/sourceserif4.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/sourceserif4-italic.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plexmono-400.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plexmono-500.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plexmono-600.woff2) format('woff2')}
+:root{--paper:#fbfaf6;--paper2:#f2efe6;--ink:#1b1a17;--ink2:#3a3731;--muted:#6b665b;--rule:#d6d0c2;--rule2:#e8e4d9;
+--accent:#1f4596;--accent-soft:rgba(31,69,150,.12);--ok:#1d6a43;--mid:#94600a;--bad:#9e2f28;--grid:rgba(31,69,150,.07);
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141518;--paper2:#1c1d21;--ink:#ebe7dd;--ink2:#cfcabe;
+--muted:#9b968a;--rule:#3a3a3d;--rule2:#2a2a2e;--accent:#93acec;--accent-soft:rgba(147,172,236,.16);--ok:#6cc596;--mid:#e0ac52;
+--bad:#ef8a80;--grid:rgba(147,172,236,.06)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.62 var(--serif);font-optical-sizing:auto;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+text-decoration-color:var(--accent-soft)}a:hover{text-decoration-color:var(--accent)}
+h1,h2,h3{font-weight:600;line-height:1.18;letter-spacing:-.012em;margin:0}
+h1{font-size:2.5rem;margin:.15em 0 .35em}h3{font-size:1.18rem}
+p{margin:.55em 0}
+.mono,.kicker,.label,code{font-family:var(--mono)}
+.kicker{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+code{font-size:.8em;background:var(--paper2);border:1px solid var(--rule2);padding:0 .35em;border-radius:2px;word-break:break-word}
+sup{font-size:.68em;line-height:0}
+
+/* En-tête de revue */
+header.mast{border-bottom:3px double var(--ink);background-color:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:14px 14px;background-position:-1px -1px}
+.mast-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 0}
+.mast-title{display:block;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.025em;
+font-size:3.2rem;line-height:1.02;padding:22px 0 6px}
+.mast-sub{font-style:italic;color:var(--ink2);max-width:640px;margin:0 0 20px;font-size:1.06rem}
+.mast.compact .mast-title{font-size:1.55rem;padding:10px 0 12px}
+.mast nav{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--ink);margin:0}
+.mast nav a{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+text-decoration:none;padding:11px 18px 10px 0;margin-right:4px;border-bottom:2px solid transparent}
+.mast nav a.on{border-bottom-color:var(--accent);color:var(--accent)}.mast nav a:hover{color:var(--accent)}
+
+main{padding:8px 0 64px}
+.crumbs{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin:28px 0 0;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.pagehead{padding:18px 0 6px}
+.lede{font-size:1.2rem;color:var(--ink2);max-width:720px}
+.epigraph{font-style:italic;font-size:1.2rem;color:var(--ink2);border-left:2px solid var(--accent);padding:2px 0 2px 18px;
+margin:14px 0 10px;max-width:760px}
+.metaline{font-family:var(--mono);font-size:.76rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}
+
+h2.sec{font-size:1.5rem;margin:56px 0 18px;padding-top:12px;border-top:2px solid var(--ink);display:flex;gap:14px;align-items:baseline}
+h2.sec .n{font-family:var(--mono);font-size:.78rem;font-weight:500;color:var(--accent);letter-spacing:.05em}
+.sec-intro{color:var(--muted);font-size:.95rem;max-width:760px;margin:-6px 0 18px}
+
+/* Résumé (abstract) */
+.abstract{background:var(--paper2);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 22px;margin:22px 0;
+max-width:800px}
+.abstract .kicker{display:block;margin-bottom:6px;color:var(--ink)}
+.abstract p{margin:0;font-size:1.04rem}
+
+/* Statuts */
+.st{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;white-space:nowrap;
+color:var(--muted)}
+.st::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.45em;background:currentColor;vertical-align:.02em}
+.st-ok{color:var(--ok)}.st-mid{color:var(--mid)}.st-bad{color:var(--bad)}.st-none::before{background:none;border:1px solid currentColor}
+
+/* Jauge de pertinence */
+.gauge{display:inline-flex;gap:2px;vertical-align:-1px}
+.gauge i{width:9px;height:11px;border:1px solid var(--ink2);display:block}
+.gauge i.on{background:var(--ink2)}.gauge.solid i.on{background:var(--ok);border-color:var(--ok)}
+.gauge i.thr{margin-left:4px}
+.lvln{font-family:var(--mono);font-size:.74rem;margin-left:6px;color:var(--ink2)}
+
+/* Entrées (hypothèses, observations) */
+.entries{border-top:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.entry-side{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hid{font-family:var(--mono);font-size:1.05rem;font-weight:600;color:var(--ink)}
+.entry h3{margin:0 0 6px}
+.entry .test{font-size:.93rem;color:var(--ink2)}
+.label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.6em;font-weight:500}
+.entry .res{margin:8px 0}
+.note{font-size:.9rem;color:var(--ink2);border-left:2px solid var(--mid);padding:2px 0 2px 12px;margin:10px 0}
+.note.bad{border-color:var(--bad)}
+.evid{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;margin:14px 0 6px}
+.statline{font-family:var(--mono);font-size:.74rem;color:var(--ink2);line-height:1.7}
+.statline b{font-weight:600;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+.entry-meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:12px}
+.entry-meta a{color:var(--muted)}
+
+/* Graphique par groupe */
+figure.dumb{margin:0;flex:0 0 auto}
+figure.dumb svg{display:block;width:260px;max-width:100%;height:auto;overflow:visible}
+figure.dumb figcaption{font-family:var(--mono);font-size:.64rem;color:var(--muted);letter-spacing:.03em}
+
+/* Échelle détaillée */
+ol.ladder{list-style:none;padding:0;margin:14px 0 4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+border:1px solid var(--rule);background:var(--paper)}
+ol.ladder li{padding:7px 8px 6px;border-right:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;line-height:1.3;
+color:var(--muted);position:relative}
+ol.ladder li:last-child{border-right:0}
+ol.ladder li .k{display:block;font-size:.62rem;opacity:.8}
+ol.ladder li .nm{display:block;color:var(--ink2);font-weight:500;letter-spacing:.01em}
+ol.ladder li .mk{position:absolute;top:6px;right:7px;font-weight:600}
+ol.ladder li.ok{background:var(--accent-soft)}ol.ladder li.ok .mk{color:var(--ok)}
+ol.ladder li.bad .mk{color:var(--bad)}ol.ladder li.bad .nm{color:var(--bad)}
+ol.ladder li.after{opacity:.45}
+ol.ladder li.thr{box-shadow:inset 3px 0 0 var(--ink)}
+
+details{margin:8px 0}details summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+text-transform:uppercase;color:var(--accent);list-style:none}details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-weight:600}details[open] summary::before{content:"− "}
+details .dbody{font-size:.9rem;padding:8px 0 4px 14px;border-left:1px solid var(--rule);margin-top:6px}
+details .dbody ul{margin:.2em 0;padding-left:1.1em}details .dbody li{margin:.25em 0}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;gap:0;margin:0 0 4px;border:1px solid var(--ink);width:max-content;max-width:100%}
+.filters button{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:0;
+border-right:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}
+.filters button:last-child{border-right:0}.filters button.on{background:var(--ink);color:var(--paper)}
+
+/* Accueil */
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;padding:34px 0 8px;align-items:start}
+.lead h2{font-size:2.1rem;line-height:1.12;margin:8px 0 12px;letter-spacing:-.02em}
+.lead h2 a{color:var(--ink);text-decoration:none}.lead h2 a:hover{color:var(--accent)}
+.lead .chapo{font-size:1.15rem;color:var(--ink2)}
+.more{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+figure.fig{margin:0;border-top:1px solid var(--ink);padding-top:10px}
+figure.fig figcaption{font-size:.84rem;color:var(--ink2);margin-top:10px;line-height:1.45}
+figure.fig figcaption b{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.funnel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 12px;align-items:center;margin-top:6px}
+.funnel .fl{font-size:.88rem;color:var(--ink2);line-height:1.25}
+.funnel .fb{height:14px;background:var(--rule2);position:relative}
+.funnel .fb span{position:absolute;inset:0 auto 0 0;background:var(--ink2)}
+.funnel .fb.hi span{background:var(--accent)}
+.funnel .fv{font-family:var(--mono);font-size:.9rem;font-weight:600;text-align:right;min-width:2ch}
+
+table.res{width:100%;border-collapse:collapse;font-size:.95rem}
+table.res caption{text-align:left;caption-side:top;font-size:.86rem;color:var(--ink2);padding-bottom:10px}
+table.res caption b{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+table.res th{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);
+text-align:left;padding:8px 14px 8px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.res td{padding:16px 14px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.res tr:last-child td{border-bottom:2px solid var(--ink)}
+table.res td.id{font-family:var(--mono);font-weight:600;white-space:nowrap}
+table.res td.num{font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+table.res .q{font-weight:600;line-height:1.3}
+table.res .sub{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.4}
+
+.toc{border-top:1px solid var(--ink)}
+.toc a.row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--rule);
+color:inherit;text-decoration:none;align-items:baseline}
+.toc a.row:hover .t{color:var(--accent)}
+.toc .d{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.toc .t{font-weight:600;font-size:1.12rem;line-height:1.3;display:block}
+.toc .c{display:block;color:var(--ink2);font-size:.94rem;margin-top:3px}
+.toc .no{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.tonight{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--ink);
+border-bottom:1px solid var(--rule)}
+.tonight .t{font-weight:600;font-size:1.12rem}
+
+/* Article */
+.art{display:grid;grid-template-columns:minmax(0,680px) 250px;gap:56px;justify-content:space-between;padding-top:6px}
+.art h1{font-size:2.6rem;letter-spacing:-.022em}
+.art .body p{font-size:1.1rem;line-height:1.7;hyphens:auto}
+.art .body > p:first-of-type::first-letter{font-size:3.4em;float:left;line-height:.86;padding:6px 8px 0 0;font-weight:600}
+aside.side{font-size:.9rem;position:sticky;top:20px;align-self:start}
+aside.side .box{border-top:2px solid var(--ink);padding-top:10px;margin-bottom:28px}
+aside.side ul{list-style:none;padding:0;margin:8px 0 0}
+aside.side li{padding:8px 0;border-bottom:1px solid var(--rule2);line-height:1.4}
+aside.side li .big{display:block;font-family:var(--mono);font-size:1.5rem;font-weight:600;line-height:1.1;color:var(--ink)}
+
+/* État de l'art et références */
+section.soa{border-top:1px solid var(--ink);margin:30px 0 34px;padding-top:12px}
+section.soa h2{font-size:1.45rem;margin:6px 0 10px;letter-spacing:-.015em}
+section.soa p{font-size:1.04rem;line-height:1.66}
+section.soa .soa-note{font-size:.8rem;color:var(--muted);font-family:var(--mono);margin-top:10px;line-height:1.5}
+.night-k{display:block;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:6px}
+sup.cite{font-family:var(--mono);font-size:.66em;font-weight:600;line-height:0;margin-left:1px}
+sup.cite a{text-decoration:none}
+ol.refs{list-style:none;padding:0;margin:10px 0 0;counter-reset:r}
+ol.refs li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--rule2);font-size:.9rem;line-height:1.45;
+counter-increment:r}
+ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;top:9px;font-family:var(--mono);font-size:.76rem;
+color:var(--accent);font-weight:600}
+ol.refs li:target{background:var(--accent-soft)}
+ol.refs .rt{font-style:italic}ol.refs .rm{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+section.biblio{border-top:2px solid var(--ink);margin-top:40px;padding-top:12px}
+
+/* Données */
+.ds{padding:22px 0;border-bottom:1px solid var(--rule)}
+.ds h3 a{color:var(--ink)}
+figure.plot{margin:14px 0 0}
+figure.plot img{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);padding:6px}
+figure.plot figcaption{font-size:.82rem;color:var(--ink2);margin-top:6px}
+figure.plot figcaption b{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+ul.raw{list-style:none;padding:0;margin:0;font-size:.86rem}ul.raw li{padding:4px 0;border-bottom:1px dotted var(--rule)}
+
+/* Méthode */
+.prose{max-width:720px}.prose p,.prose li{font-size:1.06rem}
+ol.steps{list-style:none;padding:0;margin:20px 0;counter-reset:s;max-width:760px}
+ol.steps li{position:relative;padding:4px 0 20px 56px;counter-increment:s}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--ink);
+border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;background:var(--paper)}
+ol.steps li::after{content:"";position:absolute;left:17px;top:36px;bottom:0;border-left:1px solid var(--rule)}
+ol.steps li:last-child::after{display:none}
+ol.steps li b{display:block;font-size:1.1rem}
+ol.steps li.thr{margin-top:22px}
+ol.steps li.thr .seuil{position:absolute;left:0;right:0;top:-22px;border-top:1px dashed var(--ink);font-family:var(--mono);
+font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding-top:2px;text-align:right}
+ol.steps li.top::before{background:var(--ink);color:var(--paper)}
+
+.subjects .row{grid-template-columns:minmax(0,1fr) auto}
+.counts{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px}
+
+footer.site{border-top:3px double var(--ink);padding:22px 0 44px;font-size:.84rem;color:var(--muted)}
+footer.site .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer.site a{color:var(--ink2)}
+
+@media (max-width:900px){
+ .lead,.art{grid-template-columns:minmax(0,1fr);gap:28px}
+ aside.side{position:static}
+}
+@media (max-width:640px){
+ body{font-size:17px}.wrap{padding:0 16px}
+ h1,.art h1{font-size:1.9rem}.mast-title{font-size:2.15rem;padding-top:16px}.lead h2{font-size:1.6rem}
+ .mast nav a{padding-right:9px;margin-right:0;font-size:.66rem;letter-spacing:.04em}
+ .entry{grid-template-columns:minmax(0,1fr);gap:6px}
+ .entry-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ ol.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+ ol.ladder li:nth-child(3){border-right:0}ol.ladder li:nth-child(-n+3){border-bottom:1px solid var(--rule)}
+ .toc a.row,.tonight{grid-template-columns:minmax(0,1fr);gap:2px}.toc .no{display:none}
+ table.res thead{display:none}table.res,table.res tbody,table.res tr,table.res td,table.res caption{display:block;width:100%}
+ table.res tr{border-bottom:1px solid var(--rule);padding:12px 0}table.res tr:last-child{border-bottom:2px solid var(--ink)}
+ table.res td{border:0!important;padding:3px 0}
+ footer.site .cols{grid-template-columns:minmax(0,1fr)}
+ .filters{width:auto}
+}
+</style><style>.tblwrap{overflow-x:auto;margin:22px 0 6px}table.data{border-collapse:collapse;font-size:.93rem;width:100%;min-width:600px}table.data caption{text-align:left;caption-side:top;font-size:.86rem;color:var(--ink2);padding-bottom:10px}table.data caption b{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}table.data th{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;padding:8px 14px 8px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);vertical-align:bottom}table.data td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}table.data tr:last-child td{border-bottom:2px solid var(--ink)}table.data .n{font-family:var(--mono);font-size:.84rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}table.data th.n{font-size:.66rem}table.data td.us{font-weight:600;color:var(--accent);font-size:.92rem}table.data th:last-child,table.data td:last-child{padding-right:0}.entry ul{margin:.4em 0;padding-left:1.1em}.entry li{margin:.35em 0}.entry[id]:target{background:var(--accent-soft)}.entry .hid{font-size:.9rem}figure.plot{margin:26px 0 8px}.prose ul{padding-left:1.1em}.prose li{margin:.5em 0}</style></head><body><header class="mast compact"><div class="wrap"><div class="mast-top kicker"><span>Recherche · projets personnels</span><span>Mis à jour le 12 décembre 2026</span></div><a class="mast-title" href="index.html">HappiSearcher</a><nav><a href="index.html">Accueil</a><a href="journal.html">Journal</a><a href="hypotheses.html">Hypothèses</a><a href="sujets.html">Sujets</a><a href="recherche.html" class=on>Recherche</a><a href="methode.html">Méthode</a></nav></div></header><main><div class="wrap"><p class="crumbs"><a href="recherche.html">Recherche</a> / BioMedical</p>
+<div class="pagehead"><span class="kicker">Projet BioMedical · suivi du genou blessé</span>
+<h1>Un « jumeau sain » pour suivre un genou blessé ?</h1>
+<p class="lede">Avec deux capteurs sur la jambe, peut-on dire à un patient à quoi ressemblerait sa marche s'il n'était pas blessé, et mesurer le chemin qui lui reste ? J'ai d'abord voulu le faire avec une IA générative. Les données ont répondu autre chose.</p>
+<p class="metaline"><span class="st st-ok">En cours</span><span>Dernière mise à jour : 12 décembre 2026</span><span>4 billets</span></p></div>
+
+<div class="abstract"><span class="kicker">Où j'en suis · 12 décembre 2026</span>
+<p>La meilleure référence « saine » d'un patient n'est pas un modèle génératif, c'est <b>sa jambe opposée</b> : elle prédit la courbe du genou à 3 ou 4° près, contre 5 à 7° pour une moyenne de population. Chez 40 patients avec une rupture du ligament croisé antérieur, la jambe lésée s'étend moins bien (+2,8°) et bouge moins (−2,9°) que l'autre. Avec deux capteurs et 10 secondes de calibration, on retrouve le défaut d'extension et son aggravation trois mois après l'opération.</p></div>
+
+<p class="note">Ceci est un travail de recherche sur des jeux de données publics. Ce n'est pas un dispositif médical et rien ici n'a été validé en clinique.</p>
+
+<h2 class="sec"><span class="n">01</span>Les derniers chiffres</h2>
+<p class="sec-intro">Deux jeux publics : 200 coureurs de la Running Injury Clinic (dont 64 blessés à un genou) et COMPWALK-ACL, 25 adultes sains et 40 patients avant reconstruction du ligament croisé antérieur (LCA), dont 27 revus à trois mois.</p>
+
+<div class="tblwrap"><table class="data"><caption><b>Tableau 1</b> : quelle référence prédit le mieux la courbe saine du genou d'une personne ? Erreur RMS en degrés, médiane des sujets, personnes jamais vues.</caption>
+<thead><tr><th>Référence</th><th class="n">Coureurs sains (course)</th><th class="n">Adultes sains (marche)</th></tr></thead><tbody>
+<tr><td>Moyenne de la population</td><td class="n">6,8</td><td class="n">4,9</td></tr>
+<tr><td>Modèle ajusté à la personne (vitesse, âge, taille, poids, sexe)</td><td class="n">6,3</td><td class="n">4,8</td></tr>
+<tr><td>Jambe opposée de la même personne</td><td class="n us">4,1</td><td class="n us">3,1</td></tr>
+</tbody></table></div>
+
+<div class="tblwrap"><table class="data"><caption><b>Tableau 2</b> : le « jumeau sain » appris sur des atteintes simulées. Erreur RMS en degrés sur le genou, en course, sujets jamais vus.</caption>
+<thead><tr><th>Méthode</th><th class="n">Type d'atteinte vu à l'apprentissage</th><th class="n">Type d'atteinte jamais vu</th></tr></thead><tbody>
+<tr><td>Aucune correction</td><td class="n">6,7</td><td class="n">6,8</td></tr>
+<tr><td>Jambe opposée</td><td class="n">4,1</td><td class="n us">4,1</td></tr>
+<tr><td>Jumeau génératif (flow matching)</td><td class="n us">2,2</td><td class="n">8,4</td></tr>
+</tbody></table></div>
+
+<figure class="plot"><img src="recherche_fig/biomedical_jumeau_2026-12-10.png" alt="Trois graphiques : erreur de prédiction de la courbe saine selon la référence, erreur de reconstruction après atteinte simulée selon que le type d'atteinte a été vu ou non, et asymétrie du genou chez les coureurs sains et blessés." loading="lazy">
+<figcaption><b>Figure 1</b> : coureurs de la Running Injury Clinic. A, la jambe opposée prédit mieux la courbe saine que les modèles. B, le jumeau réussit sur un type d'atteinte connu et échoue sur un type inconnu. C, l'asymétrie du genou ne sépare pas les coureurs blessés des sains.</figcaption></figure>
+
+<div class="tblwrap"><table class="data"><caption><b>Tableau 3</b> : patients LCA, marche à vitesse normale. Mesure de référence à 7 capteurs, puis la même question avec 2 capteurs.</caption>
+<thead><tr><th>Ce qui est mesuré</th><th class="n">7 capteurs</th><th class="n">2 capteurs, 10 s de calibration</th></tr></thead><tbody>
+<tr><td>Extension en fin d'appui, jambe lésée moins jambe saine</td><td class="n">+2,7° (p = 0,003)</td><td class="n us">+2,7° (p = 0,038)</td></tr>
+<tr><td>Amplitude, jambe lésée moins jambe saine</td><td class="n">−2,7° (p = 0,007)</td><td class="n">−2,2° (p = 0,09)</td></tr>
+<tr><td>Amplitude de la jambe opérée, 3 mois après moins avant</td><td class="n">−4,4° (p = 0,002)</td><td class="n us">−5,2° (p = 0,004)</td></tr>
+<tr><td>Séparer patients et sains par l'asymétrie (AUC)</td><td class="n">0,75 (p = 0,010)</td><td class="n">0,65 (p = 0,43)</td></tr>
+</tbody></table></div>
+<p class="small muted">Effectifs : 25 sains, 39 patients avant opération, 26 paires avant et après. Les p sont corrigés pour tests multiples (Holm). Erreur des 2 capteurs contre les 7 capteurs : 2,6° en médiane par cycle après calibration.</p>
+
+<figure class="plot"><img src="recherche_fig/biomedical_lca_2026-12-12.png" alt="Courbes de flexion du genou sur un cycle de marche : adultes sains, patients avant opération, patients trois mois après. La jambe lésée reste plus fléchie en milieu de cycle." loading="lazy">
+<figcaption><b>Figure 2</b> : flexion du genou sur un cycle de marche, COMPWALK-ACL. La jambe lésée (rouge) ne s'étend pas complètement en milieu de cycle, et l'écart se creuse trois mois après l'opération.</figcaption></figure>
+
+<h2 class="sec"><span class="n">02</span>Ce qui ne tient pas encore</h2>
+<div class="prose"><ul>
+<li><b>L'idée de départ est en partie réfutée.</b> Un jumeau génératif appris sur des atteintes simulées ne fait qu'inverser mon propre simulateur. Sur un type d'atteinte qu'il n'a pas vu, il fait pire que de ne rien corriger.</li>
+<li><b>Le système de course n'est pas sûr en marche.</b> Appliqué tel quel, il se trompe de signe sur 9 % des passages et prend parfois la marche rapide pour de la course. Les chiffres à 2 capteurs ci-dessus viennent de son étage de fusion seul, choisi après avoir vu ces échecs : c'est à revalider ailleurs.</li>
+<li><b>Les signaux à 2 capteurs sont trop propres.</b> COMPWALK-ACL ne fournit pas le gyroscope brut. Je l'ai reconstruit depuis l'orientation calculée par le fabricant, ce qui rend les erreurs un peu optimistes.</li>
+<li><b>Pas de mesure optique.</b> La référence est un système à 7 capteurs, pas une capture de mouvement.</li>
+<li><b>La calibration est simulée</b>, comme dans le projet Battre Weygers.</li>
+<li><b>Chez les coureurs blessés qui courent encore, il n'y a rien à voir.</b> La flexion du genou ne distingue pas les blessés des sains (AUC 0,47). Le plan frontal serait sans doute plus parlant.</li>
+<li><b>Trois mois, c'est tôt.</b> Le jeu ne dit rien de la suite ni du retour au sport.</li>
+</ul></div>
+
+<h2 class="sec"><span class="n">03</span>Carnet</h2>
+<p class="sec-intro">L'avancement, billet par billet, du plus récent au plus ancien. Les essais ratés y figurent aussi.</p>
+<div class="entries">
+<!-- NOUVEAU BILLET : copier un bloc <article class="entry">…</article> ci-dessous, le coller ICI en premier, changer l'id, la date, le titre et le texte. Ajouter aussi une ligne dans recherche.html (section « Derniers billets »). -->
+
+<article class="entry" id="b-2026-12-12-lca-2-capteurs"><div class="entry-side"><span class="hid">12 déc. 2026</span><span class="st st-ok">Résultat</span></div><div>
+<h3>Deux capteurs suffisent-ils pour suivre un genou opéré ?</h3>
+<p>J'ai repassé les 2 158 enregistrements de COMPWALK-ACL dans mon système à deux capteurs, jambe par jambe, sans rien réapprendre. Tel quel, il échoue : la médiane est bonne (3,9°) mais un cycle de marche sur dix sort à plus de 38° d'erreur, et le signal des patients disparaît.</p>
+<p>En gardant seulement l'étage de fusion et en ajoutant 10 secondes de calibration, l'erreur tombe à 2,6° et le signal revient : défaut d'extension côté lésé (+2,7°), et aggravation de l'amplitude à trois mois (−5,2°).</p>
+<p class="note">Deux défauts à corriger dans le système : une règle de signe héritée de la méthode de Weygers, et un détecteur de course qui se déclenche en marche rapide.</p></div></article>
+
+<article class="entry" id="b-2026-12-12-lca-signal"><div class="entry-side"><span class="hid">12 déc. 2026</span><span class="st st-ok">Résultat</span></div><div>
+<h3>Enfin un signal : la rupture du ligament croisé</h3>
+<p>Premier jeu où la flexion du genou porte la trace de la blessure. Chez 40 patients avant opération, l'asymétrie entre les deux jambes est de 4,4° contre 3,1° chez les sains (AUC 0,75). La jambe lésée ne s'étend pas complètement en fin d'appui et son amplitude est réduite.</p>
+<p>Trois mois après la reconstruction, à vitesse de marche égale, le déficit s'est creusé : l'amplitude de la jambe opérée a perdu 4,9°.</p>
+<p>Comparée à la population, la jambe lésée ne s'écarte pas plus que la jambe saine du même patient. Seule la comparaison entre les deux jambes isole le côté atteint.</p></div></article>
+
+<article class="entry" id="b-2026-12-10-jumeau-teste"><div class="entry-side"><span class="hid">10 déc. 2026</span><span class="st st-bad">Idée réfutée</span></div><div>
+<h3>Le jumeau génératif réussit le test prévu, et c'est le problème</h3>
+<p>Avant de construire le générateur, j'ai vérifié que la cible avait un sens, sur 200 coureurs. Sur des atteintes simulées d'un type déjà vu, le jumeau retrouve la courbe saine à 2,2° près, mieux que l'objectif de 4° que je m'étais fixé. Sur un type jamais vu, il tombe à 8,4°, pire que de ne rien corriger (6,8°).</p>
+<p>Le test que j'avais prévu était donc circulaire : il mesurait la capacité du modèle à inverser mon simulateur. Le modèle est en plus trop sûr de lui : son intervalle à 90 % ne contient la vraie courbe que sur 12 à 30 % des points.</p>
+<p>Chez les vrais coureurs blessés, l'asymétrie du genou est la même que chez les sains (3,8° contre 4,1°). Il n'y avait rien à corriger qu'on puisse mesurer.</p></div></article>
+
+<article class="entry" id="b-2026-12-10-idee"><div class="entry-side"><span class="hid">10 déc. 2026</span><span class="st st-none">Idée</span></div><div>
+<h3>L'idée de départ : un GPS de rééducation</h3>
+<p>Puisque deux capteurs sans calibration donnent l'angle du genou, on peut équiper la seule jambe blessée en quelques secondes. L'idée : un modèle génératif produit la marche « saine » propre au patient, et la rééducation se mesure comme une distance à cette cible plutôt qu'à une norme moyenne ou à un délai sur le calendrier.</p>
+<p class="test">Plan initial : générateur par flow matching, contraint par mon estimateur d'angles, validé d'abord sur des atteintes simulées.</p></div></article>
+</div>
+</div></main><footer class="site"><div class="wrap cols"><div><b class="kicker">Colophon</b><br>La section Recherche est écrite à la main : projets personnels, chiffres issus de mes propres calculs sur des jeux de données publics. Ce sont des résultats de travail, non relus par des pairs.</div><div><a href="recherche.html">Tous les projets</a><br><a href="index.html">Accueil</a> · <a href="methode.html">Méthode</a></div></div></footer></body></html>
